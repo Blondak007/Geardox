@@ -92,6 +92,9 @@ INLINE void FloppyDisk::WriteByte(u32 offset, u8 value)
     if (offset >= m_state.size)
         return;
 
+    if (IsValidPointer(m_journal) && ((offset >> 9) != m_recorded_page))
+        RecordChange(offset, false);
+
     if (m_weak_count > 0)
         RemoveWeakByte(offset);
 

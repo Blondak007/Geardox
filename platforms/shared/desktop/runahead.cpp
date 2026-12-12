@@ -20,6 +20,7 @@
 #include "emu.h"
 #include "config.h"
 #include "geardox.h"
+#include "drive/fdc.h"
 
 #define RUNAHEAD_IMPORT
 #include "runahead.h"
@@ -65,6 +66,14 @@ int runahead_get_frames(void)
 
     if ((frames <= 0) || config_emulator.ffwd || config_debug.debug || emu_is_vgm_recording())
         return 0;
+
+    for (int drive = 0; drive < FDC_DRIVES; drive++)
+    {
+        FloppyDisk* disk = emu_get_core()->GetFloppy(drive);
+
+        if (disk->IsInserted() && !disk->IsWriteProtected())
+            return 0;
+    }
 
     return frames;
 }

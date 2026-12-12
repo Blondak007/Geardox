@@ -25,6 +25,8 @@
 
 class StateSerializer;
 struct FloppyImage_Weak;
+struct FloppyDisk_Journal;
+struct FloppyDisk_Change;
 
 enum FloppyDisk_Media
 {
@@ -94,6 +96,10 @@ private:
     u32 FindWeakByte(u32 offset) const;
     void RemoveWeakByte(u32 offset);
     void ClearWeakBytes();
+    void RecordChange(u32 offset, bool format);
+    void SwapChange(FloppyDisk_Change& change);
+    bool RestoreChanges(u64 position);
+    void SerializeChanges(StateSerializer& serializer);
     void Serialize(StateSerializer& serializer, bool& media, int version);
     void SanitizeState();
 
@@ -103,6 +109,8 @@ private:
     u32 m_write_count;
     FloppyImage_Weak* m_weak;
     u32 m_weak_count;
+    FloppyDisk_Journal* m_journal;
+    u32 m_recorded_page;
 };
 
 #include "floppy_disk_inline.h"
