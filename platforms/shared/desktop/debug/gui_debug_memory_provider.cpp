@@ -551,7 +551,7 @@ u64 DebugMemoryProvider::GetViewKey(const GDOX_Debug_Memory_Address& source) con
     u64 key = GetSnapshotId() ^ ((u64)GetMapGeneration() << 40);
 
     if (source.space != GDOX_DEBUG_MEMORY_LINEAR && source.space != GDOX_DEBUG_MEMORY_LOGICAL)
-        return key | 1;
+        return key;
 
     const I386_State* state = core->GetI386()->GetState();
     u64 hash = 14695981039346656037ULL;
@@ -573,7 +573,7 @@ u64 DebugMemoryProvider::GetViewKey(const GDOX_Debug_Memory_Address& source) con
     for (int i = 0; i < count; i++)
         hash = (hash ^ values[i]) * 1099511628211ULL;
 
-    return (key ^ hash) | 1;
+    return key ^ hash;
 }
 
 const char* DebugMemoryProvider::GetSpaceName(GDOX_Debug_Memory_Space space)
