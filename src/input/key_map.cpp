@@ -499,7 +499,9 @@ bool KeyMap::SaveFile(GDOX_Key_Map_Layer layer, const char* path)
 
     if (IsLayerEmpty(layer))
     {
-        MediaFile::RemoveFile(path);
+        if (MediaFile::IsDirectory(path) || (!MediaFile::RemoveFile(path) && MediaFile::Exists(path)))
+            return false;
+
         SetChanged(layer, false);
         return true;
     }
