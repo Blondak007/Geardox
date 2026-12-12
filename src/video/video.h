@@ -348,7 +348,8 @@ private:
     void WriteMMIO(u32 offset, u8 value);
     void UpdateBltMapping(bool system);
     bool WriteCirrusMemory(u32 address, u8 value);
-    u32 GetShiftedWindowAddress(u32 address) const;
+    bool ResolveWindowAddress(u32 offset, u32& address) const;
+    u32 GetVRAMAddress(u32 offset) const;
     bool IsLinearSpecial() const;
     u32 GetLinearOffset(u32 offset) const;
     void RenderCursor(u32* destination, int x, int end);

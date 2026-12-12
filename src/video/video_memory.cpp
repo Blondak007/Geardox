@@ -87,13 +87,18 @@ u8 Video::ReadLinearCallback(void* device, u32 offset)
     if (unlikely(video->m_state.blt_waiting) && video->TakesBltAccess(offset, true, true))
         return video->ReadBlt();
 
-    return video->ReadMemory((offset << video->m_address_shift) & video->m_vram_mask);
+    return video->ReadMemory(video->GetVRAMAddress(offset));
 }
 
 u8 Video::PeekLinearCallback(void* device, u32 offset)
 {
     Video* video = (Video*)device;
-    return video->PeekMemory(video->GetLinearOffset(offset));
+    offset = video->GetLinearOffset(offset);
+
+    if (unlikely(video->m_mmio_top) && offset >= video->m_vram_size - 0x100)
+        return video->ReadMMIO(offset & 0xFF);
+
+    return video->PeekMemory(video->GetVRAMAddress(offset));
 }
 
 void Video::WriteLinearCallback(void* device, u32 offset, u8 value)
@@ -107,7 +112,7 @@ void Video::WriteLinearCallback(void* device, u32 offset, u8 value)
     else if (unlikely(video->m_state.blt_waiting) && video->TakesBltAccess(offset, true, false))
         video->FeedBlt(value);
     else
-        video->WriteMemory((offset << video->m_address_shift) & video->m_vram_mask, value);
+        video->WriteMemory(video->GetVRAMAddress(offset), value);
 }
 
 u16 Video::ReadLinear16Callback(void* device, u32 offset)
@@ -233,20 +238,8 @@ u8 Video::ReadVRAM(u32 offset)
     if (unlikely(m_state.blt_waiting) && TakesBltAccess(offset, false, true))
         return ReadBlt();
 
-    u32 address = offset - m_window_start;
-
-    if (address >= m_window_size)
-        return 0xFF;
-
-    if (unlikely(m_address_shift != 0))
-        return ReadMemory(GetShiftedWindowAddress(address) & m_vram_mask);
-
-    address = GetWindowAddress(address);
-
-    if (address >= m_window_limit)
-        return 0xFF;
-
-    return ReadMemory(address & m_vram_mask);
+    u32 address;
+    return ResolveWindowAddress(offset, address) ? ReadMemory(address) : 0xFF;
 }
 
 // Odd/even sends address bit 0 to the plane pair
@@ -287,17 +280,11 @@ u8 Video::ReadMemory(u32 address)
 // What the window shows without loading the latches, as read mode 0 would see it
 u8 Video::PeekVRAM(u32 offset) const
 {
-    u32 address = offset - m_window_start;
+    if (unlikely(m_mmio_low) && (offset - 0x18000) < 0x4000)
+        return ReadMMIO(offset & 0xFF);
 
-    if (address >= m_window_size)
-        return 0xFF;
-
-    address = GetWindowAddress(address);
-
-    if (address >= m_window_limit)
-        return 0xFF;
-
-    return PeekMemory(address & m_vram_mask);
+    u32 address;
+    return ResolveWindowAddress(offset, address) ? PeekMemory(address) : 0xFF;
 }
 
 u8 Video::PeekMemory(u32 address) const
@@ -370,26 +357,10 @@ void Video::WriteVRAM(u32 offset, u8 value)
         return;
     }
 
-    u32 address = offset - m_window_start;
+    u32 address;
 
-    if (address >= m_window_size)
-        return;
-
-    if (unlikely(m_address_shift != 0))
-    {
-        WriteMemory(GetShiftedWindowAddress(address) & m_vram_mask, value);
-        return;
-    }
-
-    address = GetWindowAddress(address);
-
-    if (address < m_window_limit)
-        WriteMemory(address & m_vram_mask, value);
-}
-
-u32 Video::GetShiftedWindowAddress(u32 address) const
-{
-    return GetWindowAddress(address) << m_address_shift;
+    if (ResolveWindowAddress(offset, address))
+        WriteMemory(address, value);
 }
 
 void Video::WriteMemory(u32 address, u8 value)

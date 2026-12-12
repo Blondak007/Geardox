@@ -482,6 +482,27 @@ INLINE u32 Video::GetLinearOffset(u32 offset) const
     return ((offset & 0x3FFFFF) ^ k_swaps[(offset >> 22) & 0x03]) & m_vram_mask;
 }
 
+INLINE u32 Video::GetVRAMAddress(u32 offset) const
+{
+    return (offset << m_address_shift) & m_vram_mask;
+}
+
+INLINE bool Video::ResolveWindowAddress(u32 offset, u32& address) const
+{
+    u32 window = offset - m_window_start;
+
+    if (window >= m_window_size)
+        return false;
+
+    u32 banked = GetWindowAddress(window);
+
+    if ((m_address_shift == 0) && (banked >= m_window_limit))
+        return false;
+
+    address = GetVRAMAddress(banked);
+    return true;
+}
+
 INLINE bool Video::IsLinearSpecial() const
 {
     return m_mmio_top || m_state.blt_waiting || m_address_shift != 0;
