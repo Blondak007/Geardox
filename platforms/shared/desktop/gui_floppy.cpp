@@ -30,6 +30,7 @@
 #include "config.h"
 #include "emu.h"
 #include "emu_floppy.h"
+#include "emu_game.h"
 #include "drive/floppy_image.h"
 #include "utils.h"
 #include "debug/gui_debug.h"
@@ -445,11 +446,7 @@ static bool perform(bool discard_changes)
     bool second = false;
     const char* error = "Unable to load the floppy image.";
     FatVolume_Result files = FatVolume_Result();
-    bool floppy_session = !emu_get_core()->GetMedia()->IsReady();
-    std::string previous_content = emu_floppy_get_content_path();
-
-    if (floppy_session)
-        gui_debug_auto_save_settings();
+    bool floppy_session = !emu_game_is_open() && !emu_get_core()->GetMedia()->IsReady();
 
     switch (pending_action)
     {
@@ -498,9 +495,6 @@ static bool perform(bool discard_changes)
 
         if (pending_symbols)
             gui_load_media_symbols(pending_path.c_str(), pending_symbol_path.c_str());
-
-        if (floppy_session && (pending_symbols || previous_content != emu_floppy_get_content_path()))
-            gui_debug_auto_load_settings();
 
         Emu_FloppyInfo info;
         emu_floppy_get_info(pending_drive, &info);

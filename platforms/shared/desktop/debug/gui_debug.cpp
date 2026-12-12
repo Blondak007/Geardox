@@ -26,6 +26,9 @@
 #include "../config.h"
 #include "../emu.h"
 #include "../emu_floppy.h"
+#include "../emu_game.h"
+#include "../emu_hard_disk.h"
+#include "media/crc.h"
 #include "media/media_file.h"
 #include "gui_debug_audio.h"
 #include "gui_debug_cdrom.h"
@@ -48,6 +51,7 @@
 static const char* GDOXDEBUG_MAGIC = "GDOXDBG1";
 static const int GDOXDEBUG_MAGIC_SIZE = 8;
 
+static std::string session_path;
 static std::string get_auto_debug_settings_path(void);
 static void write_settings_string(std::ostream& stream, const std::string& text);
 static bool read_settings_string(std::istream& stream, std::string& text);
@@ -64,6 +68,8 @@ void gui_debug_init(void)
 
 void gui_debug_destroy(void)
 {
+    gui_debug_auto_save_settings();
+    session_path.clear();
     gui_debug_trace_logger_shutdown();
     gui_debug_audio_destroy();
     gui_debug_disassembler_destroy();
@@ -382,32 +388,26 @@ bool gui_debug_load_settings(const char* file_path)
 
 void gui_debug_auto_save_settings(void)
 {
-    if (!config_debug.auto_debug_settings)
-        return;
-
-    std::string path = get_auto_debug_settings_path();
-
-    if (path.empty())
+    if (!config_debug.auto_debug_settings || session_path.empty())
         return;
 
     MediaFile::MakeDirectories(config_debug_path);
-    gui_debug_save_settings(path.c_str());
+    gui_debug_save_settings(session_path.c_str());
 }
 
-void gui_debug_auto_load_settings(void)
+void gui_debug_sync_session(void)
 {
-    if (!config_debug.auto_debug_settings)
-        return;
-
     std::string path = get_auto_debug_settings_path();
 
-    if (path.empty())
+    if (path == session_path)
         return;
 
-    if (!MediaFile::Exists(path.c_str()))
-        return;
+    gui_debug_auto_save_settings();
+    gui_debug_reset();
+    session_path = path;
 
-    gui_debug_load_settings(path.c_str());
+    if (config_debug.auto_debug_settings && !path.empty() && MediaFile::Exists(path.c_str()))
+        gui_debug_load_settings(path.c_str());
 }
 
 static void write_settings_string(std::ostream& stream, const std::string& text)
@@ -575,29 +575,27 @@ static std::string get_auto_debug_settings_path(void)
     if (!IsValidPointer(core) || !IsValidPointer(core->GetMedia()))
         return "";
 
-    bool cdrom = core->GetMedia()->IsReady();
-    std::string filename;
+    if (emu_game_is_open())
+        return path_join(config_debug_path, emu_get_content_name(true) + ".gdoxdebug");
 
-    if (cdrom)
-        filename = core->GetMedia()->GetFileName();
-    else
-        filename = path_filename(emu_floppy_get_content_path());
-
-    if (filename.empty())
-        return "";
-
-    filename = path_strip_extension(filename);
-
-    if (cdrom && core->GetMedia()->GetCRC() != 0)
+    if (core->GetMedia()->IsReady() && (emu_cdrom_playlist_get_count() < 2))
     {
-        char crc[16];
-        snprintf(crc, sizeof(crc), "_%08X", core->GetMedia()->GetCRC());
-        filename += crc;
+        std::string name = path_strip_extension(core->GetMedia()->GetFileName());
+
+        if (core->GetMedia()->GetCRC() != 0)
+            name += format_string("_%08X", core->GetMedia()->GetCRC());
+
+        return path_join(config_debug_path, name + ".gdoxdebug");
     }
 
-    filename += ".gdoxdebug";
+    std::string content = core->GetMedia()->IsReady() ? emu_cdrom_playlist_get_path(0) : emu_floppy_get_content_path();
 
-    std::string path = config_debug_path;
-    append_path_component(path, filename.c_str());
-    return path;
+    if (content.empty())
+        content = emu_hard_disk_get_content_path();
+
+    if (content.empty())
+        return "";
+
+    std::string name = path_strip_extension(path_filename(trim_trailing_separators(content)));
+    return path_join(config_debug_path, name + "_" + crc_key(path_forward_slashes(content)) + ".gdoxdebug");
 }

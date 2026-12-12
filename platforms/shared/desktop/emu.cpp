@@ -32,6 +32,7 @@
 #include <vector>
 #include "config.h"
 #include "debug/gui_debug_trace_logger.h"
+#include "debug/gui_debug.h"
 #include "emu_floppy.h"
 #include "emu_game.h"
 #include "emu_dev.h"
@@ -847,6 +848,7 @@ bool emu_power_on(void)
     notify_turbo();
     emu_floppy_check_drives();
     reset_run_state();
+    gui_debug_sync_session();
     set_debug_start_state();
     update_savestates_data();
     return true;
@@ -877,6 +879,7 @@ void emu_reset(void)
     notify_turbo();
     emu_floppy_check_drives();
     reset_run_state();
+    gui_debug_sync_session();
     set_debug_start_state();
 }
 

@@ -191,7 +191,6 @@ void gui_apply_settings(void)
 
 void gui_destroy(void)
 {
-    gui_debug_auto_save_settings();
     gui_debug_destroy();
     ImPlot::DestroyContext();
     ImGui::DestroyContext();
@@ -555,7 +554,6 @@ bool gui_start_game(const GameDisk_Found& found, int target, int program)
     if (loading_rom_active)
         return false;
 
-    gui_debug_auto_save_settings();
     emu_resume();
 
     if (!emu_game_open(found, target, program))
@@ -571,7 +569,6 @@ bool gui_start_game(const GameDisk_Found& found, int target, int program)
 static void start_loading_rom(const char* path, const char* symbol_path)
 {
     loading_physical_cdrom = false;
-    gui_debug_auto_save_settings();
     emu_resume();
 
     strncpy_fit(loading_rom_path, path, sizeof(loading_rom_path));
@@ -600,7 +597,6 @@ void gui_load_physical_cdrom(const char* device_id)
     loading_physical_cdrom = true;
     loading_reset = false;
     loading_keep_debug = false;
-    gui_debug_auto_save_settings();
     emu_resume();
 
     strncpy_fit(loading_rom_path, device_id, sizeof(loading_rom_path));
@@ -1152,13 +1148,10 @@ static void select_save_slot(int slot)
 static bool finish_loading_rom(void)
 {
     if (!loading_keep_debug)
-        gui_debug_reset();
+        gui_debug_sync_session();
 
     if (!loading_physical_cdrom)
         gui_load_media_symbols(loading_rom_path, loading_symbol_path);
-
-    if (!loading_keep_debug)
-        gui_debug_auto_load_settings();
 
     if (loading_reset)
     {

@@ -225,9 +225,6 @@ static int search_tab_request = -1;
 static bool show_bookmark_popup = false;
 static MemoryBookmark new_bookmark;
 
-static u32 memory_media_crc = 0;
-static bool memory_media_crc_valid = false;
-
 static MemEditor* active_editor();
 static int active_view_count();
 static void new_editor_view();
@@ -300,18 +297,8 @@ void gui_debug_memory_destroy(void)
 
 void gui_debug_memory_reset(void)
 {
-    GeardoxCore* core = emu_get_core();
-    bool media_ready = IsValidPointer(core) && IsValidPointer(core->GetMedia()) && core->GetMedia()->IsReady();
-    u32 media_crc = media_ready ? core->GetMedia()->GetCRC() : 0;
-
-    if (!memory_media_crc_valid || media_crc != memory_media_crc)
-    {
-        memory_bookmarks.clear();
-        memory_watches.clear();
-        memory_media_crc = media_crc;
-        memory_media_crc_valid = true;
-    }
-
+    memory_bookmarks.clear();
+    memory_watches.clear();
     memory_provider.Reset();
 
     for (int i = 0; i < MEMORY_VIEW_COUNT; i++)

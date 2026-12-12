@@ -25,6 +25,8 @@
 #include <vector>
 #include <SDL3/SDL.h>
 #include "emu.h"
+#include "emu_game.h"
+#include "debug/gui_debug.h"
 #include "config.h"
 #include "rewind.h"
 #include "utils.h"
@@ -313,6 +315,10 @@ bool emu_floppy_eject(int drive, bool discard_changes)
     emu_get_core()->EjectFloppy(drive);
     clear_host(drive);
     rewind_reset();
+
+    if (!emu_game_is_open() && !emu_get_core()->GetMedia()->IsReady())
+        gui_debug_sync_session();
+
     return true;
 }
 
@@ -711,6 +717,9 @@ static bool insert_entries(int drive, const std::vector<Floppy_Entry>& entries, 
         hosts[drive].entry = previous_entry;
         return false;
     }
+
+    if (!emu_game_is_open() && !emu_get_core()->GetMedia()->IsReady())
+        gui_debug_sync_session();
 
     return true;
 }
