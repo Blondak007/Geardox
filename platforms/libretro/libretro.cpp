@@ -922,7 +922,11 @@ static bool load_content(const char* path)
     midi_scan();
     bool game = false;
 
-    if (!game_open(path, &game) || (!game && !disk_load(path)))
+    bool loaded = game_open(path, &game) && (game || disk_load(path));
+    disk_initial_index = 0;
+    disk_initial_path.clear();
+
+    if (!loaded)
     {
         unload_content();
         return false;
@@ -2600,6 +2604,12 @@ static void update_floppy_drive(void)
     }
 }
 
+static bool disk_initial_matches(void)
+{
+    return !disk_initial_path.empty() && (disk_initial_index < disk_images.size()) &&
+        !disk_images[disk_initial_index].save_disk && (disk_images[disk_initial_index].path == disk_initial_path);
+}
+
 static bool disk_load(const char* path)
 {
     if (path[0] != 0 && !disk_add_images(path, disk_images))
@@ -2613,19 +2623,13 @@ static bool disk_load(const char* path)
             return false;
     }
 
-    unsigned boot = 0;
-
-    if (disk_initial_index < disk_images.size() && disk_images[disk_initial_index].cdrom &&
-        disk_images[disk_initial_index].path == disk_initial_path)
-        boot = disk_initial_index;
-
-    disk_initial_index = 0;
-    disk_initial_path.clear();
+    bool initial = disk_initial_matches();
+    unsigned boot = initial ? disk_initial_index : 0;
 
     if (disk_images.empty() || disk_images[boot].save_disk)
         return true;
 
-    if (!disk_images[boot].cdrom && ends_with_no_case(path, ".zip"))
+    if (!initial && !disk_images[boot].cdrom && ends_with_no_case(path, ".zip"))
         boot = disk_find_boot_floppy();
 
     if (!disk_insert(boot, disk_images[boot].cdrom ? DISK_DRIVE_CDROM : DISK_DRIVE_FLOPPY_1))
@@ -3759,35 +3763,42 @@ static bool game_open(const char* path, bool* game)
 
     game_attach_hard_disks(false);
 
-    for (int drive = 0; drive < 2; drive++)
+    for (int i = 0; i <= FDC_DRIVES; i++)
     {
-        const std::vector<std::string>& floppies = game_disk.GetFloppies(drive);
+        bool cd = i == FDC_DRIVES;
+        int drive = cd ? DISK_DRIVE_CDROM : DISK_DRIVE_FLOPPY_1 + i;
+        const std::vector<std::string>& paths = cd ? game_disk.GetCdRoms() : game_disk.GetFloppies(i);
 
-        for (size_t i = 0; i < floppies.size(); i++)
+        if (paths.empty())
+            continue;
+
+        unsigned first = (unsigned)disk_images.size();
+
+        for (size_t j = 0; j < paths.size(); j++)
         {
-            size_t index = disk_images.size();
+            const char* path = paths[j].c_str();
+            bool added = cd && MediaFile::IsDirectory(path) ? disk_add_cdrom(path, disk_images) :
+                disk_add_images(path, disk_images);
 
-            if (!disk_add_images(floppies[i].c_str(), disk_images))
+            if (!added)
                 return false;
-
-            if ((i == 0) && (index < disk_images.size()))
-                disk_insert((unsigned)index, drive == 0 ? DISK_DRIVE_FLOPPY_1 : DISK_DRIVE_FLOPPY_2);
         }
-    }
 
-    const std::vector<std::string>& cds = game_disk.GetCdRoms();
+        bool initial = (disk_initial_index >= first) && disk_initial_matches();
+        unsigned index = initial ? disk_initial_index : first;
 
-    for (size_t i = 0; i < cds.size(); i++)
-    {
-        size_t index = disk_images.size();
-        bool added = MediaFile::IsDirectory(cds[i].c_str()) ? disk_add_cdrom(cds[i].c_str(), disk_images) :
-            disk_add_images(cds[i].c_str(), disk_images);
-
-        if (!added)
+        if ((index >= disk_images.size()) || (disk_images[index].cdrom != cd) || !disk_insert(index, drive))
+        {
+            log_cb(RETRO_LOG_ERROR, "Unable to insert %s\n", index < disk_images.size() ?
+                disk_images[index].path.c_str() : paths[0].c_str());
             return false;
+        }
 
-        if ((i == 0) && (index < disk_images.size()))
-            disk_insert((unsigned)index, DISK_DRIVE_CDROM);
+        if (initial || disk_ejected)
+        {
+            disk_index = (unsigned)drive_entry[drive];
+            disk_ejected = false;
+        }
     }
 
     const GDOX_Game_Info& info = game_disk.GetDescriptor().GetInfo();
