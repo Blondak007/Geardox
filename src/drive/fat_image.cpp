@@ -267,11 +267,16 @@ bool FatImage::Write(const char* path, u64 size, bool replace)
     if (!Build(size, &volume))
         return false;
 
-    std::string temporary = std::string(path) + ".tmp";
+    std::string temporary;
+
+    if (!MediaFile::CreateTemporary(path, &temporary))
+        return false;
+
     MediaFile* output = MediaFile::OpenNewFile(temporary.c_str());
 
     if (!IsValidPointer(output))
     {
+        MediaFile::RemoveFile(temporary.c_str());
         Error("Unable to create the hard disk image %s", temporary.c_str());
         return false;
     }

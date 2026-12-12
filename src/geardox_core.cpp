@@ -1871,7 +1871,11 @@ bool GeardoxCore::SaveState(const char* path, int index, bool screenshot)
     }
 
     string full_path = GetSaveStatePath(path, index);
-    string temp_path = full_path + ".tmp";
+    string temp_path;
+
+    if (!MediaFile::CreateTemporary(full_path, &temp_path))
+        return false;
+
     Debug("Saving state to %s...", full_path.c_str());
 
     ofstream stream;
@@ -1879,6 +1883,7 @@ bool GeardoxCore::SaveState(const char* path, int index, bool screenshot)
 
     if (!stream.is_open())
     {
+        remove_file_utf8(temp_path.c_str());
         Error("Failed to open save state file for writing: %s", temp_path.c_str());
         return false;
     }

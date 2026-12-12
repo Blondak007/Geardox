@@ -161,7 +161,11 @@ bool MediaZip::ExtractTo(mz_uint index, MediaFile* file, u64 offset)
 
 bool MediaZip::ExtractToFile(mz_uint index, const char* path)
 {
-    std::string temporary = std::string(path) + ".tmp";
+    std::string temporary;
+
+    if (!MediaFile::CreateTemporary(path, &temporary))
+        return false;
+
     return WriteNewFile(index, MediaFile::OpenNewFile(temporary.c_str()), temporary, path);
 }
 
@@ -200,7 +204,7 @@ bool MediaZip::ExtractAll(const char* folder)
         }
 
         std::string path = path_join(folder, name);
-        std::string temporary = path + ".tmp";
+        std::string temporary;
         MediaFile* file = NULL;
 
         if (stat.m_is_directory)
@@ -208,8 +212,13 @@ bool MediaZip::ExtractAll(const char* folder)
             if (MediaFile::MakeDirectories(trim_trailing_separators(path).c_str()))
                 continue;
         }
-        else if (MediaFile::MakeDirectories(path_directory(path).c_str()))
+        else if (MediaFile::MakeDirectories(path_directory(path).c_str()) && MediaFile::CreateTemporary(path, &temporary))
+        {
             file = MediaFile::OpenNewFile(temporary.c_str());
+
+            if (!IsValidPointer(file))
+                MediaFile::RemoveFile(temporary.c_str());
+        }
 
         if (!IsValidPointer(file))
         {

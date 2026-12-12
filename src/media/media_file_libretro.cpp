@@ -154,13 +154,13 @@ bool MediaFileLibretro::RenameFile(const char* from, const char* to)
     return IsValidPointer(s_vfs_interface->rename) && (s_vfs_interface->rename(from, to) == 0);
 }
 
-bool MediaFileLibretro::MakeDirectory(const char* path)
+bool MediaFileLibretro::MakeDirectory(const char* path, bool exclusive)
 {
     if ((s_vfs_version < 3) || !IsValidPointer(s_vfs_interface->mkdir))
         return false;
 
     int result = s_vfs_interface->mkdir(path);
-    return (result == 0) || (result == -2);
+    return (result == 0) || (!exclusive && (result == -2));
 }
 
 bool MediaFileLibretro::RemoveFile(const char* path)

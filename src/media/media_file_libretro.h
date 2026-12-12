@@ -41,7 +41,7 @@ public:
     static bool RenameFile(const char* from, const char* to);
     static bool SetModified(const char* path, s64 modified);
     static bool RemoveFile(const char* path);
-    static bool MakeDirectory(const char* path);
+    static bool MakeDirectory(const char* path, bool exclusive = false);
 
     virtual bool Open(const char* path, bool writable) override;
     virtual bool Create(const char* path) override;

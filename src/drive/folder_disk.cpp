@@ -50,7 +50,6 @@ static const char k_folder_disk_written[] = "Written";
 static const char k_folder_disk_guarded[] = "Guarded";
 static const char k_folder_disk_saves[] = "Saves";
 static const char k_folder_disk_base[] = ".base";
-static const char k_folder_disk_staging[] = ".gdxtmp";
 #if defined(_WIN32)
 static const char k_folder_disk_denied[] = "access denied, it may be read-only or in use";
 #else
@@ -100,6 +99,7 @@ struct FolderDisk_Write
     size_t file;
     FolderDisk_Item item;
     std::string target;
+    std::string staging;
 };
 
 static void put_u8(std::string* out, u8 value)
@@ -683,12 +683,7 @@ std::string FolderDisk::GetDataFolder(const char* save_folder, const std::string
 
 bool FolderDisk::IsWritable(const std::string& folder)
 {
-    std::string probe = path_join(folder, ".geardox_write_test");
-    MediaFile* file = MediaFile::OpenNewFile(probe.c_str());
-    bool writable = IsValidPointer(file) && file->WriteAt(0, "x", 1) && file->Flush();
-    SafeDelete(file);
-    MediaFile::RemoveFile(probe.c_str());
-    return writable;
+    return MediaFile::CanWriteToFolder(folder);
 }
 
 bool FolderDisk::HasSession(const std::string& data_folder)
@@ -2169,7 +2164,6 @@ bool FolderDisk::Rebuild(FatImage* disk, const std::map<std::string, FolderDisk_
     const std::map<std::string, std::string>& written, const std::set<std::string>& held)
 {
     const std::vector<FatImage_File>& files = disk->GetFiles();
-    std::string staging = GetDiskPath(k_folder_disk_point) + k_folder_disk_staging;
     FolderDisk_Point point;
     FatImage* tree = new FatImage();
     std::map<std::string, u32> directories;
@@ -2231,6 +2225,11 @@ bool FolderDisk::Rebuild(FatImage* disk, const std::map<std::string, FolderDisk_
         }
         else if (held.count(file.path) != 0)
         {
+            std::string staging;
+
+            if (!MediaFile::CreateTemporary(GetDiskPath(k_folder_disk_point), &staging))
+                return false;
+
             bool copied = disk->CopyOut(file, staging.c_str()) &&
                 MediaFile::ReadFile(staging.c_str(), k_media_file_no_limit, &data, true);
             MediaFile::RemoveFile(staging.c_str());
@@ -2357,21 +2356,21 @@ bool FolderDisk::LoadChanges()
 bool FolderDisk::WriteChanges(const std::string& slots)
 {
     std::string path = GetDiskPath(k_folder_disk_changes);
-    std::string staging = path + k_folder_disk_staging;
-
-    if (!slots.empty() && !MediaFile::WriteFileAtomic(staging.c_str(), slots.data(), slots.size()))
+    if (slots.empty())
     {
-        MediaFile::RemoveFile(staging.c_str());
+        DropChanges();
+        return true;
+    }
+
+    SafeDelete(m_changes);
+
+    if (!MediaFile::WriteFileAtomic(path.c_str(), slots.data(), slots.size()))
+    {
+        m_changes = MediaFile::OpenFile(path.c_str(), true);
         return false;
     }
 
-    DropChanges();
-
-    if (slots.empty())
-        return true;
-
-    if (!MediaFile::RenameFile(staging.c_str(), path.c_str()))
-        return false;
+    m_slots.clear();
 
     m_changes = MediaFile::OpenFile(path.c_str(), true);
 
@@ -2537,24 +2536,23 @@ bool FolderDisk::WriteBack(u64 session, u64 write, FolderDisk_Result* result,
         copy.file = i;
         copy.item = item;
         copy.target = target;
-        writes.push_back(copy);
-        std::string staging = copy.target + k_folder_disk_staging;
+        std::string& staging = copy.staging;
         bool dated = (item.date != file.date) || (item.time != file.time);
         clear_file_error();
 
-        if (!MediaFile::MakeDirectories(path_directory(copy.target).c_str()) || !parser.CopyOut(file, staging.c_str()))
+        if (!MediaFile::MakeDirectories(path_directory(copy.target).c_str()) ||
+            !MediaFile::CreateTemporary(copy.target, &staging) || !parser.CopyOut(file, staging.c_str()))
         {
             add_file(result, copy.target, "can't be written", file_error_reason(), true);
-            MediaFile::RemoveFile(staging.c_str());
-            writes.pop_back();
+            if (!staging.empty())
+                MediaFile::RemoveFile(staging.c_str());
         }
         else if (!missing && known && (item.entry > 0) && (item.size == file.size) && IsPresented(item.entry, staging) &&
             (!dated || (MediaFile::Exists(copy.target.c_str()) &&
             !same_path(m_tree->GetEntry((u32)item.entry).source, copy.target))))
-        {
             MediaFile::RemoveFile(staging.c_str());
-            writes.pop_back();
-        }
+        else
+            writes.push_back(copy);
     }
 
     std::set<std::string> kept;
@@ -2596,7 +2594,7 @@ bool FolderDisk::WriteBack(u64 session, u64 write, FolderDisk_Result* result,
     {
         for (size_t i = 0; i < writes.size(); i++)
         {
-            MediaFile::RemoveFile((writes[i].target + k_folder_disk_staging).c_str());
+            MediaFile::RemoveFile(writes[i].staging.c_str());
             add_file(result, writes[i].target, "not written, the save stopped", std::string(), true);
         }
 
@@ -2610,7 +2608,7 @@ bool FolderDisk::WriteBack(u64 session, u64 write, FolderDisk_Result* result,
         const FatImage_File& file = files[writes[i].file];
         const FolderDisk_Item& item = writes[i].item;
         const std::string& target = writes[i].target;
-        std::string temporary = target + k_folder_disk_staging;
+        const std::string& temporary = writes[i].staging;
         std::string rest;
         clear_file_error();
 

@@ -17,6 +17,7 @@
  *
  */
 
+#include <chrono>
 #include "media_file.h"
 #include "media_file_native.h"
 #include "../common/common.h"
@@ -269,9 +270,94 @@ bool MediaFile::ReadFile(const char* path, u64 max_size, std::string* data, bool
     return ok;
 }
 
+static bool unused_sibling(const std::string& path, std::string* name)
+{
+    u64 stamp = (u64)std::chrono::steady_clock::now().time_since_epoch().count();
+
+    for (int i = 0; i < 100; i++)
+    {
+        *name = path + format_string(".tmp.%lu.%llx", get_process_id(), (unsigned long long)(stamp + i));
+
+        if (!MediaFile::Exists(name->c_str()))
+            return true;
+    }
+
+    return false;
+}
+
+bool MediaFile::CreateTemporary(const std::string& path, std::string* temporary)
+{
+    std::string name;
+    temporary->clear();
+
+    if (!unused_sibling(path, &name))
+        return false;
+
+#if defined(__LIBRETRO__)
+    MediaFile* file = OpenNewFile(name.c_str());
+
+    if (!IsValidPointer(file))
+        return false;
+
+    SafeDelete(file);
+#else
+    if (!create_file_exclusive_utf8(name.c_str(), "", 0))
+        return false;
+#endif
+
+    *temporary = name;
+    return true;
+}
+
+bool MediaFile::CanWriteToFolder(const std::string& folder)
+{
+    std::string probe = path_join(folder, ".geardox_write_test");
+#if defined(__LIBRETRO__)
+    if (MediaFileLibretro::HasVfsInterface())
+    {
+        std::string directory;
+
+        if (!unused_sibling(probe, &directory) || !MediaFileLibretro::MakeDirectory(directory.c_str(), true))
+            return false;
+
+        probe = path_join(directory, "test");
+        MediaFile* file = OpenNewFile(probe.c_str());
+        bool writable = IsValidPointer(file) && file->WriteAt(0, "x", 1) && file->Flush();
+
+        if (IsValidPointer(file))
+        {
+            SafeDelete(file);
+            RemoveFile(probe.c_str());
+        }
+
+        DeleteDirectory(directory.c_str());
+        return writable;
+    }
+#endif
+
+    std::string temporary;
+
+    if (!unused_sibling(probe, &temporary))
+        return false;
+
+    FILE* file = fopen_utf8(temporary.c_str(), "wbx");
+
+    if (!IsValidPointer(file))
+        return false;
+
+    bool writable = fputc('x', file) != EOF;
+    writable = (fclose(file) == 0) && writable;
+    RemoveFile(temporary.c_str());
+    return writable;
+}
+
 bool MediaFile::WriteFileAtomic(const char* path, const void* data, u64 size)
 {
-    std::string temporary = std::string(path) + ".tmp";
+    std::string temporary;
+
+    if (!CreateTemporary(path, &temporary))
+        return false;
+
     MediaFile* file = OpenNewFile(temporary.c_str());
     bool ok = IsValidPointer(file) && ((size == 0) || file->WriteAt(0, data, size)) && file->Flush();
     SafeDelete(file);
@@ -291,17 +377,26 @@ bool MediaFile::MoveIntoPlace(const char* temporary, const char* path)
     if (RenameFile(temporary, path))
         return true;
 
-    std::string old = std::string(path) + ".old";
-    RemoveFile(old.c_str());
-    bool moved = RenameFile(path, old.c_str());
-    bool ok = RenameFile(temporary, path);
+#if defined(__LIBRETRO__)
+    if (MediaFileLibretro::HasVfsInterface() && Exists(path))
+    {
+        std::string old;
 
-    if (ok)
-        RemoveFile(old.c_str());
-    else if (moved)
-        RenameFile(old.c_str(), path);
+        if (!unused_sibling(path, &old) || !RenameFile(path, old.c_str()))
+            return false;
 
-    return ok;
+        if (RenameFile(temporary, path))
+        {
+            RemoveFile(old.c_str());
+            return true;
+        }
+
+        if (!RenameFile(old.c_str(), path))
+            Error("Unable to restore %s, original retained at %s", path, old.c_str());
+    }
+#endif
+
+    return false;
 }
 
 bool MediaFile::RenameFile(const char* from, const char* to)

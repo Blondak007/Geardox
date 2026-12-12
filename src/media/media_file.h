@@ -43,6 +43,8 @@ public:
     static bool IsFolderLink(const char* path);
     static bool ReadFile(const char* path, u64 max_size, std::vector<u8>* data, bool allow_empty = false);
     static bool ReadFile(const char* path, u64 max_size, std::string* data, bool allow_empty = false);
+    static bool CanWriteToFolder(const std::string& folder);
+    static bool CreateTemporary(const std::string& path, std::string* temporary);
     static bool WriteFileAtomic(const char* path, const void* data, u64 size);
     static bool MoveIntoPlace(const char* temporary, const char* path);
     static bool RenameFile(const char* from, const char* to);

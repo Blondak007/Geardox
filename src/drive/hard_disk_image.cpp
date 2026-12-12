@@ -402,7 +402,11 @@ bool HardDiskImage::Save(const char* path)
     if (!IsOpen() || !IsValidPointer(path) || (path[0] == 0))
         return false;
 
-    std::string temporary = std::string(path) + ".tmp";
+    std::string temporary;
+
+    if (!MediaFile::CreateTemporary(path, &temporary))
+        return false;
+
     bool ok = WriteImage(temporary.c_str()) && MediaFile::MoveIntoPlace(temporary.c_str(), path);
 
     if (!ok)
@@ -515,7 +519,11 @@ bool HardDiskImage::GetDataInfo(u64* size, s64* modified) const
 
 bool HardDiskImage::CreateWorkingCopy()
 {
-    std::string temporary = m_working_path + ".tmp";
+    std::string temporary;
+
+    if (!MediaFile::CreateTemporary(m_working_path, &temporary))
+        return false;
+
     bool ok = WriteImage(temporary.c_str());
     MediaFile* existing = ok ? MediaFile::OpenFile(m_working_path.c_str()) : NULL;
     ok = ok && !IsValidPointer(existing) && MediaFile::RenameFile(temporary.c_str(), m_working_path.c_str());
