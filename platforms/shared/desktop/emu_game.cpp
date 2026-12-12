@@ -163,7 +163,7 @@ void emu_game_prepare_thread(void)
         const char* path = disk.GetHardDisk(i);
 
         if ((path[0] != 0) && emu_hard_disk_is_image(path))
-            emu_hard_disk_prepare_image(i, path, false, i == 0 ? disk.GetWorkingPath().c_str() : NULL);
+            emu_hard_disk_prepare_image(i, path, false, disk.GetWorkingPath(i).c_str());
     }
 
     for (int drive = 0; drive < 2; drive++)

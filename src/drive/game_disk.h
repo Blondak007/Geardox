@@ -101,7 +101,7 @@ public:
     std::string GetSourceSetting() const;
     const char* GetFolder() const;
     std::string GetSavesPath() const;
-    std::string GetWorkingPath() const;
+    std::string GetWorkingPath(int id = 0) const;
     const char* GetSettingsPath() const;
     std::string GetKeysPath() const;
     bool IsWritingToSaves() const;

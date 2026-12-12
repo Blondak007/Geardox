@@ -1274,7 +1274,7 @@ bool GameDisk::Prepare(const GDOX_Machine_Config& machine)
         std::string key = m_key + format_string("|disk %d", i) +
             (m_machine_slot > 1 ? format_string("|machine %d", m_machine_slot) : std::string());
         m_hard_disk_sources[i] = FolderDisk::OpenSource(m_hard_disks[i].c_str(), m_disks_directory.c_str(),
-            m_temp_directory.c_str(), &error, key.c_str());
+            m_temp_directory.c_str(), &error, key.c_str(), m_write_saves);
 
         if (!IsValidPointer(m_hard_disk_sources[i]))
         {
@@ -1713,10 +1713,19 @@ std::string GameDisk::GetSavesPath() const
     return m_write_saves ? path_join(m_disk_folder, k_game_disk_saves) : m_source;
 }
 
-std::string GameDisk::GetWorkingPath() const
+std::string GameDisk::GetWorkingPath(int id) const
 {
-    bool working = m_source_image && (m_write_saves || ends_with_no_case(m_source.c_str(), ".chd"));
-    return working ? path_join(m_disk_folder, k_game_disk_working) : std::string();
+    if (id == 0)
+    {
+        bool working = m_source_image && (m_write_saves || ends_with_no_case(m_source.c_str(), ".chd"));
+        return working ? path_join(m_disk_folder, k_game_disk_working) : std::string();
+    }
+
+    if (!m_write_saves || (id < 0) || (id >= GDOX_MAX_HARD_DISKS) || m_hard_disks[id].empty())
+        return std::string();
+
+    std::string key = crc_key(m_hard_disks[id]);
+    return path_join(m_disk_folder, format_string("Disk%d.%s.hdd", id, key.c_str()));
 }
 
 const char* GameDisk::GetSettingsPath() const

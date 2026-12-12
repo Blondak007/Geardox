@@ -3773,7 +3773,8 @@ static void game_attach_hard_disks(bool folders_only)
     {
         FolderDisk* folder = game_disk.TakeHardDisk(id);
         bool attached = IsValidPointer(folder) ? core->AttachHardDisk(id, folder) : (folders_only ||
-            (game_disk.GetHardDisk(id)[0] == 0) || core->AttachHardDisk(id, game_disk.GetHardDisk(id), false, ""));
+            (game_disk.GetHardDisk(id)[0] == 0) || core->AttachHardDisk(id, game_disk.GetHardDisk(id), false,
+                game_disk.GetWorkingPath(id).c_str()));
 
         if (!attached)
             log_cb(RETRO_LOG_ERROR, "Unable to attach the game's hard disk %s\n", game_disk.GetHardDisk(id));

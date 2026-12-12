@@ -618,7 +618,7 @@ FolderDisk::~FolderDisk()
 }
 
 FolderDisk* FolderDisk::OpenSource(const char* source, const char* save_folder, const char* temp_folder,
-    std::string* error, const char* key_text)
+    std::string* error, const char* key_text, bool write_saves)
 {
     std::string path = trim_trailing_separators(source);
     bool zip = ends_with_no_case(path.c_str(), ".zip");
@@ -643,7 +643,7 @@ FolderDisk* FolderDisk::OpenSource(const char* source, const char* save_folder, 
         }
     }
 
-    bool overlay = zip || !IsWritable(path);
+    bool overlay = write_saves || zip || !IsWritable(path);
     std::string saves = overlay ? path_join(data, k_folder_disk_saves) : std::string();
     std::vector<FolderDisk_Layer> layers(1);
     layers[0].folder = overlay ? saves : path;
