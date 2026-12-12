@@ -100,6 +100,9 @@ bool MediaFileLibretro::IsDirectory(const char* path)
         return ((flags & RETRO_VFS_STAT_IS_VALID) != 0) && ((flags & RETRO_VFS_STAT_IS_DIRECTORY) != 0);
     }
 
+    if (!HasVfsDirectories())
+        return false;
+
     retro_vfs_dir_handle* dir = s_vfs_interface->opendir(path, false);
 
     if (!IsValidPointer(dir))

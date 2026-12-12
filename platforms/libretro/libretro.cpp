@@ -29,6 +29,7 @@
 #include "libretro.h"
 #include "geardox.h"
 #include "media/media_file.h"
+#include "media/media_file_libretro.h"
 #include "media/crc.h"
 #include "audio/midi_synth_host.h"
 #include "common/idle_flush.h"
@@ -441,6 +442,9 @@ void retro_init(void)
         retro_system_directory[0] = 0;
 
     log_cb(RETRO_LOG_INFO, "%s (%s) libretro\n", GDOX_TITLE, GDOX_VERSION);
+
+    if (MediaFileLibretro::HasVfsInterface() && !MediaFileLibretro::HasVfsDirectories())
+        log_cb(RETRO_LOG_WARN, "The frontend VFS does not support directory access. Folder loads are unavailable.\n");
 
     core = new GeardoxCore();
     core->Init();
