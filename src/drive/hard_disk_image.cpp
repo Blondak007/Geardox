@@ -19,6 +19,7 @@
 
 #include <algorithm>
 #include <chrono>
+#include <errno.h>
 #include <libchdr/chd.h>
 #include "hard_disk_image.h"
 #include "floppy_image.h"
@@ -131,6 +132,7 @@ HardDiskImage::HardDiskImage()
     m_overlay_blocks = 0;
     m_write_count = 0;
     m_flush_failed = false;
+    m_working_created = false;
     m_session = 0;
     m_next_write = 1;
     m_last_write = 0;
@@ -162,11 +164,33 @@ bool HardDiskImage::Open(const char* path, bool write_protected, const char* wor
 
     if (copy_on_write)
     {
-        m_file = MediaFile::OpenFile(working_path, !write_protected);
-        working_copy = IsValidPointer(m_file);
+        errno = 0;
+        working_copy = MediaFile::Exists(working_path);
+
+        if (!working_copy && (errno != 0) && (errno != ENOENT))
+        {
+            Error("Unable to check hard disk working copy %s", working_path);
+            return false;
+        }
 
         if (working_copy)
-            Log("Hard disk working copy %s", working_path);
+        {
+            m_file = MediaFile::OpenFile(working_path, !write_protected);
+
+            if (!IsValidPointer(m_file) && !write_protected)
+            {
+                m_file = MediaFile::OpenFile(working_path);
+                write_protected = true;
+            }
+
+            if (!IsValidPointer(m_file))
+            {
+                Error("Unable to open hard disk working copy %s", working_path);
+                return false;
+            }
+
+            Log("Hard disk working copy %s%s", working_path, write_protected ? ", write protected" : "");
+        }
         else if (!write_protected)
             m_working_path = working_path;
     }
@@ -282,6 +306,7 @@ void HardDiskImage::Discard()
     m_overlay.clear();
     m_overlay_blocks = 0;
     m_flush_failed = false;
+    m_working_created = false;
     m_session = 0;
     m_next_write = 1;
     m_last_write = 0;
@@ -528,19 +553,23 @@ bool HardDiskImage::GetDataInfo(u64* size, s64* modified) const
 
 bool HardDiskImage::CreateWorkingCopy()
 {
-    std::string temporary;
+    if (!m_working_created)
+    {
+        std::string temporary;
 
-    if (!MediaFile::CreateTemporary(m_working_path, &temporary))
-        return false;
+        if (!MediaFile::CreateTemporary(m_working_path, &temporary))
+            return false;
 
-    bool ok = WriteImage(temporary.c_str());
-    MediaFile* existing = ok ? MediaFile::OpenFile(m_working_path.c_str()) : NULL;
-    ok = ok && !IsValidPointer(existing) && MediaFile::RenameFile(temporary.c_str(), m_working_path.c_str());
-    SafeDelete(existing);
-    MediaFile* file = ok ? MediaFile::OpenFile(m_working_path.c_str(), true) : NULL;
+        if (!WriteImage(temporary.c_str()) || !MediaFile::InstallNew(temporary.c_str(), m_working_path.c_str()))
+        {
+            MediaFile::RemoveFile(temporary.c_str());
+            return false;
+        }
 
-    if (!ok)
-        MediaFile::RemoveFile(temporary.c_str());
+        m_working_created = true;
+    }
+
+    MediaFile* file = MediaFile::OpenFile(m_working_path.c_str(), true);
 
     if (!IsValidPointer(file))
         return false;

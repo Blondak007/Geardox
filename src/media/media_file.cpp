@@ -369,6 +369,37 @@ bool MediaFile::WriteFileAtomic(const char* path, const void* data, u64 size)
     return ok;
 }
 
+bool MediaFile::InstallNew(const char* temporary, const char* path)
+{
+#if defined(__LIBRETRO__)
+    if (MediaFileLibretro::HasVfsInterface())
+    {
+        std::string lock = std::string(path) + ".install";
+
+        if (!MediaFileLibretro::MakeDirectory(lock.c_str(), true))
+            return false;
+
+        bool installed = !Exists(path) && RenameFile(temporary, path);
+        DeleteDirectory(lock.c_str());
+        return installed;
+    }
+#endif
+
+#if defined(_WIN32)
+    return MoveFileW(utf8_to_wstring(temporary).c_str(), utf8_to_wstring(path).c_str()) != 0;
+#elif defined(__APPLE__) && defined(RENAME_EXCL)
+    return renamex_np(temporary, path, RENAME_EXCL) == 0;
+#elif defined(PROCESS_UTILS_POSIX)
+    if (link(temporary, path) != 0)
+        return false;
+
+    RemoveFile(temporary);
+    return true;
+#else
+    return false;
+#endif
+}
+
 bool MediaFile::MoveIntoPlace(const char* temporary, const char* path)
 {
     if (IsDirectory(path))

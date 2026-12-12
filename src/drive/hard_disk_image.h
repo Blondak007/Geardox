@@ -119,6 +119,7 @@ private:
     u32 m_overlay_blocks;
     u32 m_write_count;
     bool m_flush_failed;
+    bool m_working_created;
     u64 m_session;
     u64 m_next_write;
     u64 m_last_write;

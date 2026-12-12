@@ -46,6 +46,7 @@ public:
     static bool CanWriteToFolder(const std::string& folder);
     static bool CreateTemporary(const std::string& path, std::string* temporary);
     static bool WriteFileAtomic(const char* path, const void* data, u64 size);
+    static bool InstallNew(const char* temporary, const char* path);
     static bool MoveIntoPlace(const char* temporary, const char* path);
     static bool RenameFile(const char* from, const char* to);
     static bool RemoveFile(const char* path);
