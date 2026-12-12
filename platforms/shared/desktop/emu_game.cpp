@@ -214,6 +214,9 @@ bool emu_game_start(void)
     for (int i = 0; i < GDOX_MAX_HARD_DISKS; i++)
         saved = emu_hard_disk_save_changes(i) && saved;
 
+    for (int i = 0; saved && (i < GDOX_MAX_HARD_DISKS); i++)
+        saved = emu_hard_disk_detach(i);
+
     if (!saved)
     {
         error_text = "Unable to save the hard disk changes. The disks stay attached until they are saved.";
@@ -228,9 +231,6 @@ bool emu_game_start(void)
 
         return false;
     }
-
-    for (int i = 0; i < GDOX_MAX_HARD_DISKS; i++)
-        emu_hard_disk_detach(i);
 
     if (disk.IsImage() ? !emu_hard_disk_attach_prepared_image(0, true) : !emu_hard_disk_attach_game(0, disk.TakeDisk()))
     {
@@ -342,10 +342,8 @@ bool emu_game_close(bool force)
         if (!info.game)
             continue;
 
-        if (force)
-            core->DetachHardDisk(i);
-        else
-            emu_hard_disk_detach(i);
+        if (!(force ? core->DetachHardDisk(i, true) : emu_hard_disk_detach(i)))
+            return false;
     }
 
     for (int drive = 0; drive < 2; drive++)
@@ -443,7 +441,8 @@ bool emu_game_update(void)
     {
         bool quit = disk.GetExit() == GDOX_GAME_EXIT_QUIT;
         gui_notify(gui_NotificationInfo, ICON_MD_POWER_SETTINGS_NEW, "The game powered the machine off", disk.GetName(), "power");
-        emu_game_close();
+        if (!emu_game_close())
+            return true;
 
         if (quit)
         {

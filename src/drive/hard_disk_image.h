@@ -53,7 +53,8 @@ public:
     ~HardDiskImage();
     bool Open(const char* path, bool write_protected, const char* working_path = NULL);
     bool Open(HardDiskSource* source, const char* path);
-    void Close();
+    bool Close();
+    void Discard();
     bool IsOpen() const;
     const char* GetPath() const;
     const char* GetFileName() const;

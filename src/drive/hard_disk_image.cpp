@@ -145,12 +145,14 @@ HardDiskImage::HardDiskImage()
 
 HardDiskImage::~HardDiskImage()
 {
-    Close();
+    if (!Close())
+        Discard();
 }
 
 bool HardDiskImage::Open(const char* path, bool write_protected, const char* working_path)
 {
-    Close();
+    if (!Close())
+        return false;
 
     if (!IsValidPointer(path) || (path[0] == 0))
         return false;
@@ -239,7 +241,8 @@ bool HardDiskImage::Open(const char* path, bool write_protected, const char* wor
 
 bool HardDiskImage::Open(HardDiskSource* source, const char* path)
 {
-    Close();
+    if (!Close())
+        return false;
 
     if (!IsValidPointer(source) || !IsValidPointer(path) || (source->GetBlocks() == 0))
         return false;
@@ -252,11 +255,17 @@ bool HardDiskImage::Open(HardDiskSource* source, const char* path)
     return true;
 }
 
-void HardDiskImage::Close()
+bool HardDiskImage::Close()
 {
-    if (IsOpen() && (m_overlay_blocks != 0))
-        Flush();
+    if ((m_overlay_blocks != 0) && !Flush())
+        return false;
 
+    Discard();
+    return true;
+}
+
+void HardDiskImage::Discard()
+{
     InitPointer(m_source);
     SafeDelete(m_file);
     CloseChd();

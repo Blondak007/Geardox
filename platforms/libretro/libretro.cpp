@@ -90,6 +90,7 @@ static char retro_save_directory[4096];
 static char retro_system_directory[4096];
 static char retro_game_path[4096];
 static bool content_loaded = false;
+static int shutdown_retry = 0;
 
 static GeardoxCore* core;
 static GDOX_Runtime_Info runtime_info;
@@ -253,8 +254,9 @@ static void update_floppy_drive(void);
 static bool disk_load(const char* path);
 static void game_message(const GameDisk_Message& message);
 static bool game_open(const char* path, bool* game);
-static void game_end(void);
-static bool game_rebuild(void);
+static bool game_end(void);
+static bool game_rebuild(bool* rebuilt);
+static void request_shutdown(void);
 static void game_attach_hard_disks(bool folders_only);
 static std::string get_temp_path(void);
 static std::string get_save_folder(const char* folder);
@@ -535,7 +537,14 @@ void retro_reset(void)
     else
         core->SetBootDevice(boot_device);
 
-    if (game_active && game_rebuild())
+    bool rebuilt = false;
+
+    if (game_active && !game_rebuild(&rebuilt))
+        return;
+
+    shutdown_retry = 0;
+
+    if (rebuilt)
         core->PowerOn();
     else
         core->ResetMedia();
@@ -582,8 +591,39 @@ void retro_get_system_av_info(struct retro_system_av_info *info)
     current_fps = (float)info->timing.fps;
 }
 
+static void request_shutdown(void)
+{
+    if (!core->FlushHardDisks() || !game_end())
+    {
+        if (shutdown_retry == 0)
+            show_message("Unable to save hard disk changes. Retrying before shutdown.", 3, RETRO_LOG_ERROR);
+
+        shutdown_retry = 60;
+        return;
+    }
+
+    shutdown_retry = 0;
+    core->AcknowledgePowerOff();
+    show_message("Powered off by software", 2, RETRO_LOG_INFO);
+    log_cb(RETRO_LOG_INFO, "The guest powered the machine off\n");
+    environ_cb(RETRO_ENVIRONMENT_SHUTDOWN, NULL);
+}
+
 void retro_run(void)
 {
+    if (shutdown_retry > 0)
+    {
+        input_poll_cb();
+        video_cb(frame_buffer, runtime_info.screen_width, runtime_info.screen_height, runtime_info.screen_width * sizeof(u32));
+
+        if (shutdown_retry == 1)
+            request_shutdown();
+        else
+            shutdown_retry--;
+
+        return;
+    }
+
     bool core_options_updated = false;
 
     if (environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE_UPDATE, &core_options_updated) && core_options_updated)
@@ -638,20 +678,8 @@ void retro_run(void)
     hard_disk_update();
     cmos_update();
 
-    if (core->IsPowerOffRequested())
-    {
-        core->AcknowledgePowerOff();
-        show_message("Powered off by software", 2, RETRO_LOG_INFO);
-        log_cb(RETRO_LOG_INFO, "The guest powered the machine off\n");
-        game_end();
-        environ_cb(RETRO_ENVIRONMENT_SHUTDOWN, NULL);
-    }
-    else if (powered && !core->IsPoweredOn())
-    {
-        show_message("Powered off by software", 2, RETRO_LOG_INFO);
-        log_cb(RETRO_LOG_INFO, "Powered off by software\n");
-        environ_cb(RETRO_ENVIRONMENT_SHUTDOWN, NULL);
-    }
+    if (core->IsPowerOffRequested() || (powered && !core->IsPoweredOn()))
+        request_shutdown();
 
     retro_system_av_info info;
     get_system_av_info(&info);
@@ -972,9 +1000,7 @@ static void unload_content(void)
         core->EjectFloppy(i);
     }
 
-    if (!core->FlushHardDisks())
-        log_cb(RETRO_LOG_ERROR, "Unable to save the hard disk changes\n");
-
+    shutdown_retry = 0;
     cmos_save();
     cmos_shared_active = false;
     core->GetKeyMapper()->Close();
@@ -986,7 +1012,7 @@ static void unload_content(void)
 
     for (int i = 0; i < GDOX_MAX_HARD_DISKS; i++)
     {
-        core->DetachHardDisk(i);
+        core->DetachHardDisk(i, true);
         hard_disk_working_path[i].clear();
     }
 
@@ -3754,7 +3780,7 @@ static void game_attach_hard_disks(bool folders_only)
     }
 }
 
-static bool game_rebuild(void)
+static bool game_rebuild(bool* rebuilt)
 {
     GDOX_Machine_Settings settings;
     game_disk.SetProgram(game_program);
@@ -3762,14 +3788,21 @@ static bool game_rebuild(void)
     core->SetGameSettings(settings, game_disk.GetName());
 
     if (!game_disk.NeedsRestart(core->GetPendingMachineConfig()))
-        return false;
+        return true;
 
+    if (!core->FlushHardDisks())
+    {
+        show_message("Unable to save hard disk changes. Reset cancelled.", 3, RETRO_LOG_ERROR);
+        return false;
+    }
+
+    *rebuilt = true;
     core->PowerOff();
 
     for (int id = 0; id < GDOX_MAX_HARD_DISKS; id++)
     {
-        if (IsValidPointer(core->GetFolderDisk(id)))
-            core->DetachHardDisk(id);
+        if (IsValidPointer(core->GetFolderDisk(id)) && !core->DetachHardDisk(id))
+            return false;
     }
 
     log_write_back();
@@ -3794,30 +3827,28 @@ static bool game_rebuild(void)
     return true;
 }
 
-static void game_end(void)
+static bool game_end(void)
 {
     if (!game_active)
-        return;
-
-    game_active = false;
+        return true;
 
     if (core->IsPoweredOn())
         core->PowerOff();
 
-    core->DetachHardDisk(0);
-
-    for (int id = 1; id < GDOX_MAX_HARD_DISKS; id++)
+    for (int id = 0; id < GDOX_MAX_HARD_DISKS; id++)
     {
-        if (game_disk.GetHardDisk(id)[0] != 0)
-            core->DetachHardDisk(id);
+        if (((id == 0) || (game_disk.GetHardDisk(id)[0] != 0)) && !core->DetachHardDisk(id))
+            return false;
     }
 
+    game_active = false;
     log_write_back();
     game_disk.Close();
     core->ClearGameSettings();
     core->SetGameTarget(-1);
     core->GetVideo()->SetCGAOutput(cga_output);
     update_core_options_display();
+    return true;
 }
 
 static void log_write_back(void)

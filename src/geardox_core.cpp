@@ -217,7 +217,7 @@ GeardoxCore::~GeardoxCore()
     SafeDelete(m_fdc);
     for (int i = 0; IsValidPointer(m_ide) && (i < GDOX_MAX_HARD_DISKS); i++)
     {
-        CloseHardDisk(i);
+        CloseHardDisk(i, true);
         SafeDelete(m_pending_folder_disks[i]);
         SafeDelete(m_pending_images[i]);
         SafeDelete(m_hard_disk_results[i]);
@@ -1338,10 +1338,12 @@ bool GeardoxCore::AttachHardDisk(int id, const char* path, bool write_protected,
     }
     else
     {
+        if (!CloseHardDisk(id))
+            return false;
+
         m_hard_disk_pending[id] = false;
         SafeDelete(m_pending_folder_disks[id]);
         SafeDelete(m_pending_images[id]);
-        CloseHardDisk(id);
 
         if (!m_ide->GetDisk(id)->Attach(path, write_protected, working_path))
             return false;
@@ -1378,10 +1380,15 @@ bool GeardoxCore::AttachHardDisk(int id, FolderDisk* disk)
     }
     else
     {
+        if (!CloseHardDisk(id))
+        {
+            SafeDelete(disk);
+            return false;
+        }
+
         m_hard_disk_pending[id] = false;
         SafeDelete(m_pending_folder_disks[id]);
         SafeDelete(m_pending_images[id]);
-        CloseHardDisk(id);
 
         if (!AttachFolderDisk(id, disk))
             return false;
@@ -1431,10 +1438,15 @@ bool GeardoxCore::AttachHardDisk(int id, HardDiskImage* image, bool write_protec
     }
     else
     {
+        if (!CloseHardDisk(id))
+        {
+            SafeDelete(image);
+            return false;
+        }
+
         m_hard_disk_pending[id] = false;
         SafeDelete(m_pending_folder_disks[id]);
         SafeDelete(m_pending_images[id]);
-        CloseHardDisk(id);
 
         if (!m_ide->GetDisk(id)->Attach(image))
             return false;
@@ -1490,21 +1502,39 @@ bool GeardoxCore::AttachFolderDisk(int id, FolderDisk* disk)
     return true;
 }
 
-void GeardoxCore::CloseHardDisk(int id)
+bool GeardoxCore::CloseHardDisk(int id, bool force)
 {
     HardDiskImage* image = m_ide->GetDisk(id)->GetImage();
 
-    if (IsValidPointer(m_folder_disks[id]))
+    if (!image->Flush())
     {
-        image->Flush();
+        if (!force)
+            return false;
+
+        std::string name = format_string("Recovery-%d-%llu.hdd", id, (unsigned long long)image->GetSession());
+        std::string path = path_join(m_hard_disk_mark_folder, name);
+
+        if (!m_hard_disk_mark_folder.empty() && MediaFile::MakeDirectories(m_hard_disk_mark_folder.c_str()) &&
+            !MediaFile::Exists(path.c_str()) && image->Save(path.c_str()))
+            Log("Unflushed changes to %s saved in %s", image->GetPath(), path.c_str());
+        else
+            Error("Unable to recover unsaved changes to %s at %s", image->GetPath(), path.c_str());
+
+        image->Discard();
+    }
+    else if (IsValidPointer(m_folder_disks[id]))
+    {
         m_folder_disks[id]->Close(image->GetSession(), image->GetLastWrite(), image->IsResumed(), m_hard_disk_results[id]);
         m_closed_hard_disks = SET_BIT(m_closed_hard_disks, id);
     }
-    else if (image->IsOpen() && image->Flush())
+    else if (image->IsOpen())
         image->SaveEndMark(m_hard_disk_mark_folder.c_str());
 
-    m_ide->GetDisk(id)->Detach();
+    if (!m_ide->GetDisk(id)->Detach())
+        return false;
+
     SafeDelete(m_folder_disks[id]);
+    return true;
 }
 
 void GeardoxCore::MarkHardDisk(int id)
@@ -1513,10 +1543,13 @@ void GeardoxCore::MarkHardDisk(int id)
         m_ide->GetDisk(id)->GetImage()->LoadEndMark(m_hard_disk_mark_folder.c_str());
 }
 
-void GeardoxCore::DetachHardDisk(int id)
+bool GeardoxCore::DetachHardDisk(int id, bool force)
 {
     if ((id < 0) || (id >= GDOX_MAX_HARD_DISKS) || !IsValidPointer(m_ide))
-        return;
+        return false;
+
+    if (!m_powered && !CloseHardDisk(id, force))
+        return false;
 
     SafeDelete(m_pending_folder_disks[id]);
     SafeDelete(m_pending_images[id]);
@@ -1527,15 +1560,14 @@ void GeardoxCore::DetachHardDisk(int id)
         m_hard_disk_pending[id] = m_ide->GetDisk(id)->IsAttached();
     }
     else
-    {
         m_hard_disk_pending[id] = false;
-        CloseHardDisk(id);
-    }
 
     ResolveMachineConfig();
 
     if (!IsMachineConfigPending())
         m_machine_report = m_pending_machine_report;
+
+    return true;
 }
 
 bool GeardoxCore::FlushHardDisks()
@@ -1747,14 +1779,13 @@ void GeardoxCore::ApplyHardDisks()
         if (!m_hard_disk_pending[i])
             continue;
 
-        if (!m_ide->GetDisk(i)->GetImage()->Flush())
+        if (!CloseHardDisk(i))
         {
             Error("Hard disk %d stays attached until its changes are saved", i);
             continue;
         }
 
         m_hard_disk_pending[i] = false;
-        CloseHardDisk(i);
 
         if (IsValidPointer(m_pending_folder_disks[i]))
         {

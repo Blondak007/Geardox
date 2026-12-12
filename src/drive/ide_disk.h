@@ -93,7 +93,7 @@ public:
     bool Attach(const char* path, bool write_protected, const char* working_path = NULL);
     bool Attach(HardDiskSource* source, const char* path);
     bool Attach(HardDiskImage* image);
-    void Detach();
+    bool Detach();
     bool IsAttached() const;
     HardDiskImage* GetImage();
     u8 GetStatus() const;

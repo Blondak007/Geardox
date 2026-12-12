@@ -134,7 +134,7 @@ public:
     void SetHardDiskMarkFolder(const char* folder);
     const FolderDisk_Result& GetHardDiskResult(int id) const;
     u32 TakeClosedHardDisks();
-    void DetachHardDisk(int id);
+    bool DetachHardDisk(int id, bool force = false);
     bool FlushHardDisks();
     bool IsHardDiskPending(int id) const;
     const char* GetPendingHardDiskPath(int id) const;
@@ -266,7 +266,7 @@ private:
     void ResolveMachineConfig();
     void ApplyHardDisks();
     bool AttachFolderDisk(int id, FolderDisk* disk);
-    void CloseHardDisk(int id);
+    bool CloseHardDisk(int id, bool force = false);
     void MarkHardDisk(int id);
     bool HasMemoryHole() const;
     u32 GetMemoryHoleStart() const;

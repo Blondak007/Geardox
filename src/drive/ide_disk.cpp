@@ -119,10 +119,13 @@ bool IdeDisk::Attach(HardDiskImage* image)
     return true;
 }
 
-void IdeDisk::Detach()
+bool IdeDisk::Detach()
 {
-    m_image->Close();
+    if (!m_image->Close())
+        return false;
+
     Reset();
+    return true;
 }
 
 bool IdeDisk::IsAttached() const

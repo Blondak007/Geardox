@@ -340,8 +340,8 @@ bool emu_hard_disk_recreate_builtin(int system)
             id = i;
     }
 
-    if (id >= 0)
-        emu_get_core()->DetachHardDisk(id);
+    if ((id >= 0) && !emu_get_core()->DetachHardDisk(id))
+        return false;
 
     bool written = make_builtin(system, true);
 
@@ -417,10 +417,9 @@ bool emu_hard_disk_attach_game(int id, FolderDisk* disk)
 
 bool emu_hard_disk_detach(int id)
 {
-    if (!emu_hard_disk_save_changes(id))
+    if (!emu_hard_disk_save_changes(id) || !emu_get_core()->DetachHardDisk(id))
         return false;
 
-    emu_get_core()->DetachHardDisk(id);
     game_disks[id] = false;
     return true;
 }
