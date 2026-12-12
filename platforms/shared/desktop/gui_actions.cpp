@@ -38,7 +38,7 @@
 #include "utils.h"
 #include "video_recorder.h"
 
-static std::string get_auto_file_path(int dir_option, const std::string& custom_path, const char* default_path,
+static std::string reserve_auto_file_path(int dir_option, const std::string& custom_path, const char* default_path,
     const char* extension);
 
 void gui_action_load_defaults(void)
@@ -216,13 +216,21 @@ void gui_action_save_screenshot(const char* path)
             file_path += ".png";
     }
     else
-        file_path = get_auto_file_path(config_emulator.screenshots_dir_option, config_emulator.screenshots_path,
+        file_path = reserve_auto_file_path(config_emulator.screenshots_dir_option, config_emulator.screenshots_path,
             config_default_screenshots_path, ".png");
+
+    if (file_path.empty())
+        return;
 
     if (emu_save_screenshot(file_path.c_str()))
         gui_notify(gui_NotificationSuccess, ICON_MD_PHOTO_CAMERA, "Screenshot saved", file_path.c_str());
     else
+    {
+        if (!IsValidPointer(path) || !path[0])
+            remove_file_utf8(file_path.c_str());
+
         gui_notify(gui_NotificationError, NULL, "Unable to save screenshot", file_path.c_str());
+    }
 }
 
 bool gui_action_start_video_recording(const char* path)
@@ -235,11 +243,17 @@ bool gui_action_start_video_recording(const char* path)
     if (IsValidPointer(path) && path[0] != '\0')
         file_path = path;
     else
-        file_path = get_auto_file_path(config_emulator.video_recordings_dir_option, config_emulator.video_recordings_path,
+        file_path = reserve_auto_file_path(config_emulator.video_recordings_dir_option, config_emulator.video_recordings_path,
             config_default_video_recordings_path, ".avi");
+
+    if (file_path.empty())
+        return false;
 
     if (!emu_start_video_recording(file_path.c_str()))
     {
+        if (!IsValidPointer(path) || !path[0])
+            remove_file_utf8(file_path.c_str());
+
         gui_notify(gui_NotificationError, NULL, "Unable to start video recording", file_path.c_str());
         return false;
     }
@@ -410,7 +424,7 @@ void gui_action_associate_files(void)
 }
 #endif
 
-static std::string get_auto_file_path(int dir_option, const std::string& custom_path, const char* default_path,
+static std::string reserve_auto_file_path(int dir_option, const std::string& custom_path, const char* default_path,
     const char* extension)
 {
     char date_time[32];
@@ -434,10 +448,19 @@ static std::string get_auto_file_path(int dir_option, const std::string& custom_
     }
 
     create_directory_tree_if_not_exists(base_path.c_str());
-    std::string file_path = base_path;
-    append_path_component(file_path, media_name.c_str());
-    file_path += " - ";
-    file_path += date_time;
-    file_path += extension;
-    return file_path;
+    std::string stem = path_join(base_path, media_name + " - " + date_time);
+
+    for (int i = 1; i <= 1000; i++)
+    {
+        std::string path = i == 1 ? stem + extension : stem + format_string(" (%d)", i) + extension;
+
+        if (create_file_exclusive_utf8(path.c_str(), "", 0))
+            return path;
+
+        if (!path_exists(path.c_str()))
+            break;
+    }
+
+    gui_notify(gui_NotificationError, NULL, "Unable to create a capture file", base_path.c_str());
+    return "";
 }
