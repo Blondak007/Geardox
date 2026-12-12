@@ -313,9 +313,10 @@ void rewind_push(bool frame_completed)
     snapshot->display_height = runtime.display_height;
 
     if (config_debug.debug)
+    {
         call_stacks[head] = emu_get_core()->GetI386()->GetDisassemblerCallStack();
-    else
-        call_stacks[head].clear();
+        stored_size += call_stacks[head].capacity() * sizeof(I386_CallStackEntry);
+    }
 
 #if defined(REWIND_CHECK)
     snapshot->state_hash = check_hash(newest, size);
@@ -823,7 +824,8 @@ static void release_snapshot(int index)
     snapshot->delta_size = 0;
     snapshot->keyframe_size = 0;
     snapshot->state_size = 0;
-    call_stacks[index].clear();
+    stored_size -= call_stacks[index].capacity() * sizeof(I386_CallStackEntry);
+    std::vector<I386_CallStackEntry>().swap(call_stacks[index]);
 }
 
 static void enforce_limits(void)
