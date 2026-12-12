@@ -52,11 +52,11 @@ public:
     void Init(GeardoxCore* core, GdbServer* server);
     void SetWaitProgram(bool wait);
     void Pump();
+    void Detach();
     void OnProgramEvent(u8 type);
 
 private:
     void Connect();
-    void Detach();
     bool IsHolding();
     void Handle(const std::string& packet);
     void CheckStop();
@@ -76,6 +76,7 @@ private:
     void ClearBreakpoints();
     std::string Monitor(const std::string& command);
     std::string Query(const std::string& packet);
+    bool Break();
     void Resume(bool step);
     u32 GetBase();
     bool IsCode32();
@@ -86,6 +87,7 @@ private:
     DebugAdapter* m_adapter;
     unsigned int m_connection;
     bool m_attached;
+    bool m_resume_on_detach;
     bool m_running;
     bool m_wait_program;
     bool m_holding;

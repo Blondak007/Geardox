@@ -48,6 +48,7 @@ GdbTarget::GdbTarget()
     InitPointer(m_adapter);
     m_connection = 0;
     m_attached = false;
+    m_resume_on_detach = false;
     m_running = false;
     m_wait_program = false;
     m_holding = false;
@@ -81,21 +82,17 @@ void GdbTarget::SetWaitProgram(bool wait)
 
 void GdbTarget::Pump()
 {
-    if (!IsValidPointer(m_server) || !m_server->IsRunning())
+    if (!IsValidPointer(m_server) || !m_server->IsRunning() || !m_server->IsConnected())
+    {
+        Detach();
         return;
+    }
 
     if (m_server->GetConnection() != m_connection)
     {
+        Detach();
         m_connection = m_server->GetConnection();
         Connect();
-    }
-
-    if (!m_server->IsConnected())
-    {
-        if (m_attached)
-            Detach();
-
-        return;
     }
 
     if (IsHolding())
@@ -107,7 +104,7 @@ void GdbTarget::Pump()
     std::string packet;
     int wait = 0;
 
-    while (m_server->Pop(packet, wait))
+    while (m_attached && m_server->Pop(packet, wait))
     {
         Handle(packet);
         CheckStop();
@@ -135,6 +132,7 @@ void GdbTarget::Connect()
 {
     ClearBreakpoints();
     m_attached = true;
+    m_resume_on_detach = m_wait_program && !emu_is_paused();
     m_running = false;
     m_exited = false;
     m_interrupted = false;
@@ -147,11 +145,17 @@ void GdbTarget::Connect()
 
 void GdbTarget::Detach()
 {
+    if (!m_attached)
+        return;
+
     ClearBreakpoints();
     m_attached = false;
     m_running = false;
+    m_holding = false;
+    m_mode = GDB_ADDRESS_AUTO;
+    m_base_override = false;
 
-    if (emu_is_debug_idle())
+    if (m_resume_on_detach && emu_is_debug_idle() && !emu_is_paused())
         emu_debug_continue();
 }
 
@@ -178,11 +182,8 @@ void GdbTarget::Handle(const std::string& packet)
 {
     if (packet == GDB_SERVER_INTERRUPT)
     {
-        if (!emu_is_debug_idle())
-        {
+        if (Break())
             m_interrupted = true;
-            emu_debug_break();
-        }
 
         return;
     }
@@ -198,9 +199,7 @@ void GdbTarget::Handle(const std::string& packet)
     switch (packet[0])
     {
         case '?':
-            if (!emu_is_debug_idle())
-                emu_debug_break();
-
+            Break();
             m_running = false;
             Reply("T05thread:1;");
             break;
@@ -326,9 +325,7 @@ void GdbTarget::Handle(const std::string& packet)
                     Resume(true);
                 else if (action == 't')
                 {
-                    if (!emu_is_debug_idle())
-                        emu_debug_break();
-
+                    Break();
                     m_running = true;
                     m_interrupted = true;
                 }
@@ -786,6 +783,7 @@ std::string GdbTarget::Monitor(const std::string& command)
         text = emu_dev_relaunch() ? "relaunching the game\n" : "no game is open\n";
     else if (name == "reset")
     {
+        m_resume_on_detach = true;
         emu_debug_override_start(true);
         emu_reset();
         emu_debug_clear_start_override();
@@ -893,8 +891,19 @@ std::string GdbTarget::Query(const std::string& packet)
     return "";
 }
 
+bool GdbTarget::Break()
+{
+    if (emu_is_debug_idle() || emu_is_paused())
+        return false;
+
+    m_resume_on_detach = true;
+    emu_debug_break();
+    return true;
+}
+
 void GdbTarget::Resume(bool step)
 {
+    m_resume_on_detach = true;
     m_running = true;
     m_interrupted = false;
 

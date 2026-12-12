@@ -68,6 +68,7 @@ void gui_debug_init(void)
 
 void gui_debug_destroy(void)
 {
+    emu_gdb_stop();
     gui_debug_auto_save_settings();
     session_path.clear();
     gui_debug_trace_logger_shutdown();

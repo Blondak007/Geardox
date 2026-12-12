@@ -244,9 +244,7 @@ void emu_destroy(void)
     emu_dev_destroy();
     emu_dev_set_listener(NULL, NULL);
 
-    if (IsValidPointer(gdb_server))
-        gdb_server->Stop();
-
+    emu_gdb_stop();
     SafeDelete(gdb_target);
     SafeDelete(gdb_server);
 
@@ -2228,6 +2226,9 @@ void emu_gdb_stop(void)
 {
     if (IsValidPointer(gdb_server))
         gdb_server->Stop();
+
+    if (IsValidPointer(gdb_target))
+        gdb_target->Detach();
 }
 
 bool emu_gdb_is_running(void)
