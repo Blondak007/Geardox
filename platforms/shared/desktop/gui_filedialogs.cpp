@@ -130,7 +130,7 @@ void gui_file_dialog_open_rom(void)
     if (!begin_dialog())
         return;
 
-    SDL_DialogFileFilter filters[] = {
+    static const SDL_DialogFileFilter filters[] = {
         { "CD-ROM Images", "cue;ins;chd;iso;gog;zip;m3u" }
     };
     show_open_file_dialog(FileDialog_OpenMedia, filters, 1);
@@ -171,7 +171,7 @@ void gui_file_dialog_save_screenshot(void)
     if (!begin_dialog())
         return;
 
-    SDL_DialogFileFilter filters[] = { { "PNG Files", "png" } };
+    static const SDL_DialogFileFilter filters[] = { { "PNG Files", "png" } };
     show_save_file_dialog(FileDialog_SaveScreenshot, filters, 1);
 }
 
@@ -180,7 +180,7 @@ void gui_file_dialog_save_log(void)
     if (!begin_dialog())
         return;
 
-    SDL_DialogFileFilter filters[] = { { "Log Files", "txt" } };
+    static const SDL_DialogFileFilter filters[] = { { "Log Files", "txt" } };
     show_save_file_dialog(FileDialog_SaveLog, filters, 1);
 }
 
@@ -189,7 +189,7 @@ void gui_file_dialog_save_program_output(void)
     if (!begin_dialog())
         return;
 
-    SDL_DialogFileFilter filters[] = { { "Text Files", "txt" } };
+    static const SDL_DialogFileFilter filters[] = { { "Text Files", "txt" } };
     show_save_file_dialog(FileDialog_SaveProgramOutput, filters, 1);
 }
 
@@ -198,7 +198,7 @@ void gui_file_dialog_load_program_symbols(void)
     if (!begin_dialog())
         return;
 
-    SDL_DialogFileFilter filters[] = { { "Symbol Files", "map;sym;nm;txt" } };
+    static const SDL_DialogFileFilter filters[] = { { "Symbol Files", "map;sym;nm;txt" } };
     show_open_file_dialog(FileDialog_LoadProgramSymbols, filters, 1);
 }
 
@@ -208,7 +208,7 @@ void gui_file_dialog_save_disassembler(bool full)
         return;
 
     FileDialogID id = full ? FileDialog_SaveDisassemblerFull : FileDialog_SaveDisassemblerVisible;
-    SDL_DialogFileFilter filters[] = { { "Text Files", "txt" } };
+    static const SDL_DialogFileFilter filters[] = { { "Text Files", "txt" } };
     show_save_file_dialog(id, filters, 1);
 }
 
@@ -227,7 +227,7 @@ void gui_file_dialog_load_symbols(void)
     if (!begin_dialog())
         return;
 
-    SDL_DialogFileFilter filters[] = { { "Symbol Files", "sym;txt;map" } };
+    static const SDL_DialogFileFilter filters[] = { { "Symbol Files", "sym;txt;map" } };
     show_open_file_dialog(FileDialog_LoadSymbols, filters, 1);
 }
 
@@ -236,7 +236,7 @@ void gui_file_dialog_save_vgm(void)
     if (!begin_dialog())
         return;
 
-    SDL_DialogFileFilter filters[] = { { "VGM Files", "vgm" } };
+    static const SDL_DialogFileFilter filters[] = { { "VGM Files", "vgm" } };
     show_save_file_dialog(FileDialog_SaveVGM, filters, 1);
 }
 
@@ -245,7 +245,7 @@ void gui_file_dialog_save_video(void)
     if (!begin_dialog())
         return;
 
-    SDL_DialogFileFilter filters[] = { { "AVI Files", "avi" } };
+    static const SDL_DialogFileFilter filters[] = { { "AVI Files", "avi" } };
     show_save_file_dialog(FileDialog_SaveVideo, filters, 1);
 }
 
@@ -254,7 +254,7 @@ void gui_file_dialog_load_state(void)
     if (!begin_dialog())
         return;
 
-    SDL_DialogFileFilter filters[] = {
+    static const SDL_DialogFileFilter filters[] = {
         { "Save State Files", "state;state1;state2;state3;state4;state5" }
     };
     show_open_file_dialog(FileDialog_LoadState, filters, 1);
@@ -265,7 +265,7 @@ void gui_file_dialog_save_state(void)
     if (!begin_dialog())
         return;
 
-    SDL_DialogFileFilter filters[] = { { "Save State Files", "state" } };
+    static const SDL_DialogFileFilter filters[] = { { "Save State Files", "state" } };
     show_save_file_dialog(FileDialog_SaveState, filters, 1);
 }
 
@@ -304,7 +304,7 @@ void gui_file_dialog_choose_soundfont(void)
     if (!begin_dialog())
         return;
 
-    SDL_DialogFileFilter filters[] = { { "Sound Banks", "sf2;sf3" } };
+    static const SDL_DialogFileFilter filters[] = { { "Sound Banks", "sf2;sf3" } };
     show_open_file_dialog(FileDialog_ChooseSoundFont, filters, 1);
 }
 
@@ -314,7 +314,7 @@ void gui_file_dialog_open_floppy(int drive)
         return;
 
     dialog_floppy_drive = drive;
-    SDL_DialogFileFilter filters[] = {
+    static const SDL_DialogFileFilter filters[] = {
         { "Floppy Images", "img;ima;vfd;flp;dsk;d77;d88;hdm;xdf;mfm;bin;zip;m3u" }
     };
     show_open_file_dialog(FileDialog_OpenFloppy, filters, 1);
@@ -326,7 +326,7 @@ void gui_file_dialog_save_floppy(int drive)
         return;
 
     dialog_floppy_drive = drive;
-    SDL_DialogFileFilter filters[] = {
+    static const SDL_DialogFileFilter filters[] = {
         { "D77 Images", "d77;d88" },
         { "Raw Images", "img;ima;vfd;flp;dsk" }
     };
@@ -339,7 +339,7 @@ void gui_file_dialog_new_floppy(int drive)
         return;
 
     dialog_floppy_drive = drive;
-    SDL_DialogFileFilter filters[] = {
+    static const SDL_DialogFileFilter filters[] = {
         { "D77 Images", "d77" },
         { "Raw Images", "img;ima;vfd;flp;dsk" }
     };
@@ -371,7 +371,7 @@ void gui_file_dialog_attach_hard_disk(int id)
         return;
 
     dialog_hard_disk_id = id;
-    SDL_DialogFileFilter filters[] = {
+    static const SDL_DialogFileFilter filters[] = {
         { "Hard Disk Images and ZIP Files", "hdd;img;vhd;hdm;chd;h0;h1;h2;h3;zip" },
         { "All Files", "*" }
     };
@@ -383,7 +383,7 @@ void gui_file_dialog_choose_default_hard_disk(void)
     if (!begin_dialog())
         return;
 
-    SDL_DialogFileFilter filters[] = {
+    static const SDL_DialogFileFilter filters[] = {
         { "Hard Disk Images", "hdd;img;vhd;hdm;chd;h0;h1;h2;h3" },
         { "All Files", "*" }
     };
@@ -406,7 +406,7 @@ void gui_file_dialog_open_game(void)
     if (!begin_dialog())
         return;
 
-    SDL_DialogFileFilter filters[] = {
+    static const SDL_DialogFileFilter filters[] = {
         { "Games: Descriptors, ZIP Files and DOS Programs", "gdox;zip;exe;com;bat" }
     };
     show_open_file_dialog(FileDialog_OpenGame, filters, 1);
@@ -427,7 +427,7 @@ void gui_file_dialog_save_descriptor(const char* default_path)
     if (!begin_dialog())
         return;
 
-    SDL_DialogFileFilter filters[] = {
+    static const SDL_DialogFileFilter filters[] = {
         { "Game Descriptors", "gdox" }
     };
     SDL_ShowSaveFileDialog(file_dialog_callback, (void*)(intptr_t)FileDialog_SaveDescriptor, application_sdl_window,
@@ -439,7 +439,7 @@ void gui_file_dialog_import_msdos(void)
     if (!begin_dialog())
         return;
 
-    SDL_DialogFileFilter filters[] = {
+    static const SDL_DialogFileFilter filters[] = {
         { "Disk Images and ZIP Files", "img;ima;vfd;flp;dsk;xdf;d77;d88;hdm;mfm;zip" }
     };
     show_open_file_dialog(FileDialog_ImportMSDOS, filters, 1);
@@ -450,7 +450,7 @@ void gui_file_dialog_import_ultrasnd(void)
     if (!begin_dialog())
         return;
 
-    SDL_DialogFileFilter filters[] = {
+    static const SDL_DialogFileFilter filters[] = {
         { "Install Disks, Disk Images and ZIP Files", "zip;img;ima;vfd;flp;dsk;xdf;d77;d88;hdm;mfm;001;002;003;004;005;006" },
         { "All Files", "*" }
     };
@@ -472,7 +472,7 @@ void gui_file_dialog_import_glide(void)
     if (!begin_dialog())
         return;
 
-    SDL_DialogFileFilter filters[] = {
+    static const SDL_DialogFileFilter filters[] = {
         { "ZIP Files and GLIDE2X.OVL", "zip;ovl;ov_" },
         { "All Files", "*" }
     };
@@ -485,7 +485,7 @@ void gui_file_dialog_create_hard_disk(int id)
         return;
 
     dialog_hard_disk_id = id;
-    SDL_DialogFileFilter filters[] = {
+    static const SDL_DialogFileFilter filters[] = {
         { "Hard Disk Images", "hdd;h0;h1;h2;h3" }
     };
     show_save_file_dialog(FileDialog_CreateHardDisk, filters, 1);
@@ -499,7 +499,7 @@ void gui_file_dialog_save_hard_disk(int id, const char* name)
     dialog_hard_disk_id = id;
     const char* folder = get_dialog_location(FileDialog_SaveHardDisk);
     std::string path = path_join(IsValidPointer(folder) ? folder : "", name);
-    SDL_DialogFileFilter filters[] = {
+    static const SDL_DialogFileFilter filters[] = {
         { "Hard Disk Images", "hdd;img" }
     };
     SDL_ShowSaveFileDialog(file_dialog_callback, (void*)(intptr_t)FileDialog_SaveHardDisk, application_sdl_window,
@@ -511,7 +511,7 @@ void gui_file_dialog_save_memory_dump(void)
     if (!begin_dialog())
         return;
 
-    SDL_DialogFileFilter filters[] = { { "Binary Files", "bin" } };
+    static const SDL_DialogFileFilter filters[] = { { "Binary Files", "bin" } };
     show_save_file_dialog(FileDialog_SaveMemoryDump, filters, 1);
 }
 
@@ -520,7 +520,7 @@ void gui_file_dialog_load_memory_dump(void)
     if (!begin_dialog())
         return;
 
-    SDL_DialogFileFilter filters[] = { { "Binary Files", "bin;rom;dat" } };
+    static const SDL_DialogFileFilter filters[] = { { "Binary Files", "bin;rom;dat" } };
     show_open_file_dialog(FileDialog_LoadMemoryDump, filters, 1);
 }
 
@@ -529,7 +529,7 @@ void gui_file_dialog_save_debug_settings(void)
     if (!begin_dialog())
         return;
 
-    SDL_DialogFileFilter filters[] = { { "Geardox Debug Settings", "gdoxdebug" } };
+    static const SDL_DialogFileFilter filters[] = { { "Geardox Debug Settings", "gdoxdebug" } };
     show_save_file_dialog(FileDialog_SaveDebugSettings, filters, 1);
 }
 
@@ -538,7 +538,7 @@ void gui_file_dialog_load_debug_settings(void)
     if (!begin_dialog())
         return;
 
-    SDL_DialogFileFilter filters[] = { { "Geardox Debug Settings", "gdoxdebug" } };
+    static const SDL_DialogFileFilter filters[] = { { "Geardox Debug Settings", "gdoxdebug" } };
     show_open_file_dialog(FileDialog_LoadDebugSettings, filters, 1);
 }
 
