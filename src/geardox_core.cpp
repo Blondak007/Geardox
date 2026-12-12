@@ -1894,18 +1894,16 @@ void GeardoxCore::GamepadKeyCallback(void* core, GDOX_Keys key, bool pressed)
 bool GeardoxCore::SaveState(const char* path, int index, bool screenshot)
 {
     using namespace std;
+    m_state_error[0] = 0;
 
     if (!m_powered)
-    {
-        Error("Machine is not powered on when trying to save state");
-        return false;
-    }
+        return FailState("Machine is not powered on when trying to save state");
 
     string full_path = GetSaveStatePath(path, index);
     string temp_path;
 
     if (!MediaFile::CreateTemporary(full_path, &temp_path))
-        return false;
+        return FailState("Unable to create a temporary file for %s", full_path.c_str());
 
     Debug("Saving state to %s...", full_path.c_str());
 
@@ -1915,8 +1913,7 @@ bool GeardoxCore::SaveState(const char* path, int index, bool screenshot)
     if (!stream.is_open())
     {
         remove_file_utf8(temp_path.c_str());
-        Error("Failed to open save state file for writing: %s", temp_path.c_str());
-        return false;
+        return FailState("Failed to open save state file for writing: %s", full_path.c_str());
     }
 
     size_t size = 0;
@@ -1925,8 +1922,7 @@ bool GeardoxCore::SaveState(const char* path, int index, bool screenshot)
     {
         stream.close();
         remove_file_utf8(temp_path.c_str());
-        Error("Failed to save state to file: %s", full_path.c_str());
-        return false;
+        return FailState("Failed to save state to file: %s", full_path.c_str());
     }
 
     stream.close();
@@ -1934,8 +1930,7 @@ bool GeardoxCore::SaveState(const char* path, int index, bool screenshot)
     if (!stream.good() || !MediaFile::MoveIntoPlace(temp_path.c_str(), full_path.c_str()))
     {
         remove_file_utf8(temp_path.c_str());
-        Error("Failed to write save state file: %s", full_path.c_str());
-        return false;
+        return FailState("Failed to write save state file: %s", full_path.c_str());
     }
 
     Log("Saved state to %s", full_path.c_str());

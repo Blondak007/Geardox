@@ -6216,7 +6216,14 @@ json DebugAdapter::SaveState()
     }
 
     int slot = config_emulator.save_slot + 1;
-    emu_save_state_slot(slot);
+
+    if (!emu_save_state_slot(slot))
+    {
+        result["error"] = format_string("Failed to save state in slot %d: %s", slot, m_core->GetStateError());
+        result["slot"] = slot;
+        Log("[MCP] SaveState failed in slot %d: %s", slot, m_core->GetStateError());
+        return result;
+    }
 
     result["success"] = true;
     result["slot"] = slot;
