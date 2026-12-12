@@ -3581,8 +3581,39 @@ static std::string system_import(const Import_Source& import)
     append_path_component(source, "geardox");
     append_path_component(source, import.folder);
 
-    if ((retro_system_directory[0] == 0) || !MediaFile::ListDirectory(source.c_str(), folders, files) ||
-        (files.empty() && (!import.folders || folders.empty())))
+    if ((retro_system_directory[0] == 0) || !MediaFile::ListDirectory(source.c_str(), folders, files))
+    {
+        if (!MediaFile::Exists(path.c_str()))
+            return "";
+
+        log_cb(RETRO_LOG_WARN, "Unable to scan %s for %s, checking the saved import\n", source.c_str(), import.name);
+        std::string error;
+        bool valid = false;
+
+        if (import.run == import_msdos)
+        {
+            DosImport_System system;
+            valid = DosImport::Load(path.c_str(), &system, &error);
+        }
+        else if (import.run == import_ultrasnd)
+        {
+            GusImport_Software software;
+            valid = GusImport::Load(path.c_str(), &software, &error);
+        }
+        else if (import.run == import_glide)
+        {
+            std::string data;
+            std::string name;
+            valid = GlideImport::Load(path.c_str(), &data, &name);
+        }
+
+        if (!valid)
+            log_cb(RETRO_LOG_WARN, "Unable to use %s\n", path.c_str());
+
+        return valid ? path : "";
+    }
+
+    if (files.empty() && (!import.folders || folders.empty()))
     {
         if (MediaFile::Exists(path.c_str()) && MediaFile::RemoveFile(path.c_str()))
             log_cb(RETRO_LOG_INFO, "No %s in %s any more, %s\n", import.contents, source.c_str(), import.gone);
