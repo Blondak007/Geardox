@@ -383,11 +383,8 @@ u32 MT32Engine::Render(const MidiOut::MidiOut_Message* messages, int count, cons
             index++;
         }
 
-        s32 phase = (s32)m_phase;
-        buffer[(i * 2) + 0] = (s16)(m_previous[0] + (((s32)m_current[0] - m_previous[0]) * phase) /
-            GDOX_AUDIO_SAMPLE_RATE);
-        buffer[(i * 2) + 1] = (s16)(m_previous[1] + (((s32)m_current[1] - m_previous[1]) * phase) /
-            GDOX_AUDIO_SAMPLE_RATE);
+        buffer[(i * 2) + 0] = lerp_sample(m_previous[0], m_current[0], m_phase, GDOX_AUDIO_SAMPLE_RATE);
+        buffer[(i * 2) + 1] = lerp_sample(m_previous[1], m_current[1], m_phase, GDOX_AUDIO_SAMPLE_RATE);
     }
 
     return dropped;
