@@ -3547,6 +3547,23 @@ static bool hard_disk_attach_source(const char* path)
         return false;
     }
 
+    int id = -1;
+
+    bool builtin_waits = (dos_disk != 2) && !hard_disk_image_attached;
+
+    for (int i = 0; (id < 0) && (i < GDOX_MAX_HARD_DISKS); i++)
+    {
+        if (!core->GetHardDisk(i)->IsOpen() && !hard_disk_is_cdrom_slot(i) &&
+            !(builtin_waits && (i == hard_disk_get_builtin_slot())))
+            id = i;
+    }
+
+    if (id < 0)
+    {
+        log_cb(RETRO_LOG_ERROR, "Every hard disk slot is in use: %s\n", path);
+        return false;
+    }
+
     std::string error;
     FolderDisk* disk = FolderDisk::OpenSource(path, get_save_folder("Disks").c_str(), temp_path.c_str(), &error);
 
@@ -3560,18 +3577,7 @@ static bool hard_disk_attach_source(const char* path)
     if (disk->GetLeftOut() != 0)
         log_cb(RETRO_LOG_WARN, "%u items of %s are too deep for DOS to reach\n", disk->GetLeftOut(), path);
 
-    int id = -1;
-
-    bool builtin_waits = (dos_disk != 2) && !hard_disk_image_attached;
-
-    for (int i = 0; (id < 0) && (i < GDOX_MAX_HARD_DISKS); i++)
-    {
-        if (!core->GetHardDisk(i)->IsOpen() && !hard_disk_is_cdrom_slot(i) &&
-            !(builtin_waits && (i == hard_disk_get_builtin_slot())))
-            id = i;
-    }
-
-    if ((id < 0) || !core->AttachHardDisk(id, disk))
+    if (!core->AttachHardDisk(id, disk))
     {
         log_cb(RETRO_LOG_ERROR, "Unable to attach the hard disk made from %s\n", path);
         return false;
