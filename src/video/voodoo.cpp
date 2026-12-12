@@ -1610,19 +1610,34 @@ void Voodoo::Serialize(StateSerializer& serializer)
     G_SERIALIZE_ARRAY(serializer, m_state.fb, VOODOO_FB_PIXELS);
 
     if (serializer.IsLoading())
-        m_state.queue_count = MIN(m_state.queue_count, (u32)VOODOO_QUEUE_SIZE);
-
-    for (u32 i = 0; i < m_state.queue_count; i++)
     {
-        Voodoo_Entry& entry = m_queue[(m_state.queue_read + i) % VOODOO_QUEUE_SIZE];
-        G_SERIALIZE(serializer, entry.address);
-        G_SERIALIZE(serializer, entry.data);
+        m_state.queue_read %= VOODOO_QUEUE_SIZE;
+        m_state.queue_count = MIN(m_state.queue_count, (u32)VOODOO_QUEUE_SIZE);
+    }
+
+    u32 first = MIN(m_state.queue_count, VOODOO_QUEUE_SIZE - m_state.queue_read);
+    G_SERIALIZE_ARRAY(serializer, m_queue + m_state.queue_read, first);
+    G_SERIALIZE_ARRAY(serializer, m_queue, m_state.queue_count - first);
+
+    size_t padding = (VOODOO_QUEUE_SIZE - m_state.queue_count) * sizeof(Voodoo_Entry);
+
+    if (serializer.IsLoading())
+        serializer.GetInputStream()->seekg(padding, std::ios::cur);
+    else
+    {
+        static const char zeros[4096] = {};
+
+        while (padding > 0)
+        {
+            size_t size = MIN(padding, sizeof(zeros));
+            serializer.GetOutputStream()->write(zeros, size);
+            padding -= size;
+        }
     }
 }
 
 void Voodoo::SanitizeState()
 {
-    m_state.queue_read %= VOODOO_QUEUE_SIZE;
     m_state.front_buffer = (u8)(m_state.front_buffer % 3);
     m_state.back_buffer = (u8)(m_state.back_buffer % 3);
     m_state.swaps_pending = MIN(m_state.swaps_pending, (u8)7);
