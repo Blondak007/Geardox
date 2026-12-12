@@ -3062,7 +3062,7 @@ void GeardoxCore::ResolveMachineConfig()
                 "The network card shares IRQ %u with %s", config.network_irq, line);
     }
 
-    if (m_ram_size_locked && m_powered && (config.ram_size != m_machine_config.ram_size))
+    if (m_ram_size_locked && (config.ram_size != m_machine_config.ram_size))
     {
         snprintf(report.warnings[report.warning_count++], GDOX_MACHINE_WARNING_SIZE,
             "Restart the content to change the RAM from %u MB to %u MB", m_machine_config.ram_size / megabyte,

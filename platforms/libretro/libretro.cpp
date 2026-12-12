@@ -47,6 +47,7 @@
 #include "drive/glide_import.h"
 #include "video/video.h"
 #include "video/voodoo.h"
+#include "video/voodoo_trex.h"
 #include "libretro_core_options.h"
 #include "libretro_net.h"
 
@@ -102,7 +103,9 @@ static GDOX_Runtime_Info runtime_info;
 static u8* frame_buffer;
 static s16 audio_buf[GDOX_AUDIO_BUFFER_SIZE];
 static int audio_sample_count = 0;
-static size_t savestate_size = 0;
+static const size_t k_state_device_capacity = VIDEO_VRAM_SIZE + ULTRASOUND_DRAM_SIZE + VOODOO_FB_SIZE +
+    VOODOO_TREX_MEMORY_SIZE + VOODOO_QUEUE_SIZE * sizeof(Voodoo::Voodoo_Entry) + NE2000_RAM_SIZE + 512 * 1024;
+static size_t savestate_capacity = 0;
 static GDOX_Machine_Settings machine_settings;
 #if !defined(GDOX_DISABLE_DYNAREC)
 static int dynarec_option = -1;
@@ -454,7 +457,6 @@ void retro_init(void)
     core->Init();
     core->SetHardDiskMarkFolder(get_save_folder("Disks").c_str());
     core->EnableHostHotkeys(true);
-    core->LockRAMSize(true);
     core->GetRuntimeInfo(runtime_info);
 
     frame_buffer = new u8[GDOX_MAX_FRAME_BUFFER_WIDTH * GDOX_MAX_FRAME_BUFFER_HEIGHT * sizeof(u32)];
@@ -562,9 +564,6 @@ void retro_reset(void)
 
     report_machine();
     clear_input_state();
-
-    if (!core->GetMaxSaveStateSize(savestate_size))
-        savestate_size = 0;
 }
 
 void retro_set_controller_port_device(unsigned port, unsigned device)
@@ -805,19 +804,20 @@ bool retro_load_game_special(unsigned game_type, const struct retro_game_info *i
 
 size_t retro_serialize_size(void)
 {
-    return savestate_size > 0 ? savestate_size + INPUT_STATE_SIZE : 0;
+    return savestate_capacity > 0 ? savestate_capacity + INPUT_STATE_SIZE + sizeof(u32) : 0;
 }
 
 bool retro_serialize(void *data, size_t size)
 {
     u8* buffer = reinterpret_cast<u8*>(data);
-    size_t core_size = savestate_size;
+    size_t core_size = savestate_capacity;
 
-    if ((savestate_size == 0) || (size < savestate_size + INPUT_STATE_SIZE) || !core->SaveState(buffer, core_size) ||
-        (core_size != savestate_size))
+    if (!data || !savestate_capacity || (size < retro_serialize_size()) || !core->SaveState(buffer, core_size))
         return false;
 
-    save_input_state(buffer + savestate_size);
+    save_input_state(buffer + core_size);
+    memset(buffer + core_size + INPUT_STATE_SIZE, 0, savestate_capacity - core_size);
+    write_u32_le(buffer + savestate_capacity + INPUT_STATE_SIZE, (u32)core_size);
     return true;
 }
 
@@ -825,7 +825,12 @@ bool retro_unserialize(const void *data, size_t size)
 {
     const u8* buffer = reinterpret_cast<const u8*>(data);
 
-    if ((savestate_size == 0) || (size < savestate_size + INPUT_STATE_SIZE))
+    if (!data || !savestate_capacity || (size < retro_serialize_size()))
+        return false;
+
+    size_t core_size = read_u32_le(buffer + savestate_capacity + INPUT_STATE_SIZE);
+
+    if ((core_size < sizeof(GDOX_SaveState_Header_Libretro)) || (core_size > savestate_capacity))
         return false;
 
     int context = RETRO_SAVESTATE_CONTEXT_NORMAL;
@@ -835,7 +840,7 @@ bool retro_unserialize(const void *data, size_t size)
         secondary_instance = true;
 
     GDOX_SaveState_Media media = {};
-    bool loaded = core->LoadState(buffer, savestate_size, &media, secondary_instance);
+    bool loaded = core->LoadState(buffer, core_size, &media, secondary_instance);
 
     if (!loaded && media.valid)
     {
@@ -844,7 +849,7 @@ bool retro_unserialize(const void *data, size_t size)
         int drive = open_drive;
         int entry = open_entry;
         memcpy(entries, drive_entry, sizeof(entries));
-        loaded = mount_state_media(media) && core->LoadState(buffer, savestate_size, NULL, secondary_instance);
+        loaded = mount_state_media(media) && core->LoadState(buffer, core_size, NULL, secondary_instance);
 
         if (loaded)
             disk_sync();
@@ -862,7 +867,7 @@ bool retro_unserialize(const void *data, size_t size)
         if (!core->IsPowerOffRequested())
             shutdown_retry = 0;
 
-        load_input_state(buffer + savestate_size);
+        load_input_state(buffer + core_size);
         core->GetKeyMap()->Resync();
         bool changed = core->GetHardDiskStateChanges() != 0;
 
@@ -993,10 +998,9 @@ static bool load_content(const char* path)
     midi_notified = false;
     midi_restores = 0;
 
-    if (!core->GetMaxSaveStateSize(savestate_size))
-        savestate_size = 0;
-
-    log_cb(RETRO_LOG_INFO, "Save state size: %zu bytes\n", savestate_size);
+    core->LockRAMSize(true);
+    savestate_capacity = core->GetMemory()->GetMainRAMSize() + k_state_device_capacity;
+    log_cb(RETRO_LOG_INFO, "Save state size: %zu bytes\n", retro_serialize_size());
     disk_sync();
 
     struct retro_memory_descriptor descriptors[8] = {};
@@ -1069,6 +1073,7 @@ static void unload_content(void)
     key_map_path.clear();
     global_key_map_path.clear();
     core->EjectMedia();
+    core->LockRAMSize(false);
     core->PowerOff();
 
     for (int i = 0; i < GDOX_MAX_HARD_DISKS; i++)
@@ -1098,7 +1103,7 @@ static void unload_content(void)
 
     content_loaded = false;
     retro_game_path[0] = 0;
-    savestate_size = 0;
+    savestate_capacity = 0;
     current_fps = 60.0f;
     memset(frame_buffer, 0, GDOX_MAX_FRAME_BUFFER_WIDTH * GDOX_MAX_FRAME_BUFFER_HEIGHT * sizeof(u32));
 }
