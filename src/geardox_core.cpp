@@ -1522,7 +1522,7 @@ bool GeardoxCore::CloseHardDisk(int id, bool force)
 
         image->Discard();
     }
-    else if (IsValidPointer(m_folder_disks[id]))
+    else if (image->IsOpen() && IsValidPointer(m_folder_disks[id]))
     {
         m_folder_disks[id]->Close(image->GetSession(), image->GetLastWrite(), image->IsResumed(), m_hard_disk_results[id]);
         m_closed_hard_disks = SET_BIT(m_closed_hard_disks, id);
@@ -2195,7 +2195,7 @@ bool GeardoxCore::LoadState(const char* path, int index)
     return ret;
 }
 
-bool GeardoxCore::LoadState(const u8* buffer, size_t size, GDOX_SaveState_Media* media)
+bool GeardoxCore::LoadState(const u8* buffer, size_t size, GDOX_SaveState_Media* media, bool secondary)
 {
     Debug("Loading state from buffer [%zu bytes]...", size);
 
@@ -2206,10 +2206,10 @@ bool GeardoxCore::LoadState(const u8* buffer, size_t size, GDOX_SaveState_Media*
         return FailState("Invalid load state buffer");
 
     memory_input_stream direct_stream(reinterpret_cast<const char*>(buffer), size);
-    return LoadState(direct_stream, media);
+    return LoadState(direct_stream, media, secondary);
 }
 
-bool GeardoxCore::LoadState(std::istream& stream, GDOX_SaveState_Media* media)
+bool GeardoxCore::LoadState(std::istream& stream, GDOX_SaveState_Media* media, bool secondary)
 {
     using namespace std;
     m_state_error[0] = 0;
@@ -2469,7 +2469,7 @@ bool GeardoxCore::LoadState(std::istream& stream, GDOX_SaveState_Media* media)
     {
         HardDiskImage* image = m_ide->GetDisk(i)->GetImage();
 
-        if (state_media.hard_disk_attached[i] && (IS_SET_BIT(lost, i) ||
+        if (!secondary && state_media.hard_disk_attached[i] && (IS_SET_BIT(lost, i) ||
             !image->Restore(state_media.hard_disk_session[i], state_media.hard_disk_write[i])))
         {
             m_hard_disk_state_changes = SET_BIT(m_hard_disk_state_changes, i);

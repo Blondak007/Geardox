@@ -376,7 +376,7 @@ bool MediaFile::InstallNew(const char* temporary, const char* path)
     {
         std::string lock = std::string(path) + ".install";
 
-        if (!MediaFileLibretro::MakeDirectory(lock.c_str(), true))
+        if (!MakeDirectoryExclusive(lock.c_str()))
             return false;
 
         bool installed = !Exists(path) && RenameFile(temporary, path);
@@ -476,40 +476,62 @@ bool MediaFile::MakeDirectories(const char* path)
     return MakeDirectory(path);
 }
 
+bool MediaFile::MakeDirectoryExclusive(const char* path)
+{
+#if defined(__LIBRETRO__)
+    if (MediaFileLibretro::HasVfsInterface())
+        return MediaFileLibretro::MakeDirectory(path, true);
+#endif
+#if defined(_WIN32)
+    return _wmkdir(utf8_to_wstring(path).c_str()) == 0;
+#else
+    return mkdir(path, 0700) == 0;
+#endif
+}
+
+static std::string lock_owner()
+{
+    static const u64 token = (u64)std::chrono::steady_clock::now().time_since_epoch().count();
+    return format_string("%lu %llu\n", get_process_id(), (unsigned long long)token);
+}
+
 bool MediaFile::IsLockedElsewhere(const char* path)
 {
     std::string text;
 
-    if (!ReadFile(path, k_media_file_no_limit, &text, true))
-        return false;
+    if (!ReadFile(path, 128, &text, true))
+        return Exists(path);
 
     unsigned long owner = strtoul(text.c_str(), NULL, 10);
-    return (owner != get_process_id()) && is_process_running(owner);
+    return (owner == 0) || is_process_running(owner);
 }
 
 bool MediaFile::TakeLock(const char* path)
 {
-    std::string text;
-    bool existed = ReadFile(path, k_media_file_no_limit, &text, true);
-    unsigned long self = get_process_id();
-    unsigned long owner = existed ? strtoul(text.c_str(), NULL, 10) : 0;
-
-    if (existed && (owner != self) && is_process_running(owner))
-        return false;
-
-    std::string pid = format_string("%lu\n", self);
-
     if (!MakeDirectories(path_directory(path).c_str()))
         return false;
 
-#if defined(__LIBRETRO__)
-    return WriteFileAtomic(path, pid.data(), pid.size());
-#else
-    if (existed)
-        RemoveFile(path);
+    std::string claim = std::string(path) + ".claim";
 
-    return create_file_exclusive_utf8(path, pid.data(), pid.size());
-#endif
+    if (!MakeDirectoryExclusive(claim.c_str()))
+        return false;
+
+    bool ok = !IsLockedElsewhere(path);
+    std::string owner = lock_owner();
+
+    if (ok)
+        ok = WriteFileAtomic(path, owner.data(), owner.size());
+
+    DeleteDirectory(claim.c_str());
+    return ok;
+}
+
+void MediaFile::ReleaseLock(const char* path)
+{
+    std::string text;
+
+    if (ReadFile(path, 128, &text) && (text == lock_owner()))
+        RemoveFile(path);
 }
 
 void MediaFile::RemoveTree(const char* path)

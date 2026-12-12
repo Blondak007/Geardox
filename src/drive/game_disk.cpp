@@ -782,7 +782,9 @@ bool GameDisk::TakeMachineSlot()
     {
         std::string data = slot == 1 ? m_folder : path_join(m_folder, format_string("Machine %d", slot));
 
-        if (FolderDisk::IsLockedElsewhere(data))
+        std::string slot_lock = path_join(data, "Machine.lock");
+
+        if (FolderDisk::IsLockedElsewhere(data) || !MediaFile::TakeLock(slot_lock.c_str()))
             continue;
 
         if (source_lock && !temp.empty())
@@ -791,8 +793,11 @@ bool GameDisk::TakeMachineSlot()
 
             if (MediaFile::TakeLock(lock.c_str()))
                 m_source_lock = lock;
-            else if (MediaFile::IsLockedElsewhere(lock.c_str()))
+            else
+            {
+                MediaFile::ReleaseLock(slot_lock.c_str());
                 continue;
+            }
         }
 
         m_machine_slot = slot;
@@ -805,7 +810,7 @@ bool GameDisk::TakeMachineSlot()
                 data.c_str());
         }
 
-        return MediaFile::MakeDirectories(m_disk_folder.c_str());
+        return true;
     }
 
     return false;
@@ -814,7 +819,10 @@ bool GameDisk::TakeMachineSlot()
 void GameDisk::ReleaseMachineSlot()
 {
     if (!m_source_lock.empty())
-        MediaFile::RemoveFile(m_source_lock.c_str());
+        MediaFile::ReleaseLock(m_source_lock.c_str());
+
+    if (!m_disk_folder.empty())
+        MediaFile::ReleaseLock(path_join(m_disk_folder, "Machine.lock").c_str());
 
     m_source_lock.clear();
     m_disk_folder.clear();
@@ -1192,13 +1200,16 @@ bool GameDisk::Prepare(const GDOX_Machine_Config& machine)
 
     if (m_source_zip)
     {
+        if (m_temp_directory.empty())
+            return Fail("No temporary folder to unpack %s", m_source.c_str());
+
         m_extracted = path_join(m_temp_directory, path_filename(m_folder) +
             (m_machine_slot > 1 ? format_string(" %d", m_machine_slot) : std::string()));
         MediaFile::RemoveTree(m_extracted.c_str());
         MediaZip zip;
         Log("Unpacking %s to %s", m_source.c_str(), m_extracted.c_str());
 
-        if (m_temp_directory.empty() || !zip.Open(m_source.c_str()) || !zip.ExtractAll(m_extracted.c_str()))
+        if (!zip.Open(m_source.c_str()) || !zip.ExtractAll(m_extracted.c_str()))
         {
             Discard();
             return Fail("Unable to unpack the game's ZIP: %s", m_source.c_str());

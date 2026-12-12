@@ -33,6 +33,7 @@
 #include "media/crc.h"
 #include "audio/midi_synth_host.h"
 #include "common/idle_flush.h"
+#include "common/process_utils.h"
 #include "drive/fdc.h"
 #include "drive/floppy_disk.h"
 #include "drive/floppy_image.h"
@@ -91,6 +92,9 @@ static char retro_save_directory[4096];
 static char retro_system_directory[4096];
 static char retro_game_path[4096];
 static bool content_loaded = false;
+static bool secondary_instance = false;
+static bool primary_instance = false;
+static std::string temp_path;
 static int shutdown_retry = 0;
 
 static GeardoxCore* core;
@@ -259,7 +263,7 @@ static bool game_end(void);
 static bool game_rebuild(bool* rebuilt);
 static void request_shutdown(void);
 static void game_attach_hard_disks(bool folders_only);
-static std::string get_temp_path(void);
+static void create_temp_path(void);
 static std::string get_save_folder(const char* folder);
 static void log_write_back(void);
 static bool disk_add_images(const char* path, std::vector<DiskSetImage>& images);
@@ -531,6 +535,9 @@ void retro_deinit(void)
 
 void retro_reset(void)
 {
+    if (secondary_instance)
+        return;
+
     log_cb(RETRO_LOG_DEBUG, "Resetting...\n");
 
     check_variables();
@@ -645,6 +652,12 @@ void retro_run(void)
     if (!environ_cb(RETRO_ENVIRONMENT_GET_AUDIO_VIDEO_ENABLE, &av_enable))
         av_enable = RETRO_AV_ENABLE_VIDEO | RETRO_AV_ENABLE_AUDIO;
 
+    if (!primary_instance && !secondary_instance)
+    {
+        secondary_instance = (av_enable & RETRO_AV_ENABLE_HARD_DISABLE_AUDIO) != 0;
+        primary_instance = !secondary_instance;
+    }
+
     render = (av_enable & RETRO_AV_ENABLE_VIDEO) != 0;
 
     if (render && frameskip_type > 0 && audio_buffer_active)
@@ -677,13 +690,16 @@ void retro_run(void)
 
     libretro_net_end_run();
     midi_end_frame(av_enable, audio_sample_count / 2);
-    key_map_update();
-    floppy_update();
-    hard_disk_update();
-    cmos_update();
+    if (!secondary_instance)
+    {
+        key_map_update();
+        floppy_update();
+        hard_disk_update();
+        cmos_update();
 
-    if (core->IsPowerOffRequested() || (powered && !core->IsPoweredOn()))
-        request_shutdown();
+        if (core->IsPowerOffRequested() || (powered && !core->IsPoweredOn()))
+            request_shutdown();
+    }
 
     retro_system_av_info info;
     get_system_av_info(&info);
@@ -793,8 +809,14 @@ bool retro_unserialize(const void *data, size_t size)
     if ((savestate_size == 0) || (size < savestate_size + INPUT_STATE_SIZE))
         return false;
 
+    int context = RETRO_SAVESTATE_CONTEXT_NORMAL;
+    bool known = environ_cb(RETRO_ENVIRONMENT_GET_SAVESTATE_CONTEXT, &context);
+
+    if (!primary_instance && (context == RETRO_SAVESTATE_CONTEXT_RUNAHEAD_SAME_BINARY))
+        secondary_instance = true;
+
     GDOX_SaveState_Media media = {};
-    bool loaded = core->LoadState(buffer, savestate_size, &media);
+    bool loaded = core->LoadState(buffer, savestate_size, &media, secondary_instance);
 
     if (!loaded && media.valid)
     {
@@ -803,7 +825,7 @@ bool retro_unserialize(const void *data, size_t size)
         int drive = open_drive;
         int entry = open_entry;
         memcpy(entries, drive_entry, sizeof(entries));
-        loaded = mount_state_media(media) && core->LoadState(buffer, savestate_size);
+        loaded = mount_state_media(media) && core->LoadState(buffer, savestate_size, NULL, secondary_instance);
 
         if (loaded)
             disk_sync();
@@ -830,13 +852,12 @@ bool retro_unserialize(const void *data, size_t size)
         }
 
         hard_disk_state_warned = changed;
-        int context = RETRO_SAVESTATE_CONTEXT_NORMAL;
         int av_enable = 0;
 
         bool fast_states = environ_cb(RETRO_ENVIRONMENT_GET_AUDIO_VIDEO_ENABLE, &av_enable) &&
             ((av_enable & RETRO_AV_ENABLE_FAST_SAVESTATES) != 0);
 
-        if (!environ_cb(RETRO_ENVIRONMENT_GET_SAVESTATE_CONTEXT, &context) && fast_states)
+        if (!known && fast_states)
             context = RETRO_SAVESTATE_CONTEXT_RUNAHEAD_SAME_INSTANCE;
 
         if (context == RETRO_SAVESTATE_CONTEXT_NORMAL)
@@ -909,9 +930,8 @@ static bool load_content(const char* path)
 
     snprintf(retro_game_path, sizeof(retro_game_path), "%s", path);
     log_cb(RETRO_LOG_INFO, "Loading %s\n", path[0] != 0 ? path : "no content");
-    MediaFile::RemoveTree(get_temp_path().c_str());
-    MediaFile::MakeDirectories(get_temp_path().c_str());
-    core->GetMedia()->SetTempPath(get_temp_path().c_str());
+    create_temp_path();
+    core->GetMedia()->SetTempPath(temp_path.c_str());
 
     set_machine_config();
     disk_clear();
@@ -1009,10 +1029,21 @@ static void unload_content(void)
     }
 
     shutdown_retry = 0;
-    cmos_save();
+
+    if (secondary_instance)
+    {
+        for (int i = 0; i < GDOX_MAX_HARD_DISKS; i++)
+            core->GetHardDisk(i)->Discard();
+    }
+    else
+        cmos_save();
+
     cmos_shared_active = false;
     core->GetKeyMapper()->Close();
-    key_map_save();
+
+    if (!secondary_instance)
+        key_map_save();
+
     key_map_path.clear();
     global_key_map_path.clear();
     core->EjectMedia();
@@ -1021,6 +1052,10 @@ static void unload_content(void)
     for (int i = 0; i < GDOX_MAX_HARD_DISKS; i++)
     {
         core->DetachHardDisk(i, true);
+
+        if (!hard_disk_working_path[i].empty())
+            MediaFile::ReleaseLock((hard_disk_working_path[i] + ".lock").c_str());
+
         hard_disk_working_path[i].clear();
     }
 
@@ -1031,7 +1066,13 @@ static void unload_content(void)
     game_end();
     disk_clear();
     clear_input_state();
-    MediaFile::RemoveTree(get_temp_path().c_str());
+
+    if (!temp_path.empty())
+        MediaFile::RemoveTree(temp_path.c_str());
+
+    temp_path.clear();
+    secondary_instance = false;
+    primary_instance = false;
 
     content_loaded = false;
     retro_game_path[0] = 0;
@@ -3356,6 +3397,9 @@ static bool floppy_load_image(unsigned index, int floppy)
 
 static bool floppy_flush(int floppy)
 {
+    if (secondary_instance)
+        return true;
+
     FloppyDisk* disk = core->GetFloppy(floppy);
 
     if (!disk->IsInserted() || !disk->IsDirty())
@@ -3442,8 +3486,20 @@ static bool hard_disk_attach(const char* path)
 
     MediaFile::MakeDirectories(get_save_folder("Disks").c_str());
 
-    if (!core->AttachHardDisk(id, path, false, working.c_str()))
+    bool lock = !MediaFileLibretro::HasVfsInterface() || MediaFileLibretro::HasVfsDirectories();
+    std::string lock_path = working + ".lock";
+
+    if (lock && !MediaFile::TakeLock(lock_path.c_str()))
     {
+        log_cb(RETRO_LOG_ERROR, "Unable to lock the hard disk working copy %s\n", working.c_str());
+        return false;
+    }
+
+    if (!core->AttachHardDisk(id, path, !lock, working.c_str()))
+    {
+        if (lock)
+            MediaFile::ReleaseLock(lock_path.c_str());
+
         log_cb(RETRO_LOG_ERROR, "Unable to attach the hard disk image %s\n", path);
         return false;
     }
@@ -3465,7 +3521,7 @@ static bool hard_disk_attach_source(const char* path)
     }
 
     std::string error;
-    FolderDisk* disk = FolderDisk::OpenSource(path, get_save_folder("Disks").c_str(), get_temp_path().c_str(), &error);
+    FolderDisk* disk = FolderDisk::OpenSource(path, get_save_folder("Disks").c_str(), temp_path.c_str(), &error);
 
     if (!IsValidPointer(disk))
     {
@@ -3709,7 +3765,7 @@ static bool game_open(const char* path, bool* game)
 
     static char message[1024];
 
-    if (!game_disk.Open(found[pick], get_save_folder("Games").c_str(), get_temp_path().c_str(), false, game_write_folder,
+    if (!game_disk.Open(found[pick], get_save_folder("Games").c_str(), temp_path.c_str(), false, game_write_folder,
         game_freedos_only ? "" : msdos_zip.c_str(), ultrasnd_zip.c_str(), glide_ovl.c_str(),
         get_save_folder("Disks").c_str()))
     {
@@ -3938,9 +3994,26 @@ static void log_write_back(void)
     }
 }
 
-static std::string get_temp_path(void)
+static void create_temp_path(void)
 {
-    return get_save_folder("Temp");
+    std::string root = get_save_folder("Temp");
+    temp_path.clear();
+
+    if (!MediaFile::MakeDirectories(root.c_str()))
+        return;
+
+    for (int i = 0; i < 100; i++)
+    {
+        std::string path = path_join(root, format_string("%lu-%d", get_process_id(), i));
+
+        if ((path.size() < GDOX_MAX_PATH) && MediaFile::MakeDirectoryExclusive(path.c_str()))
+        {
+            temp_path = path;
+            return;
+        }
+    }
+
+    log_cb(RETRO_LOG_WARN, "Unable to create a temporary folder in %s\n", root.c_str());
 }
 
 static std::string get_save_folder(const char* folder)

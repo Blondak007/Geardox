@@ -52,6 +52,8 @@ public:
     static bool RemoveFile(const char* path);
     static bool MakeDirectory(const char* path);
     static bool MakeDirectories(const char* path);
+    static bool MakeDirectoryExclusive(const char* path);
+    static void ReleaseLock(const char* path);
     static bool IsLockedElsewhere(const char* path);
     static bool TakeLock(const char* path);
     static bool DeleteDirectory(const char* path);

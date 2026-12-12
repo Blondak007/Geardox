@@ -172,7 +172,7 @@ public:
     bool SaveState(std::ostream& stream, size_t& size, bool screenshot, bool media);
     bool GetMaxSaveStateSize(size_t& size);
     bool LoadState(const char* path = NULL, int index = -1);
-    bool LoadState(const u8* buffer, size_t size, GDOX_SaveState_Media* media = NULL);
+    bool LoadState(const u8* buffer, size_t size, GDOX_SaveState_Media* media = NULL, bool secondary = false);
     bool GetSaveStateHeader(int index, const char* path, GDOX_SaveState_Header* header);
     bool GetSaveStateScreenshot(int index, const char* path, GDOX_SaveState_Screenshot* screenshot);
 
@@ -281,7 +281,7 @@ private:
     void ApplyFirmwareDevices();
     void ChooseNetworkAddress();
 
-    bool LoadState(std::istream& stream, GDOX_SaveState_Media* media = NULL);
+    bool LoadState(std::istream& stream, GDOX_SaveState_Media* media = NULL, bool secondary = false);
     void Serialize(StateSerializer& serializer, GDOX_Machine_Config& config, int version);
     void SerializeMedia(StateSerializer& serializer, GDOX_SaveState_Media& media, u32 version);
     void SanitizeMachineConfig(GDOX_Machine_Config& config);

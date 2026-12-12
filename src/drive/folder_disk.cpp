@@ -630,6 +630,13 @@ FolderDisk* FolderDisk::OpenSource(const char* source, const char* save_folder, 
 
     if (zip)
     {
+        if (!IsValidPointer(temp_folder) || (temp_folder[0] == 0))
+        {
+            *error = "No temporary folder to unpack " + path;
+            SafeDelete(disk);
+            return NULL;
+        }
+
         base = path_join(temp_folder, safe_file_name(name, "Disk") + "." + key);
         MediaFile::RemoveTree(base.c_str());
         MediaZip archive;
@@ -712,7 +719,7 @@ bool FolderDisk::DiscardSession(const std::string& data_folder)
         Log("The saves waiting in %s were discarded", folder.c_str());
     }
 
-    MediaFile::RemoveFile(lock.c_str());
+    MediaFile::ReleaseLock(lock.c_str());
     return ok;
 }
 
@@ -1408,7 +1415,7 @@ bool FolderDisk::TakeLock()
 void FolderDisk::ReleaseLock()
 {
     if (m_locked)
-        MediaFile::RemoveFile(GetDiskPath(k_folder_disk_lock).c_str());
+        MediaFile::ReleaseLock(GetDiskPath(k_folder_disk_lock).c_str());
 
     m_locked = false;
 }
