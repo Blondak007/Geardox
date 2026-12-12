@@ -85,6 +85,14 @@ struct FolderDisk_Record
     u32 base;
 };
 
+struct FolderDisk_Replacement
+{
+    std::string path;
+    std::string staged;
+    std::string backup;
+    bool installed;
+};
+
 struct FolderDisk_Point
 {
     u64 session;
@@ -971,37 +979,174 @@ bool FolderDisk::SavePoint(u64 session, u64 write, std::string* part, std::strin
     return MakePoint(session, write, k_folder_disk_carry_budget, part, reason);
 }
 
-bool FolderDisk::LoadPoint(const std::string& part, bool open, std::string* reason)
+bool FolderDisk::FlushForRestore(u64 session, u64 write, std::string* reason)
 {
-    FolderDisk_Point point;
-    FolderDisk_Result result;
-
-    if (open && m_guarded && !m_slots.empty() && !WriteBack(0, 0, &result, NULL, NULL, NULL))
-        Log("The disk of %s can't write back what DOS saved before the state: %s", m_path.c_str(),
-            result.notes.empty() ? "" : result.notes.back().c_str());
-
-    if (!ReadPoint(part, true, &point, reason))
-        return false;
-
-    if (!open)
+    if (m_slots.empty())
         return true;
 
-    if (!m_slots.empty() && !m_guarded)
+    FolderDisk_Result result;
+    bool ok = m_guarded ? WriteBack(0, 0, &result, NULL, NULL, NULL) : Checkpoint(session, write, &result);
+
+    if (ok)
+        return true;
+
+    *reason = result.notes.empty() ? "The game is writing to the disk, try again" : result.notes[0];
+
+    for (size_t i = 0; i < result.files.size(); i++)
     {
-        *reason = "The game is writing to the disk, try again";
-        return false;
+        if (result.files[i].failed)
+        {
+            *reason = DescribeFile(result.files[i]);
+            break;
+        }
     }
 
-    std::string point_path = GetDiskPath(k_folder_disk_point);
+    return false;
+}
 
-    if (!MediaFile::WriteFileAtomic(point_path.c_str(), part.data(), part.size()) || !WriteChanges(point.slots))
-    {
-        MediaFile::RemoveFile(point_path.c_str());
-        *reason = "Unable to write " + point_path;
+static bool stage_file(FolderDisk_Replacement& file, const std::string& path, const std::string& data)
+{
+    file.path = path;
+
+    if (!MediaFile::CreateTemporary(path, &file.staged))
         return false;
+
+    MediaFile* output = MediaFile::OpenFile(file.staged.c_str(), true);
+    bool ok = IsValidPointer(output) && (data.empty() || output->WriteAt(0, data.data(), data.size())) && output->Flush();
+    SafeDelete(output);
+    return ok;
+}
+
+static bool install_file(FolderDisk_Replacement& file, MediaFile** current)
+{
+    if (MediaFile::Exists(file.path.c_str()))
+    {
+        std::string backup;
+
+        if (MediaFile::IsDirectory(file.path.c_str()) || !MediaFile::CreateTemporary(file.path, &backup) ||
+            !MediaFile::RemoveFile(backup.c_str()))
+            return false;
+
+        if (!MediaFile::RenameFile(file.path.c_str(), backup.c_str()))
+        {
+            if (!IsValidPointer(current) || !IsValidPointer(*current))
+                return false;
+
+            SafeDelete(*current);
+
+            if (!MediaFile::RenameFile(file.path.c_str(), backup.c_str()))
+                return false;
+        }
+
+        file.backup = backup;
     }
 
-    UsePoint(&point);
+    file.installed = MediaFile::RenameFile(file.staged.c_str(), file.path.c_str());
+    return file.installed;
+}
+
+static void finish_file(FolderDisk_Replacement& file, bool commit)
+{
+    if (!file.installed && !file.staged.empty())
+        MediaFile::RemoveFile(file.staged.c_str());
+
+    if (!commit && file.installed)
+        MediaFile::RemoveFile(file.path.c_str());
+
+    if (file.backup.empty())
+        return;
+
+    if (commit)
+        MediaFile::RemoveFile(file.backup.c_str());
+    else if (!MediaFile::RenameFile(file.backup.c_str(), file.path.c_str()))
+        Error("Unable to restore %s, original retained at %s", file.path.c_str(), file.backup.c_str());
+}
+
+bool FolderDisk::LoadPoints(FolderDisk* const* disks, const std::string* parts, std::string* reason)
+{
+    FolderDisk_Point points[GDOX_MAX_HARD_DISKS];
+    FolderDisk_Replacement files[GDOX_MAX_HARD_DISKS][2] = {};
+    bool ok = true;
+
+    for (int i = 0; ok && (i < GDOX_MAX_HARD_DISKS); i++)
+    {
+        FolderDisk* disk = disks[i];
+
+        if (!IsValidPointer(disk))
+            continue;
+
+        if (!disk->ReadPoint(parts[i], true, &points[i], reason))
+        {
+            ok = false;
+            break;
+        }
+
+        if (!stage_file(files[i][0], disk->GetDiskPath(k_folder_disk_point), parts[i]) ||
+            !stage_file(files[i][1], disk->GetDiskPath(k_folder_disk_changes), points[i].slots))
+        {
+            *reason = "Unable to stage the saved disk of " + disk->m_path;
+            ok = false;
+        }
+    }
+
+    for (int i = 0; ok && (i < GDOX_MAX_HARD_DISKS); i++)
+    {
+        FolderDisk* disk = disks[i];
+
+        if (!IsValidPointer(disk))
+            continue;
+
+        for (int j = 0; j < 2; j++)
+        {
+            FolderDisk_Replacement& file = files[i][j];
+            bool installed = install_file(file, j == 1 ? &disk->m_changes : NULL);
+            MediaFile* opened = installed ? MediaFile::OpenFile(file.path.c_str(), j == 1) : NULL;
+
+            if (!IsValidPointer(opened))
+            {
+                *reason = "Unable to install " + file.path;
+                ok = false;
+                break;
+            }
+
+            if (j == 0)
+            {
+                SafeDelete(opened);
+            }
+            else
+                points[i].disk.m_changes = opened;
+        }
+    }
+
+    for (int i = 0; i < GDOX_MAX_HARD_DISKS; i++)
+    {
+        FolderDisk* disk = disks[i];
+
+        if (!IsValidPointer(disk))
+            continue;
+
+        if (ok)
+            disk->CommitPoint(&points[i]);
+        else
+        {
+            SafeDelete(points[i].disk.m_changes);
+        }
+
+        finish_file(files[i][1], ok);
+        finish_file(files[i][0], ok);
+
+        if (!ok && !disk->ReopenChanges())
+            Error("Unable to reopen %s", disk->GetDiskPath(k_folder_disk_changes).c_str());
+    }
+
+    return ok;
+}
+
+void FolderDisk::CommitPoint(FolderDisk_Point* point)
+{
+    UsePoint(point);
+    m_slots.swap(point->disk.m_slots);
+    std::swap(m_changes, point->disk.m_changes);
     m_end_session = 0;
     m_end_write = 0;
     m_left = false;
@@ -1011,7 +1156,7 @@ bool FolderDisk::LoadPoint(const std::string& part, bool open, std::string* reas
     FatImage parser;
     m_loaded.clear();
     m_fresh.clear();
-    m_loaded_time = point.time;
+    m_loaded_time = point->time;
     m_based = parser.Read(&view);
 
     for (size_t i = 0; m_based && (i < parser.GetFiles().size()); i++)
@@ -1027,7 +1172,6 @@ bool FolderDisk::LoadPoint(const std::string& part, bool open, std::string* reas
     }
 
     Log("The disk of %s is back as it was in the state, %u sectors pending", m_path.c_str(), (u32)m_slots.size());
-    return true;
 }
 
 void FolderDisk::SetGuarded()
@@ -1054,7 +1198,17 @@ bool FolderDisk::Close(u64 session, u64 write, bool resumed, FolderDisk_Result* 
     if (!IsValidPointer(m_tree))
         return true;
 
-    bool changed = (IsValidPointer(m_changes) && !m_slots.empty()) || m_point;
+    if (!ReopenChanges())
+    {
+        result->path = m_path;
+        result->data = m_data;
+        result->kept = true;
+        add_file(result, GetDiskPath(k_folder_disk_changes), "can't be reopened", file_error_reason(), true);
+        Clear();
+        return false;
+    }
+
+    bool changed = !m_slots.empty() || m_point;
     bool ok = true;
 
     if (changed)
@@ -1283,8 +1437,20 @@ bool FolderDisk::Read(u32 lba, u8* buffer, u32 count)
     return ReadVolume(m_volume, lba, buffer, count, true);
 }
 
+bool FolderDisk::ReopenChanges()
+{
+    if (IsValidPointer(m_changes) || m_slots.empty())
+        return true;
+
+    m_changes = MediaFile::OpenFile(GetDiskPath(k_folder_disk_changes).c_str(), true);
+    return IsValidPointer(m_changes);
+}
+
 bool FolderDisk::Store(u32 lba, const u8* buffer)
 {
+    if (!ReopenChanges())
+        return false;
+
     if (m_left)
         MediaFile::RemoveFile(GetDiskPath(k_folder_disk_session).c_str());
 
@@ -1378,6 +1544,9 @@ bool FolderDisk::ReadVolume(const FatImage_Volume& volume, u32 lba, u8* buffer, 
         memcpy(buffer + ((size_t)(it->first - lba) * k_folder_disk_sector) + it->second.skip,
             m_volume.metadata.data() + it->second.offset + it->second.skip, k_folder_disk_sector - it->second.skip);
     }
+
+    if (!ReopenChanges())
+        return false;
 
     if (!IsValidPointer(m_changes))
         return ok;
@@ -1914,7 +2083,8 @@ bool FolderDisk::MakePoint(u64 session, u64 write, u64 budget, std::string* part
         body.resize(offset + k_folder_disk_slot);
         write_u32_le((u8*)&body[offset], it->first);
 
-        if (!m_changes->ReadAt(((u64)it->second * k_folder_disk_slot) + 4, &body[offset + 4], k_folder_disk_sector))
+        if (!IsValidPointer(m_changes) ||
+            !m_changes->ReadAt(((u64)it->second * k_folder_disk_slot) + 4, &body[offset + 4], k_folder_disk_sector))
         {
             *reason = GetDiskPath(k_folder_disk_changes) + " can't be read";
             return false;
@@ -2130,8 +2300,13 @@ bool FolderDisk::ReadPoint(const std::string& part, bool state, FolderDisk_Point
 
     for (u32 i = 0; i < slots; i++)
     {
-        if (read_u32_le((const u8*)point->slots.data() + ((size_t)i * k_folder_disk_slot)) >= point->disk.m_volume.blocks)
+        u32 lba = read_u32_le((const u8*)point->slots.data() + ((size_t)i * k_folder_disk_slot));
+
+        if (lba >= point->disk.m_volume.blocks)
             return false;
+
+        if (state)
+            point->disk.m_slots[lba] = i;
     }
 
     reason->clear();
@@ -2398,36 +2573,6 @@ bool FolderDisk::LoadChanges()
         if (lba < m_volume.blocks)
             m_slots[lba] = slot;
     }
-
-    return true;
-}
-
-bool FolderDisk::WriteChanges(const std::string& slots)
-{
-    std::string path = GetDiskPath(k_folder_disk_changes);
-    if (slots.empty())
-    {
-        DropChanges();
-        return true;
-    }
-
-    SafeDelete(m_changes);
-
-    if (!MediaFile::WriteFileAtomic(path.c_str(), slots.data(), slots.size()))
-    {
-        m_changes = MediaFile::OpenFile(path.c_str(), true);
-        return false;
-    }
-
-    m_slots.clear();
-
-    m_changes = MediaFile::OpenFile(path.c_str(), true);
-
-    if (!IsValidPointer(m_changes))
-        return false;
-
-    for (u32 slot = 0; slot < slots.size() / k_folder_disk_slot; slot++)
-        m_slots[read_u32_le((const u8*)slots.data() + ((size_t)slot * k_folder_disk_slot))] = slot;
 
     return true;
 }

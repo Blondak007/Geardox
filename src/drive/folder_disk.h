@@ -99,7 +99,8 @@ public:
     bool NeedsCheckpoint() const;
     bool Checkpoint(u64 session, u64 write, FolderDisk_Result* result);
     bool SavePoint(u64 session, u64 write, std::string* part, std::string* reason);
-    bool LoadPoint(const std::string& part, bool open, std::string* reason);
+    bool FlushForRestore(u64 session, u64 write, std::string* reason);
+    static bool LoadPoints(FolderDisk* const* disks, const std::string* parts, std::string* reason);
     void SetGuarded();
     bool IsGuarded() const;
     bool Close(u64 session, u64 write, bool resumed, FolderDisk_Result* result);
@@ -145,7 +146,8 @@ private:
     void RemoveSession();
     bool SetAside();
     bool LoadChanges();
-    bool WriteChanges(const std::string& slots);
+    bool ReopenChanges();
+    void CommitPoint(FolderDisk_Point* point);
     void DropChanges();
     bool WriteBack(u64 session, u64 write, FolderDisk_Result* result, std::map<std::string, std::string>* written,
         std::map<std::string, FolderDisk_Item>* routed, std::set<std::string>* held);

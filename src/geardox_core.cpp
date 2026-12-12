@@ -2332,7 +2332,8 @@ bool GeardoxCore::LoadState(std::istream& stream, GDOX_SaveState_Media* media, b
         return FailState("Failed to unserialize save state");
 
     state_media.valid = true;
-    bool point[GDOX_MAX_HARD_DISKS] = { };
+    FolderDisk* restore[GDOX_MAX_HARD_DISKS] = {};
+    bool restore_disks = false;
 
     for (int i = 0; i < GDOX_MAX_HARD_DISKS; i++)
     {
@@ -2342,11 +2343,15 @@ bool GeardoxCore::LoadState(std::istream& stream, GDOX_SaveState_Media* media, b
         if (state_media.hard_disk_attached[i] && image->IsOpen() && (state_media.hard_disk_folder[i] != folder))
             return FailState("Save state is for another hard disk in slot %d", i);
 
-        point[i] = folder && !parts[i].empty() && ((image->GetSession() != state_media.hard_disk_session[i]) ||
-            (image->GetLastWrite() != state_media.hard_disk_write[i]));
+        if (folder && !parts[i].empty() && ((image->GetSession() != state_media.hard_disk_session[i]) ||
+            (image->GetLastWrite() != state_media.hard_disk_write[i])))
+        {
+            restore[i] = m_folder_disks[i];
+            restore_disks = true;
+        }
 
         if ((state_media.hard_disk_attached[i] != image->IsOpen()) ||
-            (image->IsOpen() && !point[i] && (state_media.hard_disk_blocks[i] != image->GetBlocks())))
+            (image->IsOpen() && !IsValidPointer(restore[i]) && (state_media.hard_disk_blocks[i] != image->GetBlocks())))
         {
             return FailState("Save state is for another hard disk in slot %d", i);
         }
@@ -2374,49 +2379,35 @@ bool GeardoxCore::LoadState(std::istream& stream, GDOX_SaveState_Media* media, b
     if (other_disc)
         return FailState("Save state is for another CD-ROM disc");
 
-    for (int i = 0; i < GDOX_MAX_HARD_DISKS; i++)
-    {
-        HardDiskImage* image = m_ide->GetDisk(i)->GetImage();
-        FolderDisk_Result result;
-
-        if (point[i] && (!image->Flush() || (!m_folder_disks[i]->IsGuarded() &&
-            !m_folder_disks[i]->Checkpoint(image->GetSession(), image->GetLastWrite(), &result))))
-            return FailState("The game is writing to the disk, try again");
-    }
-
-    for (int i = 0; i < GDOX_MAX_HARD_DISKS; i++)
+    if (restore_disks)
     {
         std::string reason;
 
-        if (point[i] && !m_folder_disks[i]->LoadPoint(parts[i], false, &reason))
-            return FailState("%s", reason.c_str());
-    }
-
-    u32 lost = 0;
-    bool opened = false;
-
-    for (int i = 0; i < GDOX_MAX_HARD_DISKS; i++)
-    {
-        FolderDisk* disk = m_folder_disks[i];
-        std::string reason;
-
-        if (!point[i])
-            continue;
-
-        if (!disk->LoadPoint(parts[i], true, &reason))
+        for (int i = 0; i < GDOX_MAX_HARD_DISKS; i++)
         {
-            if (!opened)
-                return FailState("%s", reason.c_str());
+            if (!IsValidPointer(restore[i]))
+                continue;
 
-            Log("The disk of %s stays as it is: %s", disk->GetPath(), reason.c_str());
-            lost = SET_BIT(lost, i);
-            continue;
+            HardDiskImage* image = m_ide->GetDisk(i)->GetImage();
+
+            if (!image->Flush())
+                return FailState("Unable to save the changes to %s", image->GetPath());
+
+            if (!restore[i]->FlushForRestore(image->GetSession(), image->GetLastWrite(), &reason))
+                return FailState("%s", reason.c_str());
         }
 
-        opened = true;
+        if (!FolderDisk::LoadPoints(restore, parts, &reason))
+            return FailState("%s", reason.c_str());
 
-        m_ide->GetDisk(i)->Attach(disk, disk->GetPath());
-        m_ide->GetDisk(i)->GetImage()->SetPrevious(state_media.hard_disk_session[i], state_media.hard_disk_write[i]);
+        for (int i = 0; i < GDOX_MAX_HARD_DISKS; i++)
+        {
+            if (!IsValidPointer(restore[i]))
+                continue;
+
+            m_ide->GetDisk(i)->Attach(restore[i], restore[i]->GetPath());
+            m_ide->GetDisk(i)->GetImage()->SetPrevious(state_media.hard_disk_session[i], state_media.hard_disk_write[i]);
+        }
     }
 
     // Turbo is the board's button: the state keeps it. The scheduler's remainder belongs to the state's clock rate
@@ -2464,8 +2455,8 @@ bool GeardoxCore::LoadState(std::istream& stream, GDOX_SaveState_Media* media, b
     {
         HardDiskImage* image = m_ide->GetDisk(i)->GetImage();
 
-        if (!secondary && state_media.hard_disk_attached[i] && (IS_SET_BIT(lost, i) ||
-            !image->Restore(state_media.hard_disk_session[i], state_media.hard_disk_write[i])))
+        if (!secondary && state_media.hard_disk_attached[i] &&
+            !image->Restore(state_media.hard_disk_session[i], state_media.hard_disk_write[i]))
         {
             m_hard_disk_state_changes = SET_BIT(m_hard_disk_state_changes, i);
 
