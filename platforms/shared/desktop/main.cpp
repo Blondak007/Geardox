@@ -482,7 +482,9 @@ int main(int argc, char* argv[])
         app_params.floppy_files[0] = NULL;
     }
 
-    config_init(portable);
+    if (!config_init(portable))
+        return 1;
+
     config_read();
     apply_machine_overrides();
     emu_net_set_command_line(net_mode, net_host, net_port);

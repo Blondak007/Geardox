@@ -30,12 +30,15 @@
 #define CONFIG_IMPORT
 #include "config.h"
 #include "common/process_utils.h"
+#include "media/media_file.h"
 
 #define MINI_CASE_SENSITIVE
 #include "ini.h"
 
 #include "utils.h"
 
+static const char k_temp_marker[] = ".geardox-session";
+static const int k_temp_slots = 100;
 static mINI::INIFile* config_ini_file = NULL;
 static mINI::INIStructure config_ini_data;
 
@@ -61,6 +64,8 @@ static void on_config_read(int file_version);
 static void on_config_write(void);
 static char* get_portable_path(bool force_portable);
 static bool check_portable(const char* base_path);
+static bool create_temp_folder(const std::string& base);
+static bool is_temp_folder(const std::string& path, const std::string& name);
 static void remove_stale_temp_folders(const char* temp_root_path);
 static void set_folder_path(char* path, size_t size, const char* folder);
 static SDL_EnumerationResult SDLCALL collect_directory_entry(void* userdata, const char* dirname, const char* fname);
@@ -78,7 +83,7 @@ static std::string shader_preset_section_name(const char* preset_file);
 
 #include "config_definitions.inc.h"
 
-void config_init(bool force_portable)
+bool config_init(bool force_portable)
 {
     const char* root_path = NULL;
     char* portable_path = get_portable_path(force_portable);
@@ -96,17 +101,15 @@ void config_init(bool force_portable)
 
     config_root_path = root_path;
 
-    char temp_root_path[GDOX_MAX_PATH];
-    strncpy_fit(temp_root_path, config_root_path, sizeof(temp_root_path));
-    strncat_fit(temp_root_path, "tmp/", sizeof(temp_root_path));
-    create_directory_if_not_exists(temp_root_path);
-    remove_stale_temp_folders(temp_root_path);
+    config_temp_path[0] = 0;
 
-    char process_folder[32];
-    snprintf(process_folder, sizeof(process_folder), "%lu/", get_process_id());
-    strncpy_fit(config_temp_path, temp_root_path, sizeof(config_temp_path));
-    strncat_fit(config_temp_path, process_folder, sizeof(config_temp_path));
-    create_directory_if_not_exists(config_temp_path);
+    if (!create_temp_folder(path_join(config_root_path, "tmp")) && !create_temp_folder(get_temp_directory()))
+    {
+        Error("Unable to create a temporary folder for Geardox");
+        SDL_free((void*)config_root_path);
+        config_root_path = NULL;
+        return false;
+    }
 
     set_folder_path(config_system_path, sizeof(config_system_path), "System");
     set_folder_path(config_default_save_files_path, sizeof(config_default_save_files_path), "Save Files");
@@ -124,11 +127,17 @@ void config_init(bool force_portable)
     on_config_defaults();
 
     config_ini_file = new mINI::INIFile(config_emu_file_path);
+    return true;
 }
 
 void config_destroy(void)
 {
-    remove_directory_and_contents(config_temp_path);
+    std::string path = trim_trailing_separators(config_temp_path);
+
+    if (!path.empty() && is_temp_folder(path, path_filename(path)))
+        remove_directory_and_contents(path.c_str());
+
+    config_temp_path[0] = 0;
     SafeDelete(config_ini_file);
     SDL_free((void*)config_root_path);
 }
@@ -558,6 +567,82 @@ static bool check_portable(const char* base_path)
     return false;
 }
 
+static bool create_temp_folder(const std::string& base)
+{
+    std::string root = path_join(base, "Geardox");
+
+    if (base.empty() || MediaFile::IsFolderLink(trim_trailing_separators(base).c_str()) ||
+        MediaFile::IsFolderLink(root.c_str()) || !MediaFile::MakeDirectories(root.c_str()))
+        return false;
+
+    remove_stale_temp_folders(root.c_str());
+
+    for (int i = 0; i < k_temp_slots; i++)
+    {
+        std::string name = format_string("%lu-%d", get_process_id(), i);
+        std::string path = path_join(root, name);
+
+        if (path.size() + 2 > sizeof(config_temp_path))
+            return false;
+
+#if defined(_WIN32)
+        int result = _wmkdir(utf8_to_wstring(path.c_str()).c_str());
+#else
+        int result = mkdir(path.c_str(), 0700);
+#endif
+        if (result != 0)
+        {
+            if (errno == EEXIST)
+                continue;
+
+            return false;
+        }
+
+        std::string marker = path_join(path, k_temp_marker);
+
+        if (!create_file_exclusive_utf8(marker.c_str(), name.data(), name.size()))
+        {
+            MediaFile::DeleteDirectory(path.c_str());
+            return false;
+        }
+
+        strncpy_fit(config_temp_path, (path + "/").c_str(), sizeof(config_temp_path));
+        return true;
+    }
+
+    return false;
+}
+
+static bool is_temp_folder(const std::string& path, const std::string& name)
+{
+    std::string marker = path_join(path, k_temp_marker);
+    std::string owner;
+    SDL_PathInfo info;
+
+    return !MediaFile::IsFolderLink(path.c_str()) && MediaFile::IsDirectory(path.c_str()) &&
+        !MediaFile::IsFolderLink(marker.c_str()) && SDL_GetPathInfo(marker.c_str(), &info) &&
+        (info.type == SDL_PATHTYPE_FILE) && MediaFile::ReadFile(marker.c_str(), name.size(), &owner) && (owner == name);
+}
+
+static bool temp_owner_exited(unsigned long pid)
+{
+#if defined(_WIN32)
+    HANDLE process = OpenProcess(SYNCHRONIZE, FALSE, (DWORD)pid);
+
+    if (process == NULL)
+        return GetLastError() == ERROR_INVALID_PARAMETER;
+
+    bool exited = WaitForSingleObject(process, 0) == WAIT_OBJECT_0;
+    CloseHandle(process);
+    return exited;
+#elif defined(PROCESS_UTILS_POSIX)
+    return (kill((pid_t)pid, 0) != 0) && (errno == ESRCH);
+#else
+    UNUSED(pid);
+    return false;
+#endif
+}
+
 static void remove_stale_temp_folders(const char* temp_root_path)
 {
     std::vector<std::string> entries;
@@ -565,15 +650,22 @@ static void remove_stale_temp_folders(const char* temp_root_path)
 
     for (size_t i = 0; i < entries.size(); i++)
     {
-        const char* name = entries[i].c_str();
+        const std::string& name = entries[i];
         char* end = NULL;
-        unsigned long pid = strtoul(name, &end, 10);
+        unsigned long pid = strtoul(name.c_str(), &end, 10);
 
-        if ((end != name) && (*end == '\0') && is_process_running(pid))
+        if ((pid == 0) || (pid > INT_MAX) || (*end != '-'))
             continue;
 
-        std::string path = std::string(temp_root_path) + entries[i];
-        remove_directory_and_contents(path.c_str());
+        unsigned long slot = strtoul(end + 1, &end, 10);
+
+        if ((*end != 0) || (slot >= k_temp_slots) || (name != format_string("%lu-%lu", pid, slot)))
+            continue;
+
+        std::string path = path_join(temp_root_path, name);
+
+        if (is_temp_folder(path, name) && temp_owner_exited(pid))
+            remove_directory_and_contents(path.c_str());
     }
 }
 

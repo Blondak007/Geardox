@@ -46,7 +46,7 @@ EXTERN char config_debug_path[GDOX_MAX_PATH];
 EXTERN char config_emu_file_path[GDOX_MAX_PATH];
 EXTERN char config_imgui_file_path[GDOX_MAX_PATH];
 
-EXTERN void config_init(bool force_portable);
+EXTERN bool config_init(bool force_portable);
 EXTERN void config_destroy(void);
 EXTERN void config_read(void);
 EXTERN void config_write(void);
