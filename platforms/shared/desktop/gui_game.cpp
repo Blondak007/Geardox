@@ -269,9 +269,11 @@ static void menu_files(bool open)
 
     if (ImGui::MenuItem("Forget This Game's Changes", NULL, false, emu_game_has_overrides()))
     {
-        emu_game_reset_settings();
-        gui_notify(gui_NotificationInfo, ICON_MD_VIDEOGAME_ASSET, "This game's changes were forgotten",
-            "Restart the game to apply its defaults", "game_settings");
+        if (emu_game_reset_settings())
+            gui_notify(gui_NotificationInfo, ICON_MD_VIDEOGAME_ASSET, "This game's changes were forgotten",
+                "Restart the game to apply its defaults", "game_settings");
+        else
+            gui_notify(gui_NotificationError, NULL, "Unable to forget all changes for this game", disk->GetError());
     }
 
     if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))

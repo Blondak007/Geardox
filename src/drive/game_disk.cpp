@@ -17,6 +17,7 @@
  *
  */
 
+#include <errno.h>
 #include <stdarg.h>
 #include <algorithm>
 #include "game_disk.h"
@@ -910,7 +911,7 @@ bool GameDisk::SaveOverrides(const GameDescriptor& overrides)
         return false;
 
     if (overrides.IsEmpty())
-        return ClearOverrides();
+        return RemoveOverrides();
 
     if (!MediaFile::MakeDirectories(m_folder.c_str()) || !overrides.WriteFile(m_overrides_path.c_str()))
         return Fail("Unable to write the game settings %s", m_overrides_path.c_str());
@@ -921,28 +922,55 @@ bool GameDisk::SaveOverrides(const GameDescriptor& overrides)
     return true;
 }
 
+static bool remove_setting_file(const std::string& path)
+{
+    errno = 0;
+
+    if (!MediaFile::Exists(path.c_str()))
+        return (errno == 0) || (errno == ENOENT);
+
+    return !MediaFile::IsDirectory(path.c_str()) && MediaFile::RemoveFile(path.c_str());
+}
+
+bool GameDisk::RemoveOverrides()
+{
+    if (!m_overrides_path.empty() && !remove_setting_file(m_overrides_path))
+        return Fail("Unable to remove %s", m_overrides_path.c_str());
+
+    m_overrides.Clear();
+    m_descriptor = m_base;
+    return true;
+}
+
 bool GameDisk::ClearOverrides()
 {
-    if (!m_open)
+    if (!m_open || !RemoveOverrides())
         return false;
 
-    if (!m_overrides_path.empty())
-        MediaFile::RemoveFile(m_overrides_path.c_str());
+    const char* names[] = { k_dos_config_sys, k_dos_autoexec_bat };
+    m_startup_edits = false;
 
     for (int i = 0; i < 2; i++)
     {
         std::string folder = path_join(m_disk_folder, i == 0 ? k_game_disk_freedos : k_game_disk_msdos);
         std::string base = path_join(folder, k_game_disk_base);
-        MediaFile::RemoveFile(path_join(folder, k_dos_config_sys).c_str());
-        MediaFile::RemoveFile(path_join(folder, k_dos_autoexec_bat).c_str());
-        MediaFile::RemoveFile(path_join(base, k_dos_config_sys).c_str());
-        MediaFile::RemoveFile(path_join(base, k_dos_autoexec_bat).c_str());
+
+        for (int j = 0; j < 2; j++)
+        {
+            std::string path = path_join(folder, names[j]);
+            std::string original = path_join(base, names[j]);
+
+            bool removed = remove_setting_file(path);
+
+            if (!removed || !remove_setting_file(original))
+            {
+                m_startup_edits = true;
+                Fail("Unable to remove %s", removed ? original.c_str() : path.c_str());
+            }
+        }
     }
 
-    m_overrides.Clear();
-    m_descriptor = m_base;
-    m_startup_edits = false;
-    return true;
+    return !m_startup_edits;
 }
 
 bool GameDisk::IsOpen() const

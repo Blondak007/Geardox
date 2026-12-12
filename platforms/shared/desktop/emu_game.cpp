@@ -809,7 +809,12 @@ bool emu_game_has_overrides(void)
 
 bool emu_game_reset_settings(void)
 {
-    if (!emu_game_is_open() || !disk.ClearOverrides())
+    if (!emu_game_is_open())
+        return false;
+
+    bool cleared = disk.ClearOverrides();
+
+    if (!cleared && !disk.GetOverrides().IsEmpty())
         return false;
 
     update_machines();
@@ -817,7 +822,7 @@ bool emu_game_reset_settings(void)
     emu_update_joystick_type();
     emu_update_cga_output();
     emu_audio_update_levels();
-    return true;
+    return cleared;
 }
 
 // The descriptor with its overrides as one file. Elsewhere than its folder, its paths become absolute

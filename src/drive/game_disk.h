@@ -131,6 +131,7 @@ public:
     bool NeedsRestart(const GDOX_Machine_Config& machine) const;
 
 private:
+    bool RemoveOverrides();
     bool TakeMachineSlot();
     void ReleaseMachineSlot();
 
