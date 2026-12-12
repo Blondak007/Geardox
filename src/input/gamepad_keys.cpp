@@ -80,7 +80,7 @@ void GamepadKeys::Init(Input* input, GDOX_Gamepad_Key_Fn callback, void* context
     ReleaseAll();
 }
 
-void GamepadKeys::Update(int pad, const GDOX_Gamepad_State& state, const GDOX_Gamepad_Mapping& mapping)
+void GamepadKeys::Update(int pad, const GDOX_Gamepad_State& state, const GDOX_Gamepad_Mapping& mapping, bool move_mouse)
 {
     if ((pad < 0) || (pad >= GDOX_MAX_GAMEPADS))
         return;
@@ -108,7 +108,9 @@ void GamepadKeys::Update(int pad, const GDOX_Gamepad_State& state, const GDOX_Ga
         SetTarget(pad, i, target);
     }
 
-    MoveMouse(pad, state, mapping);
+    if (move_mouse)
+        MoveMouse(pad, state, mapping);
+
     UpdateMouseButtons();
 }
 

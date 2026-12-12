@@ -1750,6 +1750,8 @@ static void apply_joystick(void)
 
 static void apply_gamepad_keys(void)
 {
+    bool move_mouse = !libretro_net_is_active() || !core->IsFrameSliceActive();
+
     for (unsigned port = 0; port < GDOX_MAX_GAMEPADS; port++)
     {
         GDOX_Gamepad_State state = { };
@@ -1795,7 +1797,7 @@ static void apply_gamepad_keys(void)
             }
         }
 
-        core->GetGamepadKeys()->Update((int)port, state, mapping);
+        core->GetGamepadKeys()->Update((int)port, state, mapping, move_mouse);
     }
 }
 

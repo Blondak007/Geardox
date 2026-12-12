@@ -168,7 +168,7 @@ class GamepadKeys
 public:
     GamepadKeys();
     void Init(Input* input, GDOX_Gamepad_Key_Fn callback, void* context);
-    void Update(int pad, const GDOX_Gamepad_State& state, const GDOX_Gamepad_Mapping& mapping);
+    void Update(int pad, const GDOX_Gamepad_State& state, const GDOX_Gamepad_Mapping& mapping, bool move_mouse = true);
     void Release(int pad);
     void ReleaseAll();
     static void GetDefaultMapping(GDOX_Gamepad_Mapping* mapping);

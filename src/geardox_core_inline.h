@@ -27,6 +27,11 @@ INLINE bool GeardoxCore::IsPaused()
     return m_paused;
 }
 
+INLINE bool GeardoxCore::IsFrameSliceActive() const
+{
+    return m_slice_active;
+}
+
 INLINE bool GeardoxCore::IsPoweredOn()
 {
     return m_powered;

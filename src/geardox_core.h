@@ -100,6 +100,7 @@ public:
         bool render = true);
     GDOX_Run_Result RunToFrameSlice(u8* frame_buffer, s16* sample_buffer, int* sample_count, bool render,
         u32 slice_clocks, bool* frame_ended);
+    bool IsFrameSliceActive() const;
 
     bool PowerOn();
     void PowerOff();
