@@ -864,7 +864,8 @@ bool FolderDisk::Open(FatImage* tree, const std::vector<FolderDisk_Layer>& layer
         if (point)
             Log("The last session's disk of %s can't be rebuilt: %s", m_path.c_str(), reason.c_str());
 
-        SetAside();
+        if (!SetAside())
+            return false;
     }
 
     RemoveSession();
@@ -2317,15 +2318,56 @@ void FolderDisk::RemoveSession()
     MediaFile::RemoveFile(GetDiskPath(k_folder_disk_guarded).c_str());
 }
 
-void FolderDisk::SetAside()
+bool FolderDisk::SetAside()
 {
-    std::string changes = GetDiskPath(k_folder_disk_changes);
     SafeDelete(m_changes);
     m_slots.clear();
-    MediaFile::RemoveFile((changes + ".refused").c_str());
-    MediaFile::RenameFile(changes.c_str(), (changes + ".refused").c_str());
-    RemoveSession();
-    Log("The changes in %s can't be used, they're kept as %s.refused", m_data.c_str(), changes.c_str());
+    std::string paths[] = { GetDiskPath(k_folder_disk_point), GetDiskPath(k_folder_disk_session),
+        GetDiskPath(k_folder_disk_guarded), GetDiskPath(k_folder_disk_changes) };
+    std::string suffix = ".refused";
+    int number = 0;
+
+    for (int i = 0; i < 4; )
+    {
+        if (MediaFile::Exists((paths[i] + suffix).c_str()))
+        {
+            suffix = format_string(".refused.%d", ++number);
+            i = 0;
+        }
+        else
+            i++;
+    }
+
+    std::vector<std::string> copies;
+    int i = 0;
+
+    for (; i < 3; i++)
+    {
+        if (!MediaFile::Exists(paths[i].c_str()))
+            continue;
+
+        std::string data;
+        std::string copy = paths[i] + suffix;
+
+        if (!MediaFile::ReadFile(paths[i].c_str(), k_folder_disk_point_limit, &data, true) ||
+            !MediaFile::WriteFileAtomic(copy.c_str(), data.data(), data.size()))
+            break;
+
+        copies.push_back(copy);
+    }
+
+    std::string refused = paths[3] + suffix;
+
+    if ((i < 3) || !MediaFile::RenameFile(paths[3].c_str(), refused.c_str()))
+    {
+        for (size_t j = 0; j < copies.size(); j++)
+            MediaFile::RemoveFile(copies[j].c_str());
+
+        return Fail("Unable to set aside %s", paths[i].c_str());
+    }
+
+    Log("The changes in %s can't be used, they're kept as %s", m_data.c_str(), refused.c_str());
+    return true;
 }
 
 bool FolderDisk::LoadChanges()

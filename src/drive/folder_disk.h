@@ -143,7 +143,7 @@ private:
     bool SaveSession(u64 session, u64 write);
     void LoadSession(u64* session, u64* write) const;
     void RemoveSession();
-    void SetAside();
+    bool SetAside();
     bool LoadChanges();
     bool WriteChanges(const std::string& slots);
     void DropChanges();
