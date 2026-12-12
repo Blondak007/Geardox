@@ -1140,6 +1140,18 @@ bool emu_save_state_slot(int index)
     return saved;
 }
 
+static bool load_state(const char* path, int index, bool restart)
+{
+    if (!emu_floppy_flush())
+        return geardox->FailState("Unable to save the floppy disk changes. The disks are still inserted.");
+
+    if (!geardox->LoadState(path, index))
+        return restart && restart_for_state(path, index);
+
+    after_state_loaded(path, index);
+    return true;
+}
+
 bool emu_load_state_slot(int index)
 {
     if (emu_is_empty())
@@ -1154,11 +1166,7 @@ bool emu_load_state_slot(int index)
         index = -1;
     }
 
-    if (!geardox->LoadState(dir, index))
-        return restart_for_state(dir, index);
-
-    after_state_loaded(dir, index);
-    return true;
+    return load_state(dir, index, true);
 }
 
 bool emu_save_state_file(const char* file_path)
@@ -1174,11 +1182,7 @@ bool emu_load_state_file(const char* file_path)
     if (emu_is_empty())
         return false;
 
-    if (!geardox->LoadState(file_path))
-        return restart_for_state(file_path, -1);
-
-    after_state_loaded(file_path, -1);
-    return true;
+    return load_state(file_path, -1, true);
 }
 
 void emu_merge_state_machine(GDOX_Machine_Settings* settings)
@@ -1224,7 +1228,9 @@ bool emu_load_pending_state(bool started)
 
     state_pending = false;
 
-    if (!started || !geardox->LoadState(state_pending_path.empty() ? NULL : state_pending_path.c_str(), state_pending_index))
+    const char* path = state_pending_path.empty() ? NULL : state_pending_path.c_str();
+
+    if (!started || !load_state(path, state_pending_index, false))
     {
         state_machine_content.clear();
         emu_apply_machine_settings();
@@ -1232,7 +1238,6 @@ bool emu_load_pending_state(bool started)
         return false;
     }
 
-    after_state_loaded(state_pending_path.empty() ? NULL : state_pending_path.c_str(), state_pending_index);
     gui_notify(gui_NotificationInfo, ICON_MD_RESTORE, "Machine set as in the state", state_machine_differences.c_str());
     return true;
 }

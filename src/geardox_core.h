@@ -141,6 +141,7 @@ public:
     bool IsPendingHardDiskWriteProtected(int id) const;
     u32 GetHardDiskStateChanges() const;
     const char* GetStateError() const;
+    bool FailState(const char* format, ...);
     const char* GetStateMachine(GDOX_Machine_Config* config) const;
     void SetBootDevice(GDOX_Boot_Device device);
     GDOX_Boot_Device GetBootDevice() const;
@@ -286,7 +287,6 @@ private:
     void SerializeMedia(StateSerializer& serializer, GDOX_SaveState_Media& media, u32 version);
     void SanitizeMachineConfig(GDOX_Machine_Config& config);
     std::string GetSaveStatePath(const char* path, int index);
-    bool FailState(const char* format, ...);
     bool ReadSaveStateHeader(std::istream& stream, size_t size, GDOX_SaveState_Header* header);
 
 private:
