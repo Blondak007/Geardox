@@ -53,6 +53,7 @@ public:
     u32 ReadAddress() const;
     void WriteAddress(u32 value);
     u8 ReadData(u16 port) const;
+    u8 PeekData(u16 port) const;
     bool HasDevice(int device) const;
     u8 PeekConfig(int device, u8 function, u8 offset) const;
     void WriteData(u16 port, u8 value);

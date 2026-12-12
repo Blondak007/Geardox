@@ -330,7 +330,7 @@ bool IO::Peek(u16 port, u64 clocks, u8& value) const
         case 0x0CFD:
         case 0x0CFE:
         case 0x0CFF:
-            value = m_pci_bus->Decodes(port) ? m_pci_bus->ReadData(port) : 0xFF;
+            value = m_pci_bus->Decodes(port) ? m_pci_bus->PeekData(port) : 0xFF;
             return m_pci_bus->Decodes(port);
         case 0x0510:
         case 0x0511:

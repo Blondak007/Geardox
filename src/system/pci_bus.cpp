@@ -108,15 +108,25 @@ void PciBus::SetTraceLogger(TraceLogger* trace_logger)
 
 u8 PciBus::ReadData(u16 port) const
 {
+    u8 value = PeekData(port);
+
+    if (unlikely(m_trace_logger->IsEventEnabled(TRACE_SYSTEM, TRACE_SYSTEM_PCI)))
+    {
+        u8 function = 0;
+        u8 offset = 0;
+        int device = Select(port, function, offset);
+        TraceAccess(device, function, offset, value, true);
+    }
+
+    return value;
+}
+
+u8 PciBus::PeekData(u16 port) const
+{
     u8 function = 0;
     u8 offset = 0;
     int device = Select(port, function, offset);
-    u8 value = device >= 0 ? m_reads[device](m_contexts[device], function, offset) : 0xFF;
-
-    if (unlikely(m_trace_logger->IsEventEnabled(TRACE_SYSTEM, TRACE_SYSTEM_PCI)))
-        TraceAccess(device, function, offset, value, true);
-
-    return value;
+    return device >= 0 ? m_reads[device](m_contexts[device], function, offset) : 0xFF;
 }
 
 void PciBus::TraceAccess(int device, u8 function, u8 offset, u8 value, bool read) const
