@@ -545,7 +545,7 @@ int main(int argc, char* argv[])
         }
         else if (file && !single_instance_send_message(file, app_params.symbol_file))
         {
-            fprintf(stderr, "Unable to send the file to the running Geardox instance.\n");
+            fprintf(stderr, "The running Geardox instance is busy or unavailable. Try opening the file again.\n");
             ret = 1;
         }
 

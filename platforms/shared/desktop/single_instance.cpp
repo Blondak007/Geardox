@@ -364,8 +364,8 @@ bool single_instance_send_message(const char* rom_path, const char* symbol_path)
         return false;
 
 #if defined(_WIN32)
-    std::string mailbox_tmp_path = s_mailbox_path + ".tmp";
-    FILE* mailbox = fopen(mailbox_tmp_path.c_str(), "w");
+    std::string mailbox_tmp_path = s_mailbox_path + format_string(".%lu.tmp", (unsigned long)GetCurrentProcessId());
+    FILE* mailbox = fopen(mailbox_tmp_path.c_str(), "wx");
 #else
     std::string mailbox_tmp_path = s_mailbox_path + ".XXXXXX";
     int mailbox_fd = mkstemp(&mailbox_tmp_path[0]);
@@ -383,14 +383,18 @@ bool single_instance_send_message(const char* rom_path, const char* symbol_path)
     written = (fclose(mailbox) == 0) && written;
 
 #if defined(_WIN32)
-    written = written && MoveFileExA(mailbox_tmp_path.c_str(), s_mailbox_path.c_str(), MOVEFILE_REPLACE_EXISTING);
+    written = written && MoveFileA(mailbox_tmp_path.c_str(), s_mailbox_path.c_str());
+
+    if (!written)
+        remove(mailbox_tmp_path.c_str());
 #else
-    written = written && (rename(mailbox_tmp_path.c_str(), s_mailbox_path.c_str()) == 0);
+    written = written && (link(mailbox_tmp_path.c_str(), s_mailbox_path.c_str()) == 0);
+    unlink(mailbox_tmp_path.c_str());
 #endif
 
     if (!written)
     {
-        remove(mailbox_tmp_path.c_str());
+        Error("The Geardox mailbox is busy or unavailable");
         return false;
     }
 
@@ -417,7 +421,7 @@ bool single_instance_send_message(const char* rom_path, const char* symbol_path)
 
 void single_instance_poll(void)
 {
-    if (!s_initialized || s_disabled || !s_is_primary)
+    if (!s_initialized || s_disabled || !s_is_primary || s_pending_load)
         return;
 
     bool should_check = false;
@@ -455,16 +459,18 @@ bool single_instance_get_pending_load(char* rom_path, int rom_path_size, char* s
     if (!s_pending_load)
         return false;
 
-    s_pending_load = false;
-
     if (rom_path)
         strncpy_fit(rom_path, s_pending_rom_path, rom_path_size);
 
     if (symbol_path)
         strncpy_fit(symbol_path, s_pending_symbol_path, symbol_path_size);
 
+    return true;
+}
+
+void single_instance_accept_load(void)
+{
+    s_pending_load = false;
     s_pending_rom_path[0] = '\0';
     s_pending_symbol_path[0] = '\0';
-
-    return true;
 }

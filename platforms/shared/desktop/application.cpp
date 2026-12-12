@@ -683,24 +683,30 @@ static void handle_title(void)
 
 static void handle_single_instance(void)
 {
-    if (!config_debug.single_instance || !single_instance_is_primary())
+    if (!config_debug.single_instance || !single_instance_is_primary() ||
+        (startup_step >= 0) || gui_is_rom_loading() || emu_is_media_loading())
         return;
 
     single_instance_poll();
 
-    static char s_pending_rom_path[4096];
-    static char s_pending_symbol_path[4096];
+    static char rom_path[4096];
+    static char symbol_path[4096];
 
-    if (single_instance_get_pending_load(s_pending_rom_path, sizeof(s_pending_rom_path), s_pending_symbol_path, sizeof(s_pending_symbol_path)))
+    if (!single_instance_get_pending_load(rom_path, sizeof(rom_path), symbol_path, sizeof(symbol_path)))
+        return;
+
+    if (rom_path[0] != '\0')
     {
-        if (s_pending_rom_path[0] != '\0')
-            gui_load_rom(s_pending_rom_path, s_pending_symbol_path);
-        else if (s_pending_symbol_path[0] != '\0')
-        {
-            gui_debug_reset_symbols();
-            gui_debug_load_symbols_file(s_pending_symbol_path);
-        }
+        if (!gui_load_rom(rom_path, symbol_path))
+            return;
     }
+    else if (symbol_path[0] != '\0')
+    {
+        gui_debug_reset_symbols();
+        gui_debug_load_symbols_file(symbol_path);
+    }
+
+    single_instance_accept_load();
 }
 
 static void sdl_events(void)
