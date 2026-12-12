@@ -463,6 +463,17 @@ int main(int argc, char* argv[])
         }
     }
 
+#if defined(GDOX_DISABLE_DISASSEMBLER)
+    const Dev_Session_Params& dev = app_params.dev;
+
+    if (dev.debug_target || dev.stop_at_entry || dev.exit_on_exit || dev.boot_max_speed || dev.e9 ||
+        dev.magic_breakpoint || dev.gdb || (dev.gdb_port != 0))
+    {
+        fprintf(stderr, "These development options require a Geardox build with debugger support.\n");
+        return 1;
+    }
+#endif
+
     if (app_params.dev.active && !mcp_stdio_set)
         emu_dev_split_output();
 
@@ -785,7 +796,11 @@ static void print_usage(const char* program)
     print_wrapped("      --fd1 FILE", "Floppy image in drive 1");
     print_wrapped("      --fd2 FILE", "Floppy image in drive 2");
     print_wrapped("      --load-state SLOT", "Load save state slot 1-5, or a state file, once the media is loaded");
+#if defined(GDOX_DISABLE_DISASSEMBLER)
+    print_wrapped("      --target TARGET", "What a game descriptor runs: game, voodoo (its 3dfx program), setup or prompt");
+#else
     print_wrapped("      --target TARGET", "What a game descriptor runs: game, voodoo (its 3dfx program), setup, prompt or debug (its program through GDXDBG)");
+#endif
     printf("\nMachine (for this run only, the saved settings stay):\n");
     print_wrapped("      --model MODEL", models);
     print_wrapped("      --cpu-mhz MHZ", speeds);
@@ -801,6 +816,12 @@ static void print_usage(const char* program)
     print_wrapped("      --host [PORT]", "Hosts a network session on PORT (default: the Network menu's port)");
     print_wrapped("      --host-address A", "Address the hosted session listens on (default: the Network menu's address)");
     print_wrapped("      --join HOST[:PORT]", "Joins the network session at HOST");
+#if defined(GDOX_DISABLE_DISASSEMBLER)
+    printf("\nSession options:\n");
+    print_wrapped("      --timeout SECONDS", "Quits with exit code 124 after SECONDS");
+    print_wrapped("      --speed SPEED", "max runs unthrottled throughout, normal doesn't (default normal)");
+    print_wrapped("      --no-write-back", "Keep the program's writes in the save folder");
+#else
     printf("\nDevelopment (Debug turns on for this run only):\n");
     print_wrapped("      --run COMMAND", "Runs COMMAND in the game descriptor's folder through GDXDBG, which reports it to the debugger");
     print_wrapped("      --stop-at-entry", "Stops in the debugger at the program's first instruction");
@@ -814,6 +835,7 @@ static void print_usage(const char* program)
     print_wrapped("      --gdb", "Starts the GDB remote server on 127.0.0.1");
     print_wrapped("      --gdb-port N", "Port of the GDB remote server (default: 1234)");
     print_wrapped("      --gdb-wait", "Starts the GDB server and holds its first reply until the program starts");
+#endif
     printf("\nOptions:\n");
     print_wrapped("  -f, --fullscreen", "Start in fullscreen mode");
     print_wrapped("  -w, --windowed", "Start in windowed mode with menu visible");
@@ -823,7 +845,11 @@ static void print_usage(const char* program)
     print_wrapped("      --mcp-pretty", "Indent MCP tool results as readable JSON");
     print_wrapped("      --mcp-http-address A", "HTTP bind address (default: 127.0.0.1)");
     print_wrapped("      --mcp-http-port N", "HTTP port for MCP server (default: 7777)");
+#if defined(GDOX_DISABLE_DISASSEMBLER)
+    print_wrapped("      --headless", "Run without GUI (requires MCP)");
+#else
     print_wrapped("      --headless", "Run without GUI (requires MCP, --gdb, --run or --target debug)");
+#endif
     print_wrapped("      --portable", "Store configuration and user data beside the application");
     print_wrapped("  -v, --version", "Display version information");
     print_wrapped("  -h, --help", "Display this help message");

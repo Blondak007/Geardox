@@ -395,6 +395,28 @@ public:
         {
             std::string tool = NormalizeToolName(command->toolName);
 
+#if defined(GDOX_DISABLE_DISASSEMBLER)
+            const json& args = command->arguments;
+
+            if ((tool == "run_program") || (tool == "relaunch_game") || (tool == "get_program_status") ||
+                (tool == "get_program_output") || (tool == "debug_step_into") || (tool == "debug_step_over") ||
+                (tool == "debug_step_out") || (tool == "debug_run_to_cursor") || (tool == "get_call_stack") ||
+                ((tool == "load_media") && (args.value("target", "") == "debug")) ||
+                ((tool == "breakpoints") && ((args.value("action", "") == "set") ||
+                    (args.value("action", "") == "enable_all"))) ||
+                ((tool == "set_trace_log") && args.value("enabled", false)) ||
+                ((tool == "set_profiler") && (args.value("action", "") == "start")))
+            {
+                DebugResponse* response = new DebugResponse();
+                response->requestId = command->requestId;
+                response->result = {{"error", "This " + tool + " request requires a build with debugger support"}};
+                UpdateResponseError(response);
+                m_response_queue.Push(response);
+                SafeDelete(command);
+                continue;
+            }
+#endif
+
             if ((tool == "load_media") || ((tool == "cdrom_tray") && (command->arguments.value("action", "") == "insert")))
             {
                 DebugResponse* response = new DebugResponse();

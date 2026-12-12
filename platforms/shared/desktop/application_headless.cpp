@@ -42,7 +42,11 @@ int application_headless_init(const ApplicationParams& params)
 
     if ((params.mcp_mode < 0) && params.dev.run_command.empty() && !params.dev.debug_target && !params.dev.gdb)
     {
+#if defined(GDOX_DISABLE_DISASSEMBLER)
+        Error("Headless mode requires MCP in a build without debugger support");
+#else
         Error("Headless mode requires MCP, --run, --target debug or --gdb");
+#endif
         return 1;
     }
 
