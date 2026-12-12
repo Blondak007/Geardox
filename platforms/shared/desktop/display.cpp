@@ -18,6 +18,7 @@
  */
 
 #include <SDL3/SDL.h>
+#include <cmath>
 #include "imgui.h"
 #include "imgui_impl_sdl3.h"
 #include "geardox.h"
@@ -37,7 +38,8 @@ static const double k_display_min_divided_rate = 45.0;
 static const double k_display_catch_up_decay = 4.0;
 
 static Uint64 frame_time_start = 0;
-static Uint64 frame_time_end = 0;
+static double ffwd_deadline = 0.0;
+static double ffwd_period = 0.0;
 static double monitor_refresh_rate = 60.0;
 static double content_frame_rate = 60.0;
 static bool emu_frame_skipped = false;
@@ -95,46 +97,48 @@ void display_render(void)
 
 void display_frame_throttle(void)
 {
-    frame_time_end = SDL_GetPerformanceCounter();
+    Uint64 frame_time_end = SDL_GetPerformanceCounter();
 
-    if (emu_is_empty() || emu_is_paused() || emu_is_debug_idle() || !emu_is_audio_open() || config_emulator.ffwd)
+    if (config_emulator.ffwd)
     {
-        Uint64 count_per_sec = SDL_GetPerformanceFrequency();
-        float elapsed = (float)(frame_time_end - frame_time_start) / (float)count_per_sec;
-        elapsed *= 1000.0f;
+        static const double speeds[] = { 1.5, 2.0, 2.5, 3.0 };
+        int speed = config_emulator.ffwd_speed;
 
-        float min = 16.666f;
-
-        if (!emu_is_audio_open())
+        if ((speed < 0) || (speed >= (int)(sizeof(speeds) / sizeof(speeds[0]))))
         {
-            GDOX_Runtime_Info runtime;
-            emu_get_runtime(runtime);
-            min = runtime.frame_time;
+            ffwd_period = 0.0;
+            return;
         }
 
-        if (config_emulator.ffwd)
-        {
-            switch (config_emulator.ffwd_speed)
-            {
-                case 0:
-                    min = 16.666f / 1.5f;
-                    break;
-                case 1:
-                    min = 16.666f / 2.0f;
-                    break;
-                case 2:
-                    min = 16.666f / 2.5f;
-                    break;
-                case 3:
-                    min = 16.666f / 3.0f;
-                    break;
-                default:
-                    min = 0.0f;
-            }
-        }
+        double rate = emu_get_frame_rate();
 
-        if (elapsed < min)
-            SDL_Delay((Uint32)(min - elapsed));
+        if (!std::isfinite(rate) || (rate <= 0.0))
+            rate = 60.0;
+
+        double frequency = (double)SDL_GetPerformanceFrequency();
+        double period = frequency / (rate * speeds[speed]);
+
+        if ((period != ffwd_period) || (ffwd_deadline + period < (double)frame_time_start))
+            ffwd_deadline = (double)frame_time_start;
+
+        ffwd_period = period;
+        ffwd_deadline += period;
+
+        if (ffwd_deadline > (double)frame_time_end)
+            SDL_DelayNS((Uint64)((ffwd_deadline - (double)frame_time_end) * SDL_NS_PER_SECOND / frequency));
+
+        return;
+    }
+
+    ffwd_period = 0.0;
+
+    if (emu_is_empty() || emu_is_paused() || emu_is_debug_idle() || !emu_is_audio_open())
+    {
+        double elapsed = (double)(frame_time_end - frame_time_start) * 1000.0 / (double)SDL_GetPerformanceFrequency();
+        double minimum = emu_is_audio_open() ? 16.666 : 1000.0 / emu_get_frame_rate();
+
+        if (elapsed < minimum)
+            SDL_Delay((Uint32)(minimum - elapsed));
     }
 }
 
