@@ -201,7 +201,7 @@ static GDOX_Joystick_State input_build_joystick(void)
     if (mapping.gamepad_invert_y_axis)
         y = -y - 1;
 
-    if ((x * x) + (y * y) < dead_zone * dead_zone)
+    if (((s64)x * x) + ((s64)y * y) < (s64)dead_zone * dead_zone)
     {
         x = 0;
         y = 0;
