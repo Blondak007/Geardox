@@ -490,6 +490,7 @@ void SystemControl::Serialize(StateSerializer& serializer)
 {
     G_SERIALIZE(serializer, m_state.reset_cause);
     G_SERIALIZE(serializer, m_state.reset_pending);
+    G_SERIALIZE(serializer, m_power_off_requested);
     G_SERIALIZE(serializer, m_state.reset_count);
     G_SERIALIZE(serializer, m_state.last_reset_cause);
     G_SERIALIZE(serializer, m_state.nmi_mask);

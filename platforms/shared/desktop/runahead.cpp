@@ -76,6 +76,9 @@ void runahead_run(int frames, u8* frame_buffer, s16* sample_buffer, int* sample_
     // Run the authoritative frame, keeping its audio while the real state advances.
     core->RunToFrame(frame_buffer, sample_buffer, sample_count);
 
+    if (core->IsPowerOffRequested() || !core->IsPoweredOn())
+        return;
+
     // Allocate the reusable snapshot buffer on first use.
     if (!IsValidPointer(runahead_buffer) && !ensure_buffer())
         return;

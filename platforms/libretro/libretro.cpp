@@ -620,12 +620,36 @@ static void request_shutdown(void)
     environ_cb(RETRO_ENVIRONMENT_SHUTDOWN, NULL);
 }
 
+static bool speculative_frame(int av_enable)
+{
+    if (av_enable & RETRO_AV_ENABLE_HARD_DISABLE_AUDIO)
+        return true;
+
+    if (av_enable & RETRO_AV_ENABLE_AUDIO)
+        return false;
+
+    int context = RETRO_SAVESTATE_CONTEXT_NORMAL;
+    return environ_cb(RETRO_ENVIRONMENT_GET_SAVESTATE_CONTEXT, &context) &&
+        ((context == RETRO_SAVESTATE_CONTEXT_RUNAHEAD_SAME_INSTANCE) ||
+        (context == RETRO_SAVESTATE_CONTEXT_RUNAHEAD_SAME_BINARY));
+}
+
 void retro_run(void)
 {
+    int av_enable = 0;
+
+    if (!environ_cb(RETRO_ENVIRONMENT_GET_AUDIO_VIDEO_ENABLE, &av_enable))
+        av_enable = RETRO_AV_ENABLE_VIDEO | RETRO_AV_ENABLE_AUDIO;
+
+    bool speculative = speculative_frame(av_enable);
+
     if (shutdown_retry > 0)
     {
         input_poll_cb();
         video_cb(frame_buffer, runtime_info.screen_width, runtime_info.screen_height, runtime_info.screen_width * sizeof(u32));
+
+        if (speculative)
+            return;
 
         if (shutdown_retry == 1)
             request_shutdown();
@@ -646,19 +670,13 @@ void retro_run(void)
     poll_input();
     apply_input();
 
-    bool render = true;
-    int av_enable = 0;
-
-    if (!environ_cb(RETRO_ENVIRONMENT_GET_AUDIO_VIDEO_ENABLE, &av_enable))
-        av_enable = RETRO_AV_ENABLE_VIDEO | RETRO_AV_ENABLE_AUDIO;
-
     if (!primary_instance && !secondary_instance)
     {
         secondary_instance = (av_enable & RETRO_AV_ENABLE_HARD_DISABLE_AUDIO) != 0;
         primary_instance = !secondary_instance;
     }
 
-    render = (av_enable & RETRO_AV_ENABLE_VIDEO) != 0;
+    bool render = (av_enable & RETRO_AV_ENABLE_VIDEO) != 0;
 
     if (render && frameskip_type > 0 && audio_buffer_active)
     {
@@ -690,7 +708,8 @@ void retro_run(void)
 
     libretro_net_end_run();
     midi_end_frame(av_enable, audio_sample_count / 2);
-    if (!secondary_instance)
+
+    if (!secondary_instance && !speculative)
     {
         key_map_update();
         floppy_update();
@@ -840,6 +859,9 @@ bool retro_unserialize(const void *data, size_t size)
 
     if (loaded)
     {
+        if (!core->IsPowerOffRequested())
+            shutdown_retry = 0;
+
         load_input_state(buffer + savestate_size);
         core->GetKeyMap()->Resync();
         bool changed = core->GetHardDiskStateChanges() != 0;
