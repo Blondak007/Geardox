@@ -439,7 +439,7 @@ void application_launch_new_instance(void)
 }
 #endif
 
-bool application_check_single_instance(const char* rom_file, const char* symbol_file)
+bool application_check_single_instance(void)
 {
 #if defined(__APPLE__)
     macos_new_instance_enabled = !config_debug.single_instance;
@@ -449,17 +449,7 @@ bool application_check_single_instance(const char* rom_file, const char* symbol_
         return true;
 
     single_instance_init(GDOX_TITLE);
-
-    if (!single_instance_try_lock())
-    {
-        if (rom_file != NULL || symbol_file != NULL)
-            single_instance_send_message(rom_file, symbol_file);
-
-        single_instance_destroy();
-        return false;
-    }
-
-    return true;
+    return single_instance_try_lock();
 }
 
 #if defined(_WIN32)

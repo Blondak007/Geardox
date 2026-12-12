@@ -25,6 +25,7 @@
 #include "geardox.h"
 #include "emu_net.h"
 #include "application.h"
+#include "single_instance.h"
 #include "application_headless.h"
 #include "config.h"
 #include "console_utils.h"
@@ -86,11 +87,15 @@ int main(int argc, char* argv[])
     const char* net_host_address = NULL;
     int net_port = 0;
     bool portable = false;
+    bool plain_open = true;
 
     for (int i = 1; i < argc; i++)
     {
         if (argv[i][0] == '-' || strcmp(argv[i], "/?") == 0)
         {
+            if ((strcmp(argv[i], "--cd") != 0) && (strcmp(argv[i], "--fd1") != 0))
+                plain_open = false;
+
             if ((strcmp(argv[i], "-h") == 0) || (strcmp(argv[i], "-?") == 0) ||
                 (strcmp(argv[i], "--help") == 0) || (strcmp(argv[i], "/?") == 0))
             {
@@ -527,19 +532,26 @@ int main(int argc, char* argv[])
         return (ret == 0) && emu_dev_quit_requested() ? emu_dev_get_exit_code() : ret;
     }
 
-    const char* forward_file = app_params.rom_file;
-    bool cd_folder = !IsValidPointer(forward_file) && MediaFile::IsDirectory(app_params.cd_file);
-
-    if (!IsValidPointer(forward_file) && !cd_folder)
-        forward_file = app_params.cd_file;
-
-    if (!application_check_single_instance(forward_file, app_params.symbol_file))
+    if (!application_check_single_instance())
     {
-        if (cd_folder)
-            fprintf(stderr, "A folder given to --cd can't go to the running Geardox\n");
+        const char* file = app_params.rom_file ? app_params.rom_file : app_params.cd_file;
 
+        if (!plain_open || app_params.floppy_files[0] || app_params.floppy_files[1] ||
+            (app_params.rom_file && app_params.cd_file) || MediaFile::IsDirectory(app_params.cd_file))
+        {
+            fprintf(stderr, "The running Geardox instance can only open a single media file and optional symbols. "
+                "Close it first to use these options.\n");
+            ret = 1;
+        }
+        else if (file && !single_instance_send_message(file, app_params.symbol_file))
+        {
+            fprintf(stderr, "Unable to send the file to the running Geardox instance.\n");
+            ret = 1;
+        }
+
+        single_instance_destroy();
         config_destroy();
-        return cd_folder ? 1 : 0;
+        return ret;
     }
 
     ret = application_init(app_params);

@@ -34,6 +34,7 @@
 #endif
 
 #include "geardox.h"
+#include <SDL3/SDL.h>
 
 #define SINGLE_INSTANCE_IMPORT
 #include "single_instance.h"
@@ -323,10 +324,44 @@ bool single_instance_is_primary(void)
     return s_is_primary;
 }
 
-void single_instance_send_message(const char* rom_path, const char* symbol_path)
+static bool resolve_path(const char* path, std::string* resolved)
 {
-    if (!s_initialized || s_disabled)
-        return;
+    if (!path || !path[0])
+        return true;
+
+#if defined(_WIN32)
+    wchar_t full[4096];
+    DWORD length = GetFullPathNameW(utf8_to_wstring(path).c_str(), 4096, full, NULL);
+
+    if (!length || (length >= 4096))
+        return false;
+
+    *resolved = wstring_to_utf8(full);
+#else
+    if (path[0] == '/')
+        *resolved = path;
+    else
+    {
+        char* directory = SDL_GetCurrentDirectory();
+
+        if (!directory)
+            return false;
+
+        *resolved = path_join(directory, path);
+        SDL_free(directory);
+    }
+#endif
+
+    return (resolved->size() + 2 <= sizeof(s_pending_rom_path)) && (resolved->find_first_of("\r\n") == std::string::npos);
+}
+
+bool single_instance_send_message(const char* rom_path, const char* symbol_path)
+{
+    std::string rom;
+    std::string symbols;
+
+    if (!s_initialized || s_disabled || !resolve_path(rom_path, &rom) || !resolve_path(symbol_path, &symbols))
+        return false;
 
 #if defined(_WIN32)
     std::string mailbox_tmp_path = s_mailbox_path + ".tmp";
@@ -341,19 +376,23 @@ void single_instance_send_message(const char* rom_path, const char* symbol_path)
     if (!mailbox)
     {
         Error("Failed to write mailbox: %s", strerror(errno));
-        return;
+        return false;
     }
 
-    fprintf(mailbox, "%s\n", rom_path ? rom_path : "");
-    fprintf(mailbox, "%s\n", symbol_path ? symbol_path : "");
-    fclose(mailbox);
+    bool written = fprintf(mailbox, "%s\n%s\n", rom.c_str(), symbols.c_str()) >= 0;
+    written = (fclose(mailbox) == 0) && written;
 
-    // Atomic rename
 #if defined(_WIN32)
-    MoveFileExA(mailbox_tmp_path.c_str(), s_mailbox_path.c_str(), MOVEFILE_REPLACE_EXISTING);
+    written = written && MoveFileExA(mailbox_tmp_path.c_str(), s_mailbox_path.c_str(), MOVEFILE_REPLACE_EXISTING);
 #else
-    rename(mailbox_tmp_path.c_str(), s_mailbox_path.c_str());
+    written = written && (rename(mailbox_tmp_path.c_str(), s_mailbox_path.c_str()) == 0);
 #endif
+
+    if (!written)
+    {
+        remove(mailbox_tmp_path.c_str());
+        return false;
+    }
 
     Log("Message sent to primary instance: ROM=%s, Symbols=%s",
         rom_path ? rom_path : "(none)",
@@ -372,6 +411,8 @@ void single_instance_send_message(const char* rom_path, const char* symbol_path)
         Debug("Could not open event, primary will poll");
     }
 #endif
+
+    return true;
 }
 
 void single_instance_poll(void)

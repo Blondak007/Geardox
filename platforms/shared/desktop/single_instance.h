@@ -30,7 +30,7 @@ EXTERN void single_instance_init(const char* app_name);
 EXTERN void single_instance_destroy(void);
 EXTERN bool single_instance_try_lock(void);
 EXTERN bool single_instance_is_primary(void);
-EXTERN void single_instance_send_message(const char* rom_path, const char* symbol_path);
+EXTERN bool single_instance_send_message(const char* rom_path, const char* symbol_path);
 EXTERN void single_instance_poll(void);
 EXTERN bool single_instance_get_pending_load(char* rom_path, int rom_path_size, char* symbol_path, int symbol_path_size);
 
