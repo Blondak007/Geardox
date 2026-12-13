@@ -39,6 +39,7 @@ EXTERN void sound_queue_write(s16* samples, int count, bool sync, bool rate_cont
 EXTERN float sound_queue_get_target_latency_ms(void);
 EXTERN float sound_queue_get_queued_seconds(void);
 EXTERN bool sound_queue_is_open(void);
+EXTERN bool sound_queue_below_target(void);
 EXTERN int sound_queue_get_sync_wait_count(void);
 
 #undef SOUND_QUEUE_IMPORT

@@ -36,6 +36,7 @@
 static const double k_display_max_rate_skew = 0.01;
 static const double k_display_min_divided_rate = 45.0;
 static const double k_display_catch_up_decay = 4.0;
+static const int k_display_max_catch_up_frames = 3;
 
 static Uint64 frame_time_start = 0;
 static double ffwd_deadline = 0.0;
@@ -61,6 +62,7 @@ static int catch_up_interval = 0;
 static double catch_up_debt = 0.0;
 static double catch_up_work = 0.0;
 static bool catch_up_ready = false;
+static int catch_up_frames = 0;
 
 static bool display_is_vrr_enabled(void);
 static bool display_is_window_focused(void);
@@ -80,6 +82,7 @@ static void display_set_swap_interval(bool enabled);
 void display_begin_frame(void)
 {
     frame_time_start = SDL_GetPerformanceCounter();
+    catch_up_frames = 0;
 }
 
 void display_render(void)
@@ -358,11 +361,31 @@ bool display_should_run_catch_up_frame(void)
         return true;
     }
 
-    if (!catch_up_ready || !display_can_catch_up())
+    if (catch_up_frames >= k_display_max_catch_up_frames || !display_can_catch_up())
         return false;
 
+    double frame = 1.0 / content_frame_rate;
+
+    if (!catch_up_ready)
+    {
+        if (last_vsync_state != 1 || catch_up_interval != 1 || catch_up_work >= frame || !emu_audio_sync)
+            return false;
+
+        double elapsed = (double)(SDL_GetPerformanceCounter() - catch_up_last_swap) / SDL_GetPerformanceFrequency();
+        if (catch_up_debt + elapsed < frame || elapsed >= (k_display_max_catch_up_frames + 1) * frame)
+            return false;
+    }
+
     catch_up_ready = false;
-    catch_up_debt -= 1.0 / content_frame_rate;
+
+    if (last_vsync_state == 1 && !sound_queue_below_target())
+    {
+        catch_up_debt = 0.0;
+        return false;
+    }
+
+    catch_up_debt -= frame;
+    catch_up_frames++;
     return true;
 }
 
@@ -542,6 +565,10 @@ static void display_update_catch_up(Uint64 swap_start)
     catch_up_last_swap = now;
     catch_up_interval = interval;
     catch_up_ready = false;
+
+    if (interval == 1)
+        work /= 1 + catch_up_frames;
+
     catch_up_work += (work - catch_up_work) * 0.1;
 
     if (!measure)

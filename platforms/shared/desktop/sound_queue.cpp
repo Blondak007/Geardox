@@ -200,6 +200,15 @@ bool sound_queue_is_open(void)
     return sound_queue_sound_open;
 }
 
+bool sound_queue_below_target(void)
+{
+    if (!sound_queue_playing || !sound_queue_stream)
+        return false;
+
+    int queued = SDL_GetAudioStreamQueued(sound_queue_stream);
+    return queued >= 0 && queued < sound_queue_max_queued_bytes;
+}
+
 int sound_queue_get_sync_wait_count(void)
 {
     return sound_queue_sync_wait_count;
