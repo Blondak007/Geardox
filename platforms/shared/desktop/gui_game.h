@@ -37,6 +37,7 @@ EXTERN void gui_game_set_next_target(int target);
 EXTERN void gui_game_set_next_program(int program);
 EXTERN bool gui_game_restart_if_needed(void);
 EXTERN void gui_game_loaded(void);
+EXTERN void gui_game_load_auto_state(bool explicit_state);
 EXTERN void gui_game_dialog_save_descriptor(const char* path);
 EXTERN void gui_game_set_system(int system);
 

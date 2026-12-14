@@ -27,8 +27,10 @@
 #include "fonts/IconsMaterialDesign.h"
 #include "config.h"
 #include "emu.h"
+#include "emu_dev.h"
 #include "emu_dos.h"
 #include "emu_game.h"
+#include "emu_net.h"
 #include "gui.h"
 #include "gui_actions.h"
 #include "gui_colors.h"
@@ -44,12 +46,14 @@ static std::vector<std::string> programs;
 static std::string chosen_program;
 static int next_target = GDOX_GAME_TARGET_GAME;
 static int next_program = -1;
+static bool auto_state = false;
+static bool auto_load_pending = false;
 static bool open_choice = false;
 static bool open_programs = false;
 static bool open_write_back = false;
 static bool open_discard = false;
 
-static bool start(const GameDisk_Found& found);
+static bool start(const GameDisk_Found& found, bool restart = false);
 static void boot_to(int target, int program);
 static std::string program_name(const std::string& command);
 static void menu_boot(bool enabled);
@@ -219,7 +223,7 @@ static void boot_to(int target, int program)
     {
         next_target = target;
         next_program = switching ? -1 : emu_game_get_program();
-        start(found);
+        start(found, true);
         return;
     }
 
@@ -294,7 +298,7 @@ void gui_game_set_system(int system)
     next_target = emu_game_get_target();
 
     if (emu_game_set_system(system) && changed)
-        start(found);
+        start(found, true);
 }
 
 static void menu_options(void)
@@ -380,6 +384,14 @@ static void menu_options(void)
 
     if (ImGui::IsItemHovered())
         ImGui::SetTooltip("What happens when a game quits.\nA running game uses it from its next start.");
+
+    ImGui::MenuItem("Auto Save State", "", &config_game.auto_save_state);
+    if (ImGui::IsItemHovered())
+        ImGui::SetTooltip("Save the running game to a dedicated slot when closing it, opening another game or quitting.");
+
+    ImGui::MenuItem("Auto Load State", "", &config_game.auto_load_state);
+    if (ImGui::IsItemHovered())
+        ImGui::SetTooltip("Resume from the auto state when opening a game.\nThis can overwrite newer in-game saves.");
 
     ImGui::MenuItem("Use Game Database", NULL, &config_game.database);
 
@@ -487,14 +499,17 @@ bool gui_game_restart_if_needed(void)
 
     next_target = emu_game_get_target();
     next_program = emu_game_get_program();
-    start(found);
+    start(found, true);
     return true;
 }
 
 void gui_game_loaded(void)
 {
-    if (!emu_game_start())
+    bool started = emu_game_start(auto_state);
+    auto_state = false;
+    if (!started)
     {
+        auto_load_pending = false;
         std::string message("Unable to open the game:\n");
         message += emu_game_get_error();
         emu_load_pending_state(false);
@@ -509,6 +524,17 @@ void gui_game_loaded(void)
 
     if (emu_get_start_paused() && !config_debug.debug)
         emu_pause();
+}
+
+void gui_game_load_auto_state(bool explicit_state)
+{
+    if (!auto_load_pending)
+        return;
+
+    auto_load_pending = false;
+    if (!explicit_state && config_game.auto_load_state && emu_game_is_open() && !emu_net_is_active() &&
+        emu_load_state_slot(0))
+        gui_notify(gui_NotificationSuccess, ICON_MD_RESTORE, "Auto state loaded");
 }
 
 void gui_game_dialog_save_descriptor(const char* path)
@@ -544,7 +570,7 @@ static void save_descriptor(void)
     open_programs = true;
 }
 
-static bool start(const GameDisk_Found& found)
+static bool start(const GameDisk_Found& found, bool restart)
 {
     int target = next_target;
     int program = next_program;
@@ -559,6 +585,8 @@ static bool start(const GameDisk_Found& found)
         return false;
     }
 
+    auto_state = !config_debug.debug && !emu_dev_get_session().headless && !emu_dev_is_session();
+    auto_load_pending = auto_state && !restart && target == GDOX_GAME_TARGET_GAME;
     return true;
 }
 

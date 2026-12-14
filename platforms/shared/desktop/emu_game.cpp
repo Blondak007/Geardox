@@ -45,6 +45,7 @@ struct Save_Report
 
 static GameDisk disk;
 static int target = GDOX_GAME_TARGET_GAME;
+static bool auto_state_session = false;
 static config_Machine game_machine;
 static config_Machine base_machine;
 static int game_joystick = -1;
@@ -188,9 +189,10 @@ void emu_game_prepare_thread(void)
     cdrom_loaded = emu_get_core()->LoadMedia(cds[0].c_str(), disk.GetCdRomLabel());
 }
 
-bool emu_game_start(void)
+bool emu_game_start(bool auto_state)
 {
     preparing = false;
+    auto_state_session = auto_state;
     GeardoxCore* core = emu_get_core();
 
     if (!prepared)
@@ -335,7 +337,15 @@ bool emu_game_close(bool force)
     }
 
     if (emu_is_powered_on())
+    {
+        if (auto_state_session && config_game.auto_save_state && target == GDOX_GAME_TARGET_GAME &&
+            emu_frame_counter > 0 && !emu_is_state_pending() && !emu_save_state_slot(0))
+            SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, GDOX_TITLE, "Unable to save auto state", NULL);
+
         emu_power_off();
+    }
+
+    auto_state_session = false;
 
     for (int i = 0; i < GDOX_MAX_HARD_DISKS; i++)
     {
@@ -444,6 +454,7 @@ bool emu_game_update(void)
     if (emu_game_is_open())
     {
         bool quit = disk.GetExit() == GDOX_GAME_EXIT_QUIT;
+        auto_state_session = false;
         gui_notify(gui_NotificationInfo, ICON_MD_POWER_SETTINGS_NEW, "The game powered the machine off", disk.GetName(), "power");
         if (!emu_game_close())
             return true;

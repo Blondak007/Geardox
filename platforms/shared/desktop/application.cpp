@@ -349,8 +349,12 @@ void application_load_media(const ApplicationParams& params)
 
 void application_continue_loading(void)
 {
+    bool startup = startup_step >= 0;
     while ((startup_step >= 0) && !gui_is_rom_loading() && !emu_is_media_loading())
         load_step(startup_step++);
+
+    if (startup_step < 0 && !gui_is_rom_loading())
+        gui_game_load_auto_state(startup && (startup_params.state_slot > 0 || IsValidPointer(startup_params.state_file)));
 }
 
 static void load_step(int step)

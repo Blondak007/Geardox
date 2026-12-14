@@ -1137,7 +1137,8 @@ bool emu_save_state_slot(int index)
     MediaFile::MakeDirectories(has_path ? path_directory(path).c_str() : dir);
     bool saved = has_path ? geardox->SaveState(path, -1, true) : geardox->SaveState(dir, index, true);
 
-    update_savestates_data();
+    if (index > 0)
+        update_savestates_data();
     return saved;
 }
 
@@ -1158,6 +1159,7 @@ bool emu_load_state_slot(int index)
     if (emu_is_empty())
         return false;
 
+    bool restart = index != 0;
     const char* dir = get_savestates_dir();
     char path[GDOX_MAX_PATH];
 
@@ -1167,7 +1169,14 @@ bool emu_load_state_slot(int index)
         index = -1;
     }
 
-    return load_state(dir, index, true);
+    if (!restart)
+    {
+        GDOX_SaveState_Header header = {};
+        if (!geardox->GetSaveStateHeader(index, dir, &header))
+            return false;
+    }
+
+    return load_state(dir, index, restart);
 }
 
 bool emu_save_state_file(const char* file_path)

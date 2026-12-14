@@ -137,6 +137,8 @@ struct config_Game
 {
     int write_back;
     int on_exit;
+    bool auto_save_state;
+    bool auto_load_state;
     bool database;
     std::string recent[config_max_recent_games];
 };
