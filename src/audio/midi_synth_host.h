@@ -36,13 +36,14 @@ public:
     };
 
     MidiSynthHost();
-    void ScanMT32(const std::vector<std::string>& folders);
-    void FindSoundFont(const std::vector<std::string>& folders);
-    void SetSoundFont(const std::string& path);
+    bool ScanMT32(const std::vector<std::string>& folders, const std::string& game_dir);
+    bool FindSoundFont(const std::vector<std::string>& folders, const std::string& game_file);
+    bool SetSoundFont(const std::string& path, const std::string& game_file);
     bool IsAvailable(int engine) const;
     int FindMT32(int model) const;
     MidiSynthHost_Open OpenMT32(MidiSynth* synth, int index);
     MidiSynthHost_Open OpenSoundFont(MidiSynth* synth);
+    void UseFallback(int engine);
     void ForgetMT32();
     int GetMT32Count() const;
     int GetMT32Index() const;
@@ -58,7 +59,9 @@ private:
     int m_mt32_index;
     bool m_mt32_failed;
     std::string m_mt32_folder;
+    std::vector<std::string> m_mt32_fallback;
     std::string m_soundfont;
+    std::string m_soundfont_fallback;
     bool m_soundfont_failed;
 };
 

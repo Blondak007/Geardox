@@ -24,6 +24,7 @@
 #include "config.h"
 #include "emu.h"
 #include "emu_game.h"
+#include "gui_notifications.h"
 #include "media/media_file.h"
 #include "audio/midi_synth_host.h"
 
@@ -31,6 +32,8 @@ static const char* const k_emu_synth_labels[GDOX_MIDI_ENGINE_COUNT] = { "None", 
     "Built-in General MIDI" };
 
 static MidiSynthHost emu_synth_host;
+static std::string game_mt32_dir;
+static std::string game_soundfont;
 static char emu_synth_mt32_status[256] = "";
 static char emu_synth_soundfont_status[256] = "";
 static char emu_synth_playing[GDOX_MIDI_ENGINE_COUNT][MIDI_SYNTH_NAME_SIZE + 64];
@@ -50,6 +53,29 @@ void emu_synth_init(void)
     emu_synth_find_soundfont();
 }
 
+void emu_synth_update_game(void)
+{
+    GameDisk* disk = emu_game_get_disk();
+    const GDOX_Game_Info& info = disk->GetDescriptor().GetInfo();
+    std::string dir = disk->GetMediaPath(info.mt32_rom_dir);
+    std::string file = disk->GetMediaPath(info.gm_soundfont_file);
+    MidiSynth* synth = emu_synth_get_midi_synth();
+
+    if (game_mt32_dir != dir)
+    {
+        game_mt32_dir = dir;
+        synth->CloseMT32();
+        emu_synth_scan_mt32();
+    }
+
+    if (game_soundfont != file)
+    {
+        game_soundfont = file;
+        synth->CloseSoundFont();
+        emu_synth_find_soundfont();
+    }
+}
+
 void emu_synth_scan_mt32(void)
 {
     MidiSynth* synth = emu_synth_get_midi_synth();
@@ -63,7 +89,10 @@ void emu_synth_scan_mt32(void)
     else
         emu_synth_get_default_folders(GDOX_MIDI_ENGINE_MT32, folders);
 
-    emu_synth_host.ScanMT32(folders);
+    if (!emu_synth_host.ScanMT32(folders, game_mt32_dir))
+        gui_notify(gui_NotificationWarning, ICON_MD_MUSIC_NOTE, "No usable MT-32 ROMs in the game's folder",
+            game_mt32_dir.c_str());
+
     update_mt32_status();
 
     if (IsValidPointer(synth) && synth->IsOpen(GDOX_MIDI_ENGINE_MT32))
@@ -74,19 +103,24 @@ void emu_synth_find_soundfont(void)
 {
     MidiSynth* synth = emu_synth_get_midi_synth();
     std::vector<std::string> folders;
+    bool valid;
 
     if (config_audio.soundfont_option == 1)
     {
         u64 size = 0;
         s64 modified = 0;
         bool found = MediaFile::GetFileInfo(config_audio.soundfont.c_str(), &size, &modified);
-        emu_synth_host.SetSoundFont(found ? config_audio.soundfont : std::string());
+        valid = emu_synth_host.SetSoundFont(found ? config_audio.soundfont : std::string(), game_soundfont);
     }
     else
     {
         emu_synth_get_default_folders(GDOX_MIDI_ENGINE_SOUNDFONT, folders);
-        emu_synth_host.FindSoundFont(folders);
+        valid = emu_synth_host.FindSoundFont(folders, game_soundfont);
     }
+
+    if (!valid)
+        gui_notify(gui_NotificationWarning, ICON_MD_MUSIC_NOTE, "Unable to use the game's sound bank",
+            game_soundfont.c_str());
 
     update_soundfont_status();
 
@@ -163,6 +197,10 @@ bool emu_synth_activate(int engine)
     }
 
     Log("MIDI Out: unable to load the SoundFont %s", path);
+    if (game_soundfont == path)
+        gui_notify(gui_NotificationWarning, ICON_MD_MUSIC_NOTE, "Unable to load the game's sound bank", path);
+
+    emu_synth_host.UseFallback(engine);
     update_soundfont_status();
     return false;
 }
@@ -255,6 +293,11 @@ static bool open_mt32(void)
 
     Log("MIDI Out: unable to open the %s ROMs in %s", emu_synth_host.GetMT32(index).name,
         emu_synth_host.GetMT32Folder().c_str());
+    if (game_mt32_dir == emu_synth_host.GetMT32Folder())
+        gui_notify(gui_NotificationWarning, ICON_MD_MUSIC_NOTE, "Unable to open the game's MT-32 ROMs",
+            game_mt32_dir.c_str());
+
+    emu_synth_host.UseFallback(GDOX_MIDI_ENGINE_MT32);
     update_mt32_status();
     return false;
 }

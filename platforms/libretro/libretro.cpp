@@ -966,7 +966,6 @@ static bool load_content(const char* path)
     msdos_zip = system_import(k_import_msdos);
     ultrasnd_zip = system_import(k_import_ultrasnd);
     glide_ovl = system_import(k_import_glide);
-    midi_scan();
     bool game = false;
 
     bool loaded = game_open(path, &game) && (game || disk_load(path));
@@ -979,6 +978,7 @@ static bool load_content(const char* path)
         return false;
     }
 
+    midi_scan();
     hard_disk_attach_builtin();
     cmos_load();
 
@@ -1264,8 +1264,15 @@ static void midi_scan(void)
         soundfont_folders.push_back(soundfonts);
     }
 
-    midi_host.ScanMT32(mt32_folders);
-    midi_host.FindSoundFont(soundfont_folders);
+    const GDOX_Game_Info& info = game_disk.GetDescriptor().GetInfo();
+    std::string dir = game_disk.GetMediaPath(info.mt32_rom_dir);
+    std::string file = game_disk.GetMediaPath(info.gm_soundfont_file);
+
+    if (!midi_host.ScanMT32(mt32_folders, dir))
+        log_cb(RETRO_LOG_WARN, "No usable MT-32 ROMs in %s, using the default locations\n", dir.c_str());
+
+    if (!midi_host.FindSoundFont(soundfont_folders, file))
+        log_cb(RETRO_LOG_WARN, "Unable to use SoundFont %s, using the default location\n", file.c_str());
 
     for (int i = 0; i < midi_host.GetMT32Count(); i++)
         log_cb(RETRO_LOG_INFO, "MT-32 ROMs: %s\n", midi_host.GetMT32(i).name);
@@ -1337,7 +1344,10 @@ static bool midi_activate(int engine)
         if (result == MidiSynthHost::MIDI_SYNTH_HOST_OPENED)
             log_cb(RETRO_LOG_INFO, "Built-in MT-32: %s\n", midi_host.GetMT32(index).name);
         else if (result == MidiSynthHost::MIDI_SYNTH_HOST_FAILED)
+        {
             log_cb(RETRO_LOG_ERROR, "Unable to open the %s ROMs\n", midi_host.GetMT32(index).name);
+            midi_host.UseFallback(engine);
+        }
 
         return result == MidiSynthHost::MIDI_SYNTH_HOST_OPENED;
     }
@@ -1353,7 +1363,10 @@ static bool midi_activate(int engine)
         if (result == MidiSynthHost::MIDI_SYNTH_HOST_OPENED)
             log_cb(RETRO_LOG_INFO, "Built-in SoundFont: %s\n", path);
         else if (result == MidiSynthHost::MIDI_SYNTH_HOST_FAILED)
+        {
             log_cb(RETRO_LOG_ERROR, "Unable to load the SoundFont %s\n", path);
+            midi_host.UseFallback(engine);
+        }
 
         return result == MidiSynthHost::MIDI_SYNTH_HOST_OPENED;
     }
@@ -3982,6 +3995,14 @@ static bool game_end(void)
     }
 
     game_active = false;
+    MidiSynth* synth = core->GetAudio()->GetMidiSynth();
+
+    if (game_disk.GetDescriptor().Has("sound", "mt32_rom_dir"))
+        synth->CloseMT32();
+
+    if (game_disk.GetDescriptor().Has("sound", "gm_soundfont_file"))
+        synth->CloseSoundFont();
+
     log_write_back();
     game_disk.Close();
     core->ClearGameSettings();

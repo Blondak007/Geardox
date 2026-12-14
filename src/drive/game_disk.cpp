@@ -2046,6 +2046,27 @@ bool GameDisk::ReshapesFolder() const
     return false;
 }
 
+std::string GameDisk::GetMediaPath(const std::string& value) const
+{
+    if (value.empty() || is_absolute_path(value))
+        return value;
+
+    if (m_source_zip && is_own_folder(value))
+        return m_root;
+
+    std::string path = find_host(m_base_directory, value);
+
+    if (m_source_zip && !MediaFile::Exists(path.c_str()))
+    {
+        std::string inside = find_host(m_root, value);
+
+        if (MediaFile::Exists(inside.c_str()))
+            return inside;
+    }
+
+    return path;
+}
+
 bool GameDisk::ResolveMedia(const std::string& value, std::string* path)
 {
     if (is_own_folder(value))
@@ -2054,18 +2075,10 @@ bool GameDisk::ResolveMedia(const std::string& value, std::string* path)
         return true;
     }
 
-    *path = is_absolute_path(value) ? value : find_host(m_base_directory, value);
+    *path = GetMediaPath(value);
 
     if (MediaFile::Exists(path->c_str()))
         return true;
-
-    if (m_source_zip && !is_absolute_path(value))
-    {
-        *path = find_host(m_root, value);
-
-        if (MediaFile::Exists(path->c_str()))
-            return true;
-    }
 
     return Fail("%s isn't there: %s", m_descriptor.GetInfo().name.c_str(), value.c_str());
 }

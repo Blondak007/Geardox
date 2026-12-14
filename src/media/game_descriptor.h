@@ -139,6 +139,8 @@ struct GDOX_Game_Info
     int midi_out;
     std::string midi_port;
     int mt32_model;
+    std::string mt32_rom_dir;
+    std::string gm_soundfont_file;
     int volumes[GDOX_AUDIO_LEVEL_COUNT];
     int mutes[GDOX_AUDIO_LEVEL_COUNT];
     GDOX_Gamepad_Game gamepads[GDOX_MAX_GAMEPADS];

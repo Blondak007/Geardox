@@ -30,6 +30,7 @@
 #include "emu_floppy.h"
 #include "emu_hard_disk.h"
 #include "emu_dev.h"
+#include "emu_synth.h"
 #include "gui_notifications.h"
 #include "media/media_file.h"
 #include "drive/folder_disk.h"
@@ -100,6 +101,7 @@ static void update_machines(void);
 static void apply_game_settings(void);
 static std::string write_list(const std::vector<std::string>& paths, const char* name);
 static std::string relative_path(const std::string& path, const std::string& folder);
+static void save_synth_paths(GameDescriptor& out, const std::string& folder, bool image);
 static void merge_write_backs(FolderDisk_Result* merged, std::vector<std::string>* waiting);
 static void notify_write_back(const FolderDisk_Result& result);
 static void keep_report(const FolderDisk_Result& result, const std::vector<std::string>& waiting);
@@ -309,6 +311,7 @@ bool emu_game_start(void)
         notify_message(messages[i]);
 
     notify_shadowed();
+    emu_synth_update_game();
     Log("Game: %s, %s", disk.GetName(), disk.GetFolder());
     return emu_power_on();
 }
@@ -377,6 +380,7 @@ bool emu_game_close(bool force)
     game_midi_out = -1;
     game_midi_port.clear();
     game_mt32_model = -1;
+    emu_synth_update_game();
 
     for (int i = 0; i < GDOX_AUDIO_LEVEL_COUNT; i++)
     {
@@ -822,6 +826,7 @@ bool emu_game_reset_settings(void)
     emu_update_joystick_type();
     emu_update_cga_output();
     emu_audio_update_levels();
+    emu_synth_update_game();
     return cleared;
 }
 
@@ -848,6 +853,8 @@ bool emu_game_save_descriptor(const char* path, const char* program)
     {
         if (!in_source)
             out.Set("game", "source", disk.GetSourceSetting().c_str());
+
+        save_synth_paths(out, root, false);
 
         static const char* const k_lists[3] = { "floppy_a", "floppy_b", "cdrom" };
 
@@ -895,6 +902,7 @@ bool emu_game_save_image_descriptor(const char* image, std::string* path, std::s
 
     GameDescriptor out = disk.GetDescriptor();
     std::string folder = path_directory(image);
+    save_synth_paths(out, folder, true);
 
     if (disk.UsesVoodooExe())
     {
@@ -1476,6 +1484,24 @@ static std::string relative_path(const std::string& path, const std::string& fol
         return path;
 
     return normal.substr(prefix.size());
+}
+
+static void save_synth_paths(GameDescriptor& out, const std::string& folder, bool image)
+{
+    static const char* const k_keys[] = { "mt32_rom_dir", "gm_soundfont_file" };
+
+    for (int i = 0; i < 2; i++)
+    {
+        std::string path = disk.GetMediaPath(out.Get("sound", k_keys[i]));
+
+        if (path.empty())
+            continue;
+
+        if (image && (relative_path(path, config_temp_path) != path))
+            out.Unset("sound", k_keys[i]);
+        else
+            out.Set("sound", k_keys[i], relative_path(path, folder).c_str());
+    }
 }
 
 static std::string write_list(const std::vector<std::string>& paths, const char* name)

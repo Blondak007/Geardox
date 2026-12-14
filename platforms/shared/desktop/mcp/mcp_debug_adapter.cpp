@@ -5979,7 +5979,7 @@ json DebugAdapter::GetGameInfo()
         { "machine", "drive_timing" }, { "machine", "video" }, { "machine", "voodoo" }, { "sound", "card" },
         { "sound", "irq" }, { "sound", "dma" }, { "sound", "mpu" }, { "sound", "gus" }, { "sound", "midi" },
         { "sound", "midi_out" }, { "sound", "midi_port" }, { "network", "card" }, { "network", "port" },
-        { "network", "irq" },
+        { "network", "irq" }, { "sound", "mt32_rom_dir" }, { "sound", "gm_soundfont_file" },
         { "sound", "mt32_model" }, { "input", "mouse" }, { "input", "joystick" }, { "dos", "memory" }, { "dos", "ems_kb" }, { "dos", "ems_frame" }, { "dos", "files" },
         { "dos", "buffers" }, { "dos", "version" }, { "dos", "system" }, { "dos", "system_files" }, { "dos", "cache" }, { "dos", "keyboard" },
         { "drives", "floppy_a" }, { "drives", "floppy_b" },

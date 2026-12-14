@@ -98,6 +98,7 @@ public:
     const char* GetDescriptorPath() const;
     const char* GetSourcePath() const;
     const char* GetRootPath() const;
+    std::string GetMediaPath(const std::string& value) const;
     std::string GetSourceSetting() const;
     const char* GetFolder() const;
     std::string GetSavesPath() const;

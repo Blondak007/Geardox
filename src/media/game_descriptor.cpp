@@ -86,6 +86,8 @@ static const Descriptor_Key k_descriptor_keys[] =
     { "sound", "midi_out", DESCRIPTOR_CHOICE, "builtin,external", 0, 0 },
     { "sound", "midi_port", DESCRIPTOR_TEXT, NULL, 0, 0 },
     { "sound", "mt32_model", DESCRIPTOR_CHOICE, "auto,mt32_old,mt32_new,cm32l", 0, 0 },
+    { "sound", "mt32_rom_dir", DESCRIPTOR_PATH, NULL, 0, 0 },
+    { "sound", "gm_soundfont_file", DESCRIPTOR_PATH, NULL, 0, 0 },
     { "sound", "master_volume", DESCRIPTOR_NUMBER, NULL, 0, 200 },
     { "sound", "fm_volume", DESCRIPTOR_NUMBER, NULL, 0, 200 },
     { "sound", "pcm_volume", DESCRIPTOR_NUMBER, NULL, 0, 200 },
@@ -1034,6 +1036,8 @@ void GameDescriptor::Build()
     }
 
     info.midi_port = Get("sound", "midi_port");
+    info.mt32_rom_dir = Get("sound", "mt32_rom_dir");
+    info.gm_soundfont_file = Get("sound", "gm_soundfont_file");
     info.mt32_model = -1;
 
     for (int i = 0; Has("sound", "mt32_model") && (i < GDOX_MT32_MODEL_COUNT); i++)

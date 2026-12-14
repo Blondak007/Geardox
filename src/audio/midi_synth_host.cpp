@@ -18,6 +18,7 @@
  */
 
 #include "midi_synth_host.h"
+#include "../media/media_file.h"
 
 MidiSynthHost::MidiSynthHost()
 {
@@ -27,39 +28,75 @@ MidiSynthHost::MidiSynthHost()
     m_soundfont_failed = false;
 }
 
-void MidiSynthHost::ScanMT32(const std::vector<std::string>& folders)
+bool MidiSynthHost::ScanMT32(const std::vector<std::string>& folders, const std::string& game_dir)
 {
     m_mt32_count = 0;
     m_mt32_index = -1;
     m_mt32_failed = false;
     m_mt32_folder.clear();
+    m_mt32_fallback.clear();
 
-    for (size_t i = 0; MidiSynth::IsAvailable(GDOX_MIDI_ENGINE_MT32) && (i < folders.size()); i++)
+    if (!MidiSynth::IsAvailable(GDOX_MIDI_ENGINE_MT32))
+        return true;
+
+    if (!game_dir.empty())
+    {
+        m_mt32_count = MidiSynth::ScanMT32ROMs(game_dir.c_str(), m_mt32_sets, MIDI_SYNTH_MT32_SETS);
+
+        if (m_mt32_count > 0)
+        {
+            m_mt32_folder = game_dir;
+            m_mt32_fallback = folders;
+            return true;
+        }
+    }
+
+    for (size_t i = 0; i < folders.size(); i++)
     {
         m_mt32_count = MidiSynth::ScanMT32ROMs(folders[i].c_str(), m_mt32_sets, MIDI_SYNTH_MT32_SETS);
 
         if (m_mt32_count > 0)
         {
             m_mt32_folder = folders[i];
-            return;
+            break;
         }
     }
+
+    return game_dir.empty();
 }
 
-void MidiSynthHost::FindSoundFont(const std::vector<std::string>& folders)
+bool MidiSynthHost::FindSoundFont(const std::vector<std::string>& folders, const std::string& game_file)
 {
     std::string path;
 
     for (size_t i = 0; MidiSynth::IsAvailable(GDOX_MIDI_ENGINE_SOUNDFONT) && (i < folders.size()) && path.empty(); i++)
         MidiSynth::FindSoundFont(folders[i].c_str(), path);
 
-    SetSoundFont(path);
+    return SetSoundFont(path, game_file);
 }
 
-void MidiSynthHost::SetSoundFont(const std::string& path)
+bool MidiSynthHost::SetSoundFont(const std::string& path, const std::string& game_file)
 {
     m_soundfont = MidiSynth::IsAvailable(GDOX_MIDI_ENGINE_SOUNDFONT) ? path : "";
     m_soundfont_failed = false;
+    m_soundfont_fallback.clear();
+
+    if (game_file.empty() || !MidiSynth::IsAvailable(GDOX_MIDI_ENGINE_SOUNDFONT))
+        return true;
+
+    u64 size = 0;
+    s64 modified = 0;
+
+    if (!MidiSynth::IsSoundFontFile(game_file.c_str()) || !MediaFile::GetFileInfo(game_file.c_str(), &size, &modified))
+        return false;
+
+    if (game_file != m_soundfont)
+    {
+        m_soundfont_fallback = m_soundfont;
+        m_soundfont = game_file;
+    }
+
+    return true;
 }
 
 bool MidiSynthHost::IsAvailable(int engine) const
@@ -104,6 +141,22 @@ MidiSynthHost::MidiSynthHost_Open MidiSynthHost::OpenSoundFont(MidiSynth* synth)
 
     m_soundfont_failed = true;
     return MIDI_SYNTH_HOST_FAILED;
+}
+
+void MidiSynthHost::UseFallback(int engine)
+{
+    if ((engine == GDOX_MIDI_ENGINE_MT32) && !m_mt32_fallback.empty())
+    {
+        std::vector<std::string> folders;
+        folders.swap(m_mt32_fallback);
+        ScanMT32(folders, "");
+    }
+    else if ((engine == GDOX_MIDI_ENGINE_SOUNDFONT) && !m_soundfont_fallback.empty())
+    {
+        m_soundfont.swap(m_soundfont_fallback);
+        m_soundfont_fallback.clear();
+        m_soundfont_failed = false;
+    }
 }
 
 void MidiSynthHost::ForgetMT32()
