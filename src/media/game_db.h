@@ -2243,7 +2243,7 @@ const GDOX_DB_Entry k_game_database_entries[] =
         "folder = C:\\CONQSTND\n"
         "\n"
         "[machine]\n"
-        "ram_mb = 16\n"
+        "ram_mb = 32\n"
         "\n"
         "[run]\n"
         "exe = CNWMAIN.EXE\n" },
@@ -13459,1490 +13459,1500 @@ const GDOX_DB_Release k_game_database_releases[] =
     { 12, 24, 2, 0, 0, NULL, NULL, NULL },
     { 13, 26, 2, 0, 0, NULL, NULL, NULL },
     { 14, 28, 2, 0, 0, NULL, NULL, NULL },
-    { 15, 30, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 15, 30, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/aces.CD.iso\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 16, 33, 2, 0, 0, NULL, NULL, NULL },
-    { 17, 35, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 16, 32, 2, 0, 0, NULL, NULL, NULL },
+    { 17, 34, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/ADVANCEDCIV.cue\n" },
-    { 18, 37, 2, 0, 0, NULL, NULL, NULL },
-    { 19, 39, 2, 0, 0, NULL, NULL, NULL },
-    { 20, 41, 2, 0, 0, NULL, NULL, NULL },
-    { 21, 43, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 18, 36, 2, 0, 0, NULL, NULL, NULL },
+    { 19, 38, 2, 0, 0, NULL, NULL, NULL },
+    { 20, 40, 2, 0, 0, NULL, NULL, NULL },
+    { 21, 42, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 22, 46, 2, 0, 0, NULL, NULL, NULL },
-    { 23, 48, 2, 0, 0, NULL, NULL, NULL },
-    { 24, 50, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 22, 44, 2, 0, 0, NULL, NULL, NULL },
+    { 23, 46, 2, 0, 0, NULL, NULL, NULL },
+    { 24, 48, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/ALQD_CD_V10.ccd\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 25, 53, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 25, 50, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = GAME.INS\n" },
-    { 26, 55, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 26, 52, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 27, 58, 2, 0, 0, NULL, NULL, NULL },
-    { 28, 60, 2, 0, 0, NULL, NULL, NULL },
-    { 29, 62, 2, 0, 0, NULL, NULL, NULL },
-    { 30, 64, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 27, 54, 2, 0, 0, NULL, NULL, NULL },
+    { 28, 56, 2, 0, 0, NULL, NULL, NULL },
+    { 29, 58, 2, 0, 0, NULL, NULL, NULL },
+    { 30, 60, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 31, 67, 2, 0, 0, NULL, NULL, NULL },
-    { 32, 69, 2, 0, 0, NULL, NULL, NULL },
-    { 33, 71, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 31, 62, 2, 0, 0, NULL, NULL, NULL },
+    { 32, 64, 2, 0, 0, NULL, NULL, NULL },
+    { 33, 66, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = CD/ALIEN_TRILOGY_PC.cue\n" },
-    { 34, 73, 1, 0, 0, NULL, NULL, NULL },
-    { 35, 74, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 34, 68, 1, 0, 0, NULL, NULL, NULL },
+    { 35, 69, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = GAME.INS\n" },
-    { 36, 76, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 36, 71, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = GAME.INS\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 37, 79, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 37, 73, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = GAME.INS\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 38, 82, 2, 0, 0, NULL, NULL, NULL },
-    { 39, 84, 2, 0, 0, NULL, NULL, NULL },
-    { 40, 86, 2, 0, 0, NULL, NULL, NULL },
-    { 41, 88, 2, 0, 0, NULL, NULL, NULL },
-    { 42, 90, 2, 0, 0, NULL, NULL, NULL },
-    { 43, 92, 1, 0, 0, NULL, NULL, NULL },
-    { 44, 93, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 38, 75, 2, 0, 0, NULL, NULL, NULL },
+    { 39, 77, 2, 0, 0, NULL, NULL, NULL },
+    { 40, 79, 2, 0, 0, NULL, NULL, NULL },
+    { 41, 81, 2, 0, 0, NULL, NULL, NULL },
+    { 42, 83, 2, 0, 0, NULL, NULL, NULL },
+    { 43, 85, 1, 0, 0, NULL, NULL, NULL },
+    { 44, 86, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = Anvil.dat\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 45, 96, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 45, 88, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = DATA/\n" },
-    { 46, 98, 2, 0, 0, NULL, NULL, NULL },
-    { 47, 100, 2, 0, 0, NULL, NULL, NULL },
-    { 48, 102, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 46, 90, 2, 0, 0, NULL, NULL, NULL },
+    { 47, 92, 2, 0, 0, NULL, NULL, NULL },
+    { 48, 94, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = GAME.INS\n" },
-    { 49, 104, 2, 0, 0, NULL, NULL, NULL },
-    { 50, 106, 1, 0, 0, NULL, NULL, NULL },
-    { 51, 107, 2, 0, 0, NULL, NULL, NULL },
-    { 52, 109, 2, 0, 0, NULL, NULL, NULL },
-    { 53, 111, 2, 0, 0, NULL, NULL, NULL },
-    { 54, 113, 2, 0, 0, NULL, NULL, NULL },
-    { 55, 115, 2, 0, 0, NULL, NULL, NULL },
-    { 56, 117, 2, 0, 0, NULL, NULL, NULL },
-    { 57, 119, 2, 0, 0, NULL, NULL, NULL },
-    { 58, 121, 2, 0, 0, NULL, NULL, NULL },
-    { 59, 123, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 49, 96, 2, 0, 0, NULL, NULL, NULL },
+    { 50, 98, 1, 0, 0, NULL, NULL, NULL },
+    { 51, 99, 2, 0, 0, NULL, NULL, NULL },
+    { 52, 101, 2, 0, 0, NULL, NULL, NULL },
+    { 53, 103, 2, 0, 0, NULL, NULL, NULL },
+    { 54, 105, 2, 0, 0, NULL, NULL, NULL },
+    { 55, 107, 2, 0, 0, NULL, NULL, NULL },
+    { 56, 109, 2, 0, 0, NULL, NULL, NULL },
+    { 57, 111, 2, 0, 0, NULL, NULL, NULL },
+    { 58, 113, 2, 0, 0, NULL, NULL, NULL },
+    { 59, 115, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/ascendancy.cue\n" },
-    { 60, 125, 2, 0, 0, NULL, NULL, NULL },
-    { 61, 127, 2, 0, 0, NULL, NULL, NULL },
-    { 62, 129, 2, 0, 0, NULL, NULL, NULL },
-    { 63, 131, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 60, 117, 2, 0, 0, NULL, NULL, NULL },
+    { 61, 119, 2, 0, 0, NULL, NULL, NULL },
+    { 62, 121, 2, 0, 0, NULL, NULL, NULL },
+    { 63, 123, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/B17.iso\n" },
-    { 64, 133, 2, 0, 0, NULL, NULL, NULL },
-    { 65, 135, 2, 0, 0, NULL, NULL, NULL },
-    { 66, 137, 2, 0, 0, NULL, NULL, NULL },
-    { 67, 139, 2, 0, 0, NULL, NULL, NULL },
-    { 68, 141, 2, 0, 0, NULL, NULL, NULL },
-    { 69, 143, 2, 0, 0, NULL, NULL, NULL },
-    { 70, 145, 2, 0, 0, NULL, NULL, NULL },
-    { 71, 147, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 64, 125, 2, 0, 0, NULL, NULL, NULL },
+    { 65, 127, 2, 0, 0, NULL, NULL, NULL },
+    { 66, 129, 2, 0, 0, NULL, NULL, NULL },
+    { 67, 131, 2, 0, 0, NULL, NULL, NULL },
+    { 68, 133, 2, 0, 0, NULL, NULL, "[sound]\n"
+        "irq = 7\n" },
+    { 69, 135, 2, 0, 0, NULL, NULL, NULL },
+    { 70, 137, 2, 0, 0, NULL, NULL, NULL },
+    { 71, 139, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = CD/Battle Arena Toshinden.cue\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 72, 150, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 72, 141, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = CD/BATTLE_CHES.cue\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 73, 153, 2, 0, 0, NULL, NULL, NULL },
-    { 74, 155, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 73, 143, 2, 0, 0, NULL, NULL, NULL },
+    { 74, 145, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/BI2.CUE\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 75, 158, 2, 0, 0, NULL, NULL, NULL },
-    { 76, 160, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 75, 147, 2, 0, 0, NULL, NULL, NULL },
+    { 76, 149, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = game.ins\n" },
-    { 77, 162, 2, 0, 0, NULL, NULL, NULL },
-    { 78, 164, 2, 0, 0, NULL, NULL, NULL },
-    { 79, 166, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 77, 151, 2, 0, 0, NULL, NULL, NULL },
+    { 78, 153, 2, 0, 0, NULL, NULL, NULL },
+    { 79, 155, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/krondor.cue\n" },
-    { 80, 168, 2, 0, 0, NULL, NULL, NULL },
-    { 81, 170, 2, 0, 0, NULL, NULL, NULL },
-    { 82, 172, 2, 0, 0, NULL, NULL, NULL },
-    { 83, 174, 2, 0, 0, NULL, NULL, NULL },
-    { 84, 176, 2, 0, 0, NULL, NULL, NULL },
-    { 85, 178, 2, 0, 0, NULL, NULL, NULL },
-    { 86, 180, 2, 0, 0, NULL, NULL, NULL },
-    { 87, 182, 2, 0, 0, NULL, NULL, NULL },
-    { 88, 184, 2, 0, 0, NULL, NULL, NULL },
-    { 89, 186, 2, 0, 0, NULL, NULL, NULL },
-    { 90, 188, 2, 0, 0, NULL, NULL, NULL },
-    { 91, 190, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 80, 157, 2, 0, 0, NULL, NULL, NULL },
+    { 81, 159, 2, 0, 0, NULL, NULL, NULL },
+    { 82, 161, 2, 0, 0, NULL, NULL, NULL },
+    { 83, 163, 2, 0, 0, NULL, NULL, NULL },
+    { 84, 165, 2, 0, 0, NULL, NULL, NULL },
+    { 85, 167, 2, 0, 0, NULL, NULL, NULL },
+    { 86, 169, 2, 0, 0, NULL, NULL, NULL },
+    { 87, 171, 2, 0, 0, NULL, NULL, NULL },
+    { 88, 173, 2, 0, 0, NULL, NULL, NULL },
+    { 89, 175, 2, 0, 0, NULL, NULL, NULL },
+    { 90, 177, 2, 0, 0, NULL, NULL, NULL },
+    { 91, 179, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 92, 193, 2, 0, 0, NULL, NULL, "[sound]\n"
+    { 92, 181, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 93, 195, 2, 0, 0, NULL, NULL, NULL },
-    { 94, 197, 2, 0, 0, NULL, NULL, "[sound]\n"
+    { 93, 183, 2, 0, 0, NULL, NULL, NULL },
+    { 94, 185, 2, 0, 0, NULL, NULL, "[sound]\n"
         "gus = on\n" },
-    { 94, 199, 2, 0, 0, NULL, NULL, NULL },
-    { 95, 201, 2, 0, 0, NULL, NULL, NULL },
-    { 96, 203, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 94, 187, 2, 0, 0, NULL, NULL, NULL },
+    { 95, 189, 2, 0, 0, NULL, NULL, NULL },
+    { 96, 191, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 96, 206, 2, 1, 1, NULL, NULL, "[sound]\n"
+    { 96, 193, 2, 0, 1, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 97, 210, 2, 0, 0, NULL, NULL, NULL },
-    { 98, 212, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 97, 196, 2, 0, 0, NULL, NULL, NULL },
+    { 98, 198, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/bloodnet.cue\n" },
-    { 99, 214, 2, 0, 0, NULL, NULL, NULL },
-    { 100, 216, 2, 0, 0, NULL, NULL, NULL },
-    { 101, 218, 2, 0, 0, NULL, NULL, NULL },
-    { 102, 220, 2, 0, 0, NULL, NULL, NULL },
-    { 103, 222, 2, 0, 0, NULL, NULL, NULL },
-    { 104, 224, 2, 0, 0, NULL, NULL, NULL },
-    { 105, 226, 2, 0, 0, NULL, NULL, NULL },
-    { 106, 228, 2, 0, 0, NULL, NULL, NULL },
-    { 107, 230, 2, 0, 0, NULL, NULL, NULL },
-    { 108, 232, 1, 0, 0, NULL, NULL, NULL },
-    { 109, 233, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 99, 200, 2, 0, 0, NULL, NULL, NULL },
+    { 100, 202, 2, 0, 0, NULL, NULL, NULL },
+    { 101, 204, 2, 0, 0, NULL, NULL, NULL },
+    { 102, 206, 2, 0, 0, NULL, NULL, NULL },
+    { 103, 208, 2, 0, 0, NULL, NULL, NULL },
+    { 104, 210, 2, 0, 0, NULL, NULL, NULL },
+    { 105, 212, 2, 0, 0, NULL, NULL, NULL },
+    { 106, 214, 2, 0, 0, NULL, NULL, NULL },
+    { 107, 216, 2, 0, 0, NULL, NULL, NULL },
+    { 108, 218, 1, 0, 0, NULL, NULL, NULL },
+    { 109, 219, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 110, 236, 2, 0, 0, NULL, NULL, NULL },
-    { 111, 238, 2, 0, 0, NULL, NULL, NULL },
-    { 112, 240, 2, 0, 0, NULL, NULL, NULL },
-    { 113, 242, 2, 0, 0, NULL, NULL, NULL },
-    { 114, 244, 2, 0, 0, NULL, NULL, NULL },
-    { 115, 246, 1, 0, 0, NULL, NULL, NULL },
-    { 116, 247, 2, 0, 0, NULL, NULL, NULL },
-    { 117, 249, 2, 0, 0, NULL, NULL, NULL },
-    { 118, 251, 2, 0, 0, NULL, NULL, NULL },
-    { 119, 253, 2, 0, 0, NULL, NULL, NULL },
-    { 120, 255, 2, 0, 0, NULL, NULL, NULL },
-    { 121, 257, 2, 0, 0, NULL, NULL, NULL },
-    { 122, 259, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 110, 221, 2, 0, 0, NULL, NULL, NULL },
+    { 111, 223, 2, 0, 0, NULL, NULL, NULL },
+    { 112, 225, 2, 0, 0, NULL, NULL, NULL },
+    { 113, 227, 2, 0, 0, NULL, NULL, NULL },
+    { 114, 229, 2, 0, 0, NULL, NULL, NULL },
+    { 115, 231, 1, 0, 0, NULL, NULL, NULL },
+    { 116, 232, 2, 0, 0, NULL, NULL, NULL },
+    { 117, 234, 2, 0, 0, NULL, NULL, NULL },
+    { 118, 236, 2, 0, 0, NULL, NULL, NULL },
+    { 119, 238, 2, 0, 0, NULL, NULL, NULL },
+    { 120, 240, 2, 0, 0, NULL, NULL, NULL },
+    { 121, 242, 2, 0, 0, NULL, NULL, NULL },
+    { 122, 244, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = CD/\n"
         "[sound]\n"
         "gus = on\n" },
-    { 122, 261, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 122, 246, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = CD/\n"
         "[sound]\n"
         "gus = on\n" },
-    { 123, 263, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 123, 248, 2, 1, 0, NULL, NULL, "[sound]\n"
         "card = sb20\n" },
-    { 124, 266, 2, 0, 0, NULL, NULL, NULL },
-    { 125, 268, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 124, 251, 2, 0, 0, NULL, NULL, NULL },
+    { 125, 253, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/CAPITALISM.iso\n" },
-    { 126, 270, 2, 0, 0, NULL, NULL, NULL },
-    { 127, 272, 2, 0, 0, NULL, NULL, NULL },
-    { 128, 274, 2, 0, 0, NULL, NULL, NULL },
-    { 129, 276, 2, 0, 1, NULL, NULL, "[drives]\n"
+    { 126, 255, 2, 0, 0, NULL, NULL, NULL },
+    { 127, 257, 2, 0, 0, NULL, NULL, NULL },
+    { 128, 259, 2, 0, 0, NULL, NULL, NULL },
+    { 129, 261, 2, 0, 1, NULL, NULL, "[drives]\n"
         "cdrom = GAME.DAT\n" },
-    { 130, 279, 2, 0, 1, NULL, NULL, "[drives]\n"
+    { 130, 264, 2, 0, 1, NULL, NULL, "[drives]\n"
         "cdrom = SPLAT.DAT\n" },
-    { 131, 282, 2, 0, 0, NULL, NULL, NULL },
-    { 132, 284, 2, 0, 0, NULL, NULL, NULL },
-    { 133, 286, 2, 0, 0, NULL, NULL, NULL },
-    { 134, 288, 2, 0, 0, NULL, NULL, NULL },
-    { 135, 290, 2, 0, 0, NULL, NULL, NULL },
-    { 136, 292, 2, 0, 0, NULL, NULL, NULL },
-    { 137, 294, 2, 0, 0, NULL, NULL, NULL },
-    { 138, 296, 2, 0, 0, NULL, NULL, NULL },
-    { 139, 298, 2, 0, 0, NULL, NULL, NULL },
-    { 140, 300, 2, 0, 0, NULL, NULL, NULL },
-    { 141, 302, 2, 0, 0, NULL, NULL, NULL },
-    { 142, 304, 1, 0, 0, NULL, NULL, NULL },
-    { 143, 305, 2, 0, 0, NULL, NULL, NULL },
-    { 144, 307, 2, 0, 0, NULL, NULL, NULL },
-    { 145, 309, 2, 0, 0, NULL, NULL, NULL },
-    { 146, 311, 2, 0, 0, NULL, NULL, NULL },
-    { 147, 313, 2, 0, 0, NULL, NULL, NULL },
-    { 148, 315, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 131, 267, 2, 0, 0, NULL, NULL, NULL },
+    { 132, 269, 2, 0, 0, NULL, NULL, NULL },
+    { 133, 271, 2, 0, 0, NULL, NULL, NULL },
+    { 134, 273, 2, 0, 0, NULL, NULL, NULL },
+    { 135, 275, 2, 0, 0, NULL, NULL, NULL },
+    { 136, 277, 2, 0, 0, NULL, NULL, NULL },
+    { 137, 279, 2, 0, 0, NULL, NULL, NULL },
+    { 138, 281, 2, 0, 0, NULL, NULL, NULL },
+    { 139, 283, 2, 0, 0, NULL, NULL, NULL },
+    { 140, 285, 2, 0, 0, NULL, NULL, NULL },
+    { 141, 287, 2, 0, 0, NULL, NULL, NULL },
+    { 142, 289, 1, 0, 0, NULL, NULL, NULL },
+    { 143, 290, 2, 0, 0, NULL, NULL, NULL },
+    { 144, 292, 2, 0, 0, NULL, NULL, NULL },
+    { 145, 294, 2, 0, 0, NULL, NULL, NULL },
+    { 146, 296, 2, 0, 0, NULL, NULL, NULL },
+    { 147, 298, 2, 0, 0, NULL, NULL, NULL },
+    { 148, 300, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/IMAGE.cue\n" },
-    { 149, 317, 2, 0, 0, NULL, NULL, NULL },
-    { 150, 319, 2, 0, 0, NULL, NULL, NULL },
-    { 151, 321, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 149, 302, 2, 0, 0, NULL, NULL, NULL },
+    { 150, 304, 2, 0, 0, NULL, NULL, NULL },
+    { 151, 306, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/CM 98 V 2 81.cue\n" },
-    { 152, 323, 2, 0, 0, NULL, NULL, NULL },
-    { 153, 325, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 152, 308, 2, 0, 0, NULL, NULL, NULL },
+    { 153, 310, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = CD/CHASMPR.cue\n" },
-    { 154, 327, 2, 0, 0, NULL, NULL, NULL },
-    { 155, 329, 2, 0, 0, NULL, NULL, NULL },
-    { 156, 331, 2, 0, 0, NULL, NULL, NULL },
-    { 157, 333, 2, 0, 0, NULL, NULL, NULL },
-    { 158, 335, 2, 0, 0, NULL, NULL, NULL },
-    { 158, 337, 2, 0, 0, NULL, NULL, NULL },
-    { 158, 339, 2, 0, 0, NULL, NULL, NULL },
-    { 159, 341, 2, 0, 0, NULL, NULL, NULL },
-    { 160, 343, 2, 0, 0, NULL, NULL, NULL },
-    { 161, 345, 2, 0, 0, NULL, NULL, NULL },
-    { 162, 347, 2, 0, 0, NULL, NULL, NULL },
-    { 163, 349, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 154, 312, 2, 0, 0, NULL, NULL, NULL },
+    { 155, 314, 2, 0, 0, NULL, NULL, NULL },
+    { 156, 316, 2, 0, 0, NULL, NULL, NULL },
+    { 157, 318, 2, 0, 0, NULL, NULL, NULL },
+    { 158, 320, 2, 0, 0, NULL, NULL, NULL },
+    { 158, 322, 2, 0, 0, NULL, NULL, NULL },
+    { 158, 324, 2, 0, 0, NULL, NULL, NULL },
+    { 159, 326, 2, 0, 0, NULL, NULL, NULL },
+    { 160, 328, 2, 0, 0, NULL, NULL, NULL },
+    { 161, 330, 2, 0, 0, NULL, NULL, NULL },
+    { 162, 332, 2, 0, 0, NULL, NULL, NULL },
+    { 163, 334, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = ../cd/COMANCHECD.ISO\n" },
-    { 164, 351, 2, 0, 0, NULL, NULL, NULL },
-    { 165, 353, 2, 0, 0, NULL, NULL, NULL },
-    { 166, 355, 2, 0, 0, NULL, NULL, NULL },
-    { 167, 357, 2, 0, 0, NULL, NULL, NULL },
-    { 168, 359, 2, 0, 0, NULL, NULL, NULL },
-    { 169, 361, 2, 0, 0, NULL, NULL, NULL },
-    { 170, 363, 2, 0, 0, NULL, NULL, NULL },
-    { 171, 365, 2, 0, 0, NULL, NULL, NULL },
-    { 172, 367, 2, 0, 0, NULL, NULL, NULL },
-    { 173, 369, 2, 0, 0, NULL, NULL, NULL },
-    { 174, 371, 2, 0, 0, NULL, NULL, NULL },
-    { 175, 373, 2, 0, 0, NULL, NULL, NULL },
-    { 176, 375, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 164, 336, 2, 0, 0, NULL, NULL, NULL },
+    { 165, 338, 2, 0, 0, NULL, NULL, NULL },
+    { 166, 340, 2, 0, 0, NULL, NULL, NULL },
+    { 167, 342, 2, 0, 0, NULL, NULL, NULL },
+    { 168, 344, 2, 0, 0, NULL, NULL, NULL },
+    { 169, 346, 2, 0, 0, NULL, NULL, NULL },
+    { 170, 348, 2, 0, 0, NULL, NULL, NULL },
+    { 171, 350, 2, 0, 0, NULL, NULL, NULL },
+    { 172, 352, 2, 0, 0, NULL, NULL, NULL },
+    { 173, 354, 2, 0, 0, NULL, NULL, NULL },
+    { 174, 356, 2, 0, 0, NULL, NULL, NULL },
+    { 175, 358, 2, 0, 0, NULL, NULL, NULL },
+    { 176, 360, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/Conquest of the New World.cue\n" },
-    { 177, 377, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 177, 362, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/Conquest.cue\n" },
-    { 178, 379, 2, 0, 0, NULL, NULL, NULL },
-    { 179, 381, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 178, 364, 2, 0, 0, NULL, NULL, NULL },
+    { 179, 366, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = CONST.GOG\n" },
-    { 180, 383, 2, 0, 0, NULL, NULL, NULL },
-    { 181, 385, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 180, 368, 2, 0, 0, NULL, NULL, NULL },
+    { 181, 370, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 182, 388, 2, 0, 0, NULL, NULL, NULL },
-    { 183, 390, 2, 0, 0, NULL, NULL, NULL },
-    { 184, 392, 2, 0, 0, NULL, NULL, NULL },
-    { 185, 394, 2, 0, 0, NULL, NULL, NULL },
-    { 186, 396, 2, 0, 0, NULL, NULL, NULL },
-    { 187, 398, 2, 0, 0, NULL, NULL, NULL },
-    { 188, 400, 2, 0, 0, NULL, NULL, NULL },
-    { 189, 402, 2, 0, 0, NULL, NULL, NULL },
-    { 190, 404, 2, 0, 0, NULL, NULL, NULL },
-    { 191, 406, 2, 0, 0, NULL, NULL, NULL },
-    { 192, 408, 2, 0, 0, NULL, NULL, NULL },
-    { 193, 410, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 182, 372, 2, 0, 0, NULL, NULL, NULL },
+    { 183, 374, 2, 0, 0, NULL, NULL, NULL },
+    { 184, 376, 2, 0, 0, NULL, NULL, NULL },
+    { 185, 378, 2, 0, 0, NULL, NULL, NULL },
+    { 186, 380, 2, 0, 0, NULL, NULL, NULL },
+    { 187, 382, 2, 0, 0, NULL, NULL, NULL },
+    { 188, 384, 2, 0, 0, NULL, NULL, NULL },
+    { 189, 386, 2, 0, 0, NULL, NULL, NULL },
+    { 190, 388, 2, 0, 0, NULL, NULL, NULL },
+    { 191, 390, 2, 0, 0, NULL, NULL, NULL },
+    { 192, 392, 2, 0, 0, NULL, NULL, NULL },
+    { 193, 394, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = GAME.GOG\n" },
-    { 194, 412, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 194, 396, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = GAME.GOG\n" },
-    { 194, 414, 2, 0, 0, NULL, NULL, NULL },
-    { 195, 416, 2, 0, 0, NULL, NULL, NULL },
-    { 195, 418, 2, 0, 0, NULL, NULL, NULL },
-    { 195, 420, 2, 0, 0, NULL, NULL, NULL },
-    { 196, 422, 2, 0, 0, NULL, NULL, NULL },
-    { 196, 424, 2, 0, 0, NULL, NULL, NULL },
-    { 197, 426, 2, 0, 0, NULL, NULL, NULL },
-    { 197, 428, 2, 0, 0, NULL, NULL, NULL },
-    { 198, 430, 2, 0, 0, NULL, NULL, NULL },
-    { 199, 432, 1, 0, 0, NULL, NULL, NULL },
-    { 200, 433, 2, 0, 0, NULL, NULL, NULL },
-    { 201, 435, 2, 0, 0, NULL, NULL, NULL },
-    { 202, 437, 2, 0, 0, NULL, NULL, NULL },
-    { 203, 439, 2, 0, 0, NULL, NULL, NULL },
-    { 204, 441, 2, 0, 0, NULL, NULL, NULL },
-    { 205, 443, 2, 0, 0, NULL, NULL, NULL },
-    { 206, 445, 2, 0, 0, NULL, NULL, NULL },
-    { 207, 447, 2, 0, 0, NULL, NULL, NULL },
-    { 208, 449, 2, 0, 0, NULL, NULL, NULL },
-    { 209, 451, 2, 0, 0, NULL, NULL, NULL },
-    { 210, 453, 2, 0, 0, NULL, NULL, NULL },
-    { 211, 455, 2, 0, 0, NULL, NULL, NULL },
-    { 212, 457, 2, 0, 0, NULL, NULL, NULL },
-    { 213, 459, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 194, 398, 2, 0, 0, NULL, NULL, NULL },
+    { 195, 400, 2, 0, 0, NULL, NULL, NULL },
+    { 195, 402, 2, 0, 0, NULL, NULL, NULL },
+    { 195, 404, 2, 0, 0, NULL, NULL, NULL },
+    { 196, 406, 2, 0, 0, NULL, NULL, NULL },
+    { 196, 408, 2, 0, 0, NULL, NULL, NULL },
+    { 197, 410, 2, 0, 0, NULL, NULL, NULL },
+    { 197, 412, 2, 0, 0, NULL, NULL, NULL },
+    { 198, 414, 2, 0, 0, NULL, NULL, NULL },
+    { 199, 416, 1, 0, 0, NULL, NULL, NULL },
+    { 200, 417, 2, 0, 0, NULL, NULL, NULL },
+    { 201, 419, 2, 0, 0, NULL, NULL, NULL },
+    { 202, 421, 2, 0, 0, NULL, NULL, NULL },
+    { 203, 423, 2, 0, 0, NULL, NULL, NULL },
+    { 204, 425, 2, 0, 0, NULL, NULL, NULL },
+    { 205, 427, 2, 0, 0, NULL, NULL, NULL },
+    { 206, 429, 2, 0, 0, NULL, NULL, NULL },
+    { 207, 431, 2, 0, 0, NULL, NULL, NULL },
+    { 208, 433, 2, 0, 0, NULL, NULL, NULL },
+    { 209, 435, 2, 0, 0, NULL, NULL, NULL },
+    { 210, 437, 2, 0, 0, NULL, NULL, NULL },
+    { 211, 439, 2, 0, 0, NULL, NULL, NULL },
+    { 212, 441, 2, 0, 0, NULL, NULL, NULL },
+    { 213, 443, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 214, 462, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 214, 445, 3, 0, 0, NULL, NULL, "[sound]\n"
+        "irq = 7\n" },
+    { 214, 448, 2, 1, 0, NULL, NULL, "[sound]\n"
+        "irq = 5\n"
         "midi = mt32\n" },
-    { 214, 465, 2, 1, 0, NULL, NULL, "[sound]\n"
-        "irq = 7\n" },
-    { 215, 468, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 215, 451, 2, 1, 0, NULL, NULL, "[drives]\n"
         "cdrom = game.ins\n"
         "[sound]\n"
         "card = sbpro2\n" },
-    { 216, 471, 2, 0, 0, NULL, NULL, NULL },
-    { 217, 473, 2, 0, 0, NULL, NULL, NULL },
-    { 218, 475, 2, 0, 0, NULL, NULL, NULL },
-    { 219, 477, 2, 0, 0, NULL, NULL, NULL },
-    { 220, 479, 2, 0, 0, NULL, NULL, NULL },
-    { 221, 481, 2, 0, 0, NULL, NULL, NULL },
-    { 222, 483, 2, 0, 0, NULL, NULL, NULL },
-    { 223, 485, 2, 0, 0, NULL, NULL, NULL },
-    { 224, 487, 2, 0, 0, NULL, NULL, NULL },
-    { 225, 489, 2, 0, 0, NULL, NULL, NULL },
-    { 226, 491, 2, 0, 0, NULL, NULL, NULL },
-    { 227, 493, 2, 0, 0, NULL, NULL, NULL },
-    { 228, 495, 2, 0, 0, NULL, NULL, NULL },
-    { 229, 497, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 216, 454, 2, 0, 0, NULL, NULL, NULL },
+    { 217, 456, 2, 0, 0, NULL, NULL, NULL },
+    { 218, 458, 2, 0, 0, NULL, NULL, NULL },
+    { 219, 460, 2, 0, 0, NULL, NULL, NULL },
+    { 220, 462, 2, 0, 0, NULL, NULL, NULL },
+    { 221, 464, 2, 0, 0, NULL, NULL, NULL },
+    { 222, 466, 2, 0, 0, NULL, NULL, NULL },
+    { 223, 468, 2, 0, 0, NULL, NULL, NULL },
+    { 224, 470, 2, 0, 0, NULL, NULL, NULL },
+    { 225, 472, 2, 0, 0, NULL, NULL, NULL },
+    { 226, 474, 2, 0, 0, NULL, NULL, NULL },
+    { 227, 476, 2, 0, 0, NULL, NULL, NULL },
+    { 228, 478, 2, 0, 0, NULL, NULL, NULL },
+    { 229, 480, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/deltav.cue\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 230, 500, 2, 0, 0, NULL, NULL, NULL },
-    { 231, 502, 2, 0, 0, NULL, NULL, NULL },
-    { 232, 504, 2, 1, 1, NULL, NULL, "[drives]\n"
+    { 230, 482, 2, 0, 0, NULL, NULL, NULL },
+    { 231, 484, 2, 0, 0, NULL, NULL, NULL },
+    { 232, 486, 2, 0, 1, NULL, NULL, "[drives]\n"
         "cdrom = DESCENT_II.ins\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 233, 508, 2, 0, 0, NULL, NULL, NULL },
-    { 234, 510, 2, 0, 0, NULL, NULL, NULL },
-    { 235, 512, 2, 0, 0, NULL, NULL, NULL },
-    { 236, 514, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 233, 489, 2, 0, 0, NULL, NULL, NULL },
+    { 234, 491, 2, 0, 0, NULL, NULL, NULL },
+    { 235, 493, 2, 0, 0, NULL, NULL, NULL },
+    { 236, 495, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = CD/DD2_PC.cue\n" },
-    { 237, 516, 1, 0, 0, NULL, NULL, NULL },
-    { 238, 517, 1, 0, 0, NULL, NULL, NULL },
-    { 239, 518, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 237, 497, 1, 0, 0, NULL, NULL, NULL },
+    { 238, 498, 1, 0, 0, NULL, NULL, NULL },
+    { 239, 499, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 240, 521, 2, 0, 0, NULL, NULL, NULL },
-    { 241, 523, 2, 0, 0, NULL, NULL, NULL },
-    { 242, 525, 2, 0, 0, NULL, NULL, NULL },
-    { 243, 527, 2, 0, 0, NULL, NULL, NULL },
-    { 244, 529, 2, 0, 0, NULL, NULL, NULL },
-    { 245, 531, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 240, 501, 2, 0, 0, NULL, NULL, NULL },
+    { 241, 503, 2, 0, 0, NULL, NULL, NULL },
+    { 242, 505, 2, 0, 0, NULL, NULL, NULL },
+    { 243, 507, 2, 0, 0, NULL, NULL, NULL },
+    { 244, 509, 2, 0, 0, NULL, NULL, NULL },
+    { 245, 511, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 246, 534, 3, 1, 0, NULL, NULL, "[sound]\n"
+    { 246, 513, 3, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 247, 538, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 247, 516, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 248, 541, 3, 1, 0, NULL, NULL, "[sound]\n"
+    { 248, 518, 3, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 248, 545, 3, 1, 0, NULL, NULL, "[sound]\n"
+    { 248, 521, 3, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 248, 549, 3, 0, 0, NULL, NULL, NULL },
-    { 248, 552, 2, 0, 0, NULL, NULL, NULL },
-    { 249, 554, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 248, 524, 3, 0, 0, NULL, NULL, NULL },
+    { 248, 527, 2, 0, 0, NULL, NULL, NULL },
+    { 249, 529, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 249, 557, 2, 0, 0, NULL, NULL, NULL },
-    { 249, 559, 2, 0, 0, NULL, NULL, NULL },
-    { 250, 561, 2, 0, 0, NULL, NULL, NULL },
-    { 251, 563, 2, 0, 0, NULL, NULL, NULL },
-    { 252, 565, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 249, 531, 2, 0, 0, NULL, NULL, NULL },
+    { 249, 533, 2, 0, 0, NULL, NULL, NULL },
+    { 250, 535, 2, 0, 0, NULL, NULL, NULL },
+    { 251, 537, 2, 0, 0, NULL, NULL, NULL },
+    { 252, 539, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 253, 568, 2, 0, 0, NULL, NULL, NULL },
-    { 254, 570, 2, 0, 0, NULL, NULL, NULL },
-    { 255, 572, 2, 0, 0, NULL, NULL, NULL },
-    { 256, 574, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 253, 541, 2, 0, 0, NULL, NULL, NULL },
+    { 254, 543, 2, 0, 0, NULL, NULL, NULL },
+    { 255, 545, 2, 0, 0, NULL, NULL, NULL },
+    { 256, 547, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = GAME.INS\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 257, 577, 2, 0, 0, NULL, NULL, NULL },
-    { 258, 579, 2, 0, 0, NULL, NULL, NULL },
-    { 259, 581, 2, 0, 0, NULL, NULL, NULL },
-    { 260, 583, 2, 0, 0, NULL, NULL, NULL },
-    { 261, 585, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 257, 549, 2, 0, 0, NULL, NULL, NULL },
+    { 258, 551, 2, 0, 0, NULL, NULL, NULL },
+    { 259, 553, 2, 0, 0, NULL, NULL, NULL },
+    { 260, 555, 2, 0, 0, NULL, NULL, NULL },
+    { 261, 557, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 261, 588, 2, 0, 0, NULL, NULL, NULL },
-    { 262, 590, 2, 0, 0, NULL, NULL, NULL },
-    { 263, 592, 2, 0, 0, NULL, NULL, NULL },
-    { 263, 594, 2, 0, 0, NULL, NULL, NULL },
-    { 264, 596, 2, 0, 0, NULL, NULL, NULL },
-    { 265, 598, 2, 0, 0, NULL, NULL, NULL },
-    { 266, 600, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 261, 559, 2, 0, 0, NULL, NULL, NULL },
+    { 262, 561, 2, 0, 0, NULL, NULL, NULL },
+    { 263, 563, 2, 0, 0, NULL, NULL, NULL },
+    { 263, 565, 2, 0, 0, NULL, NULL, NULL },
+    { 264, 567, 2, 0, 0, NULL, NULL, NULL },
+    { 265, 569, 2, 0, 0, NULL, NULL, NULL },
+    { 266, 571, 2, 1, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n"
         "midi = mt32\n" },
-    { 267, 603, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 267, 574, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = GAME.INS\n" },
-    { 268, 605, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 268, 576, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = GAME.INS\n" },
-    { 269, 607, 2, 0, 0, NULL, NULL, NULL },
-    { 270, 609, 2, 0, 0, NULL, NULL, NULL },
-    { 271, 611, 1, 0, 0, NULL, NULL, NULL },
-    { 272, 612, 2, 0, 0, NULL, NULL, NULL },
-    { 273, 614, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 269, 578, 2, 0, 0, NULL, NULL, NULL },
+    { 270, 580, 2, 0, 0, NULL, NULL, NULL },
+    { 271, 582, 1, 0, 0, NULL, NULL, NULL },
+    { 272, 583, 2, 0, 0, NULL, NULL, NULL },
+    { 273, 585, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = ../cd/Earthworm Jim.cue\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 274, 617, 2, 0, 0, NULL, NULL, NULL },
-    { 275, 619, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 274, 587, 2, 0, 0, NULL, NULL, NULL },
+    { 275, 589, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = CD/ECSTATICA.cue\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 276, 622, 2, 0, 0, NULL, NULL, NULL },
-    { 277, 624, 2, 0, 0, NULL, NULL, "[drives]\n"
-        "cdrom = CD/12029696.cue\n" },
-    { 278, 626, 1, 0, 0, NULL, NULL, NULL },
-    { 279, 627, 2, 0, 0, NULL, NULL, NULL },
-    { 280, 629, 2, 0, 0, NULL, NULL, NULL },
-    { 281, 631, 2, 0, 0, NULL, NULL, NULL },
-    { 282, 633, 2, 0, 0, NULL, NULL, NULL },
-    { 283, 635, 2, 0, 0, NULL, NULL, NULL },
-    { 284, 637, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 276, 591, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 285, 640, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 277, 593, 2, 0, 0, NULL, NULL, "[drives]\n"
+        "cdrom = CD/12029696.cue\n" },
+    { 278, 595, 1, 0, 0, NULL, NULL, NULL },
+    { 279, 596, 2, 0, 0, NULL, NULL, NULL },
+    { 280, 598, 2, 0, 0, NULL, NULL, NULL },
+    { 281, 600, 2, 0, 0, NULL, NULL, NULL },
+    { 282, 602, 2, 0, 0, NULL, NULL, NULL },
+    { 283, 604, 2, 0, 0, NULL, NULL, NULL },
+    { 284, 606, 2, 0, 0, NULL, NULL, "[sound]\n"
+        "irq = 7\n" },
+    { 285, 608, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/EPIC_PINBALL.iso\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 286, 643, 2, 0, 0, NULL, NULL, NULL },
-    { 287, 645, 2, 0, 0, NULL, NULL, NULL },
-    { 288, 647, 2, 0, 0, NULL, NULL, NULL },
-    { 288, 649, 2, 0, 0, "START1.EXE>START.EXE", NULL, NULL },
-    { 289, 651, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 286, 610, 2, 0, 0, NULL, NULL, NULL },
+    { 287, 612, 2, 0, 0, NULL, NULL, NULL },
+    { 288, 614, 2, 0, 0, NULL, NULL, NULL },
+    { 288, 616, 2, 0, 0, "START1.EXE>START.EXE", NULL, NULL },
+    { 289, 618, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 289, 654, 2, 0, 0, NULL, NULL, NULL },
-    { 289, 656, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 289, 620, 2, 0, 0, NULL, NULL, NULL },
+    { 289, 622, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 290, 659, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 290, 624, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 291, 662, 2, 0, 0, NULL, NULL, NULL },
-    { 292, 664, 2, 0, 0, NULL, NULL, NULL },
-    { 293, 666, 2, 0, 0, NULL, NULL, NULL },
-    { 294, 668, 2, 0, 0, NULL, NULL, NULL },
-    { 295, 670, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 291, 626, 2, 0, 0, NULL, NULL, NULL },
+    { 292, 628, 2, 0, 0, NULL, NULL, NULL },
+    { 293, 630, 2, 0, 0, NULL, NULL, NULL },
+    { 294, 632, 2, 0, 0, NULL, NULL, NULL },
+    { 295, 634, 2, 0, 0, NULL, NULL, "[drives]\n"
         "floppy_a = floppy/ega.img\n" },
-    { 296, 672, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 296, 636, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = CD/F-15.Strike.Eagle.3.iso\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 297, 675, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 297, 638, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/F-22 Lightning II.iso\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 298, 678, 2, 0, 0, NULL, NULL, NULL },
-    { 299, 680, 2, 0, 0, NULL, NULL, NULL },
-    { 300, 682, 2, 0, 0, NULL, NULL, NULL },
-    { 301, 684, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 298, 640, 2, 0, 0, NULL, NULL, NULL },
+    { 299, 642, 2, 0, 0, NULL, NULL, NULL },
+    { 300, 644, 2, 0, 0, NULL, NULL, NULL },
+    { 301, 646, 2, 1, 0, NULL, NULL, "[sound]\n"
         "card = sbpro2\n"
         "irq = 7\n"
         "midi = mt32\n" },
-    { 302, 687, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 302, 649, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = game.ins\n" },
-    { 303, 689, 2, 0, 0, NULL, NULL, NULL },
-    { 304, 691, 2, 0, 0, NULL, NULL, NULL },
-    { 305, 693, 2, 0, 0, NULL, NULL, NULL },
-    { 306, 695, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 303, 651, 2, 0, 0, NULL, NULL, NULL },
+    { 304, 653, 2, 0, 0, NULL, NULL, NULL },
+    { 305, 655, 2, 0, 0, NULL, NULL, NULL },
+    { 306, 657, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 307, 698, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 307, 659, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = CD/FIFAPCCD.ISO\n" },
-    { 308, 700, 2, 0, 0, NULL, NULL, NULL },
-    { 309, 702, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 308, 661, 2, 0, 0, NULL, NULL, NULL },
+    { 309, 663, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 310, 705, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 310, 665, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 310, 708, 2, 0, 0, NULL, NULL, NULL },
-    { 311, 710, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 310, 667, 2, 0, 0, NULL, NULL, NULL },
+    { 311, 669, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 312, 713, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 312, 671, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 312, 716, 2, 0, 0, NULL, NULL, NULL },
-    { 313, 718, 1, 0, 0, NULL, NULL, NULL },
-    { 314, 719, 2, 0, 0, NULL, NULL, NULL },
-    { 315, 721, 2, 0, 0, NULL, NULL, NULL },
-    { 316, 723, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 312, 673, 2, 0, 0, NULL, NULL, NULL },
+    { 313, 675, 1, 0, 0, NULL, NULL, NULL },
+    { 314, 676, 2, 0, 0, NULL, NULL, NULL },
+    { 315, 678, 2, 0, 0, NULL, NULL, NULL },
+    { 316, 680, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = CD/flashback.cue\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 317, 726, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 317, 682, 2, 1, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n"
         "dma = 3\n" },
-    { 318, 729, 2, 0, 0, NULL, NULL, NULL },
-    { 319, 731, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 318, 685, 2, 0, 0, NULL, NULL, NULL },
+    { 319, 687, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = ../cd/fu.cue\n" },
-    { 320, 733, 2, 0, 0, NULL, NULL, NULL },
-    { 321, 735, 2, 0, 0, NULL, NULL, NULL },
-    { 322, 737, 2, 0, 0, NULL, NULL, "[sound]\n"
+    { 320, 689, 2, 0, 0, NULL, NULL, NULL },
+    { 321, 691, 2, 0, 0, NULL, NULL, NULL },
+    { 322, 693, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n"
         "midi = mt32\n" },
-    { 323, 739, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 323, 695, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 324, 742, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 324, 697, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/fragile allegiance.iso\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 325, 745, 2, 0, 0, NULL, NULL, NULL },
-    { 326, 747, 2, 0, 0, NULL, NULL, NULL },
-    { 327, 749, 2, 0, 0, NULL, NULL, NULL },
-    { 328, 751, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 325, 699, 2, 0, 0, NULL, NULL, NULL },
+    { 326, 701, 2, 0, 0, NULL, NULL, NULL },
+    { 327, 703, 2, 0, 0, NULL, NULL, NULL },
+    { 328, 705, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/fullt.cue\n" },
-    { 329, 753, 2, 0, 0, NULL, NULL, NULL },
-    { 330, 755, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 329, 707, 2, 0, 0, NULL, NULL, NULL },
+    { 330, 709, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 331, 758, 2, 0, 0, NULL, NULL, NULL },
-    { 332, 760, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 331, 711, 2, 0, 0, NULL, NULL, NULL },
+    { 332, 713, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 333, 763, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 333, 715, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 334, 766, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 334, 717, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 335, 769, 2, 0, 0, NULL, NULL, NULL },
-    { 336, 771, 2, 0, 0, NULL, NULL, NULL },
-    { 337, 773, 2, 0, 0, NULL, NULL, NULL },
-    { 338, 775, 2, 0, 0, NULL, NULL, NULL },
-    { 339, 777, 1, 0, 0, NULL, NULL, NULL },
-    { 340, 778, 2, 0, 0, NULL, NULL, NULL },
-    { 341, 780, 2, 0, 0, NULL, NULL, NULL },
-    { 342, 782, 2, 0, 0, NULL, NULL, NULL },
-    { 343, 784, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 335, 719, 2, 0, 0, NULL, NULL, NULL },
+    { 336, 721, 2, 0, 0, NULL, NULL, NULL },
+    { 337, 723, 2, 0, 0, NULL, NULL, NULL },
+    { 338, 725, 2, 0, 0, NULL, NULL, NULL },
+    { 339, 727, 1, 0, 0, NULL, NULL, NULL },
+    { 340, 728, 2, 0, 0, NULL, NULL, NULL },
+    { 341, 730, 2, 0, 0, NULL, NULL, NULL },
+    { 342, 732, 2, 0, 0, NULL, NULL, NULL },
+    { 343, 734, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 344, 787, 2, 0, 0, NULL, NULL, NULL },
-    { 345, 789, 2, 0, 0, NULL, NULL, NULL },
-    { 346, 791, 2, 0, 0, NULL, NULL, NULL },
-    { 347, 793, 2, 0, 0, NULL, NULL, NULL },
-    { 348, 795, 2, 0, 0, NULL, NULL, NULL },
-    { 349, 797, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 344, 736, 2, 0, 0, NULL, NULL, NULL },
+    { 345, 738, 2, 0, 0, NULL, NULL, NULL },
+    { 346, 740, 2, 0, 0, NULL, NULL, NULL },
+    { 347, 742, 2, 0, 0, NULL, NULL, NULL },
+    { 348, 744, 2, 0, 0, NULL, NULL, NULL },
+    { 349, 746, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/GP2.CUE\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 350, 800, 2, 0, 0, NULL, NULL, NULL },
-    { 351, 802, 2, 0, 0, NULL, NULL, NULL },
-    { 352, 804, 2, 0, 1, NULL, NULL, NULL },
-    { 353, 807, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 350, 748, 2, 0, 0, NULL, NULL, NULL },
+    { 351, 750, 2, 0, 0, NULL, NULL, NULL },
+    { 352, 752, 2, 0, 1, NULL, NULL, NULL },
+    { 353, 755, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 354, 810, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 354, 757, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 355, 813, 2, 0, 0, NULL, NULL, NULL },
-    { 356, 815, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 355, 759, 2, 0, 0, NULL, NULL, NULL },
+    { 356, 761, 2, 0, 0, NULL, NULL, "[drives]\n"
         "floppy_a = GS720K.img\n" },
-    { 357, 817, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 357, 763, 2, 1, 0, NULL, NULL, "[sound]\n"
         "card = sb15\n"
         "irq = 7\n" },
-    { 358, 820, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 358, 766, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 359, 823, 2, 0, 0, NULL, NULL, NULL },
-    { 360, 825, 2, 0, 0, NULL, NULL, NULL },
-    { 361, 827, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 359, 768, 2, 0, 0, NULL, NULL, NULL },
+    { 360, 770, 2, 0, 0, NULL, NULL, NULL },
+    { 361, 772, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 362, 830, 2, 0, 0, NULL, NULL, NULL },
-    { 363, 832, 2, 0, 0, NULL, NULL, NULL },
-    { 364, 834, 2, 0, 0, NULL, NULL, NULL },
-    { 365, 836, 2, 0, 0, NULL, NULL, NULL },
-    { 366, 838, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 362, 774, 2, 0, 0, NULL, NULL, NULL },
+    { 363, 776, 2, 0, 0, NULL, NULL, NULL },
+    { 364, 778, 2, 0, 0, NULL, NULL, NULL },
+    { 365, 780, 2, 0, 0, NULL, NULL, NULL },
+    { 366, 782, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = CD/\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 367, 841, 1, 0, 0, NULL, NULL, "[drives]\n"
+    { 367, 784, 1, 0, 0, NULL, NULL, "[drives]\n"
         "floppy_a = floppy/hellcat.img\n" },
-    { 368, 842, 2, 0, 0, NULL, NULL, NULL },
-    { 368, 844, 2, 0, 0, NULL, NULL, NULL },
-    { 369, 846, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 368, 785, 2, 0, 0, NULL, NULL, NULL },
+    { 368, 787, 2, 0, 0, NULL, NULL, NULL },
+    { 369, 789, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 370, 849, 2, 0, 0, NULL, NULL, NULL },
-    { 371, 851, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 370, 791, 2, 0, 0, NULL, NULL, NULL },
+    { 371, 793, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = homm1.gog\n" },
-    { 372, 853, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 372, 795, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = homm2.ins\n" },
-    { 373, 855, 2, 0, 0, NULL, NULL, NULL },
-    { 374, 857, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 373, 797, 2, 0, 0, NULL, NULL, NULL },
+    { 374, 799, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = GAME.INS\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 375, 860, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 375, 801, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = game.ins\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 376, 863, 2, 0, 0, NULL, NULL, NULL },
-    { 377, 865, 2, 0, 0, NULL, NULL, NULL },
-    { 378, 867, 2, 0, 0, NULL, NULL, NULL },
-    { 379, 869, 2, 0, 0, NULL, NULL, NULL },
-    { 380, 871, 2, 0, 0, NULL, NULL, NULL },
-    { 381, 873, 2, 0, 0, NULL, NULL, NULL },
-    { 382, 875, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 376, 803, 2, 0, 0, NULL, NULL, NULL },
+    { 377, 805, 2, 0, 0, NULL, NULL, NULL },
+    { 378, 807, 2, 0, 0, NULL, NULL, NULL },
+    { 379, 809, 2, 0, 0, NULL, NULL, NULL },
+    { 380, 811, 2, 0, 0, NULL, NULL, NULL },
+    { 381, 813, 2, 0, 0, NULL, NULL, NULL },
+    { 382, 815, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = CD/History Line 1914-1918.cue\n" },
-    { 383, 877, 2, 0, 0, NULL, NULL, NULL },
-    { 384, 879, 2, 0, 0, NULL, NULL, NULL },
-    { 384, 881, 2, 0, 0, NULL, NULL, NULL },
-    { 385, 883, 2, 0, 0, NULL, NULL, NULL },
-    { 386, 885, 2, 0, 0, NULL, NULL, NULL },
-    { 387, 887, 1, 0, 0, NULL, NULL, NULL },
-    { 388, 888, 2, 0, 0, NULL, NULL, NULL },
-    { 389, 890, 2, 0, 0, NULL, NULL, NULL },
-    { 390, 892, 2, 0, 0, NULL, NULL, NULL },
-    { 390, 894, 2, 0, 0, NULL, NULL, NULL },
-    { 391, 896, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 383, 817, 2, 0, 0, NULL, NULL, NULL },
+    { 384, 819, 2, 0, 0, NULL, NULL, NULL },
+    { 384, 821, 2, 0, 0, NULL, NULL, NULL },
+    { 385, 823, 2, 0, 0, NULL, NULL, NULL },
+    { 386, 825, 2, 0, 0, NULL, NULL, NULL },
+    { 387, 827, 1, 0, 0, NULL, NULL, NULL },
+    { 388, 828, 2, 0, 0, NULL, NULL, NULL },
+    { 389, 830, 2, 0, 0, NULL, NULL, NULL },
+    { 390, 832, 2, 0, 0, NULL, NULL, NULL },
+    { 390, 834, 2, 0, 0, NULL, NULL, NULL },
+    { 391, 836, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = CD/hugo1.cue\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 392, 899, 2, 0, 0, NULL, NULL, NULL },
-    { 393, 901, 2, 0, 0, NULL, NULL, NULL },
-    { 394, 903, 2, 0, 0, NULL, NULL, NULL },
-    { 395, 905, 2, 0, 0, NULL, NULL, "[sound]\n"
+    { 392, 838, 2, 0, 0, NULL, NULL, NULL },
+    { 393, 840, 2, 0, 0, NULL, NULL, NULL },
+    { 394, 842, 2, 0, 0, NULL, NULL, NULL },
+    { 395, 844, 2, 0, 0, NULL, NULL, "[sound]\n"
         "card = sbpro2\n" },
-    { 396, 907, 2, 0, 0, NULL, NULL, NULL },
-    { 397, 909, 2, 0, 0, NULL, NULL, NULL },
-    { 398, 911, 2, 0, 0, NULL, NULL, NULL },
-    { 399, 913, 2, 0, 0, "OTHER>.", NULL, NULL },
-    { 400, 915, 2, 0, 0, "_OTHER>.", NULL, NULL },
-    { 401, 917, 2, 0, 0, NULL, NULL, NULL },
-    { 402, 919, 2, 0, 0, NULL, NULL, NULL },
-    { 403, 921, 2, 0, 0, NULL, NULL, NULL },
-    { 404, 923, 2, 0, 0, NULL, NULL, NULL },
-    { 405, 925, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 396, 846, 2, 0, 0, NULL, NULL, NULL },
+    { 397, 848, 2, 0, 0, NULL, NULL, NULL },
+    { 398, 850, 2, 0, 0, NULL, NULL, NULL },
+    { 399, 852, 2, 0, 0, "OTHER>.", NULL, NULL },
+    { 400, 854, 2, 0, 0, "_OTHER>.", NULL, NULL },
+    { 401, 856, 2, 0, 0, NULL, NULL, NULL },
+    { 402, 858, 2, 0, 0, NULL, NULL, NULL },
+    { 403, 860, 2, 0, 0, NULL, NULL, NULL },
+    { 404, 862, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 406, 928, 2, 0, 0, NULL, NULL, NULL },
-    { 407, 930, 2, 0, 0, NULL, NULL, NULL },
-    { 408, 932, 1, 0, 0, NULL, NULL, NULL },
-    { 409, 933, 2, 0, 0, NULL, NULL, NULL },
-    { 410, 935, 2, 0, 0, NULL, NULL, NULL },
-    { 410, 937, 2, 0, 0, NULL, NULL, NULL },
-    { 411, 939, 2, 0, 0, NULL, NULL, NULL },
-    { 412, 941, 2, 0, 0, NULL, NULL, NULL },
-    { 413, 943, 2, 0, 0, NULL, NULL, NULL },
-    { 414, 945, 2, 0, 0, NULL, NULL, NULL },
-    { 415, 947, 2, 0, 0, NULL, NULL, NULL },
-    { 416, 949, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 405, 864, 2, 0, 0, NULL, NULL, "[sound]\n"
+        "irq = 7\n" },
+    { 406, 866, 2, 0, 0, NULL, NULL, "[sound]\n"
+        "irq = 7\n" },
+    { 407, 868, 2, 0, 0, NULL, NULL, NULL },
+    { 408, 870, 1, 0, 0, NULL, NULL, NULL },
+    { 409, 871, 2, 0, 0, NULL, NULL, NULL },
+    { 410, 873, 2, 0, 0, NULL, NULL, NULL },
+    { 410, 875, 2, 0, 0, NULL, NULL, NULL },
+    { 411, 877, 2, 0, 0, NULL, NULL, NULL },
+    { 412, 879, 2, 0, 0, NULL, NULL, NULL },
+    { 413, 881, 2, 0, 0, NULL, NULL, NULL },
+    { 414, 883, 2, 0, 0, NULL, NULL, NULL },
+    { 415, 885, 2, 0, 0, NULL, NULL, NULL },
+    { 416, 887, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/LOTRCD.cue\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 417, 952, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 417, 889, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = GAME.INS\n" },
-    { 418, 954, 2, 0, 0, NULL, NULL, NULL },
-    { 419, 956, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 418, 891, 2, 0, 0, NULL, NULL, NULL },
+    { 419, 893, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = JA1.gog\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 420, 959, 2, 0, 0, NULL, NULL, NULL },
-    { 421, 961, 2, 0, 0, NULL, NULL, NULL },
-    { 422, 963, 2, 1, 0, "__SUPPORT/APP/CLOUD_SAVES>.", NULL, "[sound]\n"
+    { 420, 895, 2, 0, 0, NULL, NULL, NULL },
+    { 421, 897, 2, 0, 0, NULL, NULL, NULL },
+    { 422, 899, 2, 1, 0, "__SUPPORT/APP/CLOUD_SAVES>.", NULL, "[sound]\n"
         "irq = 7\n"
         "gus = on\n" },
-    { 423, 966, 2, 0, 0, NULL, NULL, NULL },
-    { 424, 968, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 423, 902, 2, 0, 0, NULL, NULL, NULL },
+    { 424, 904, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 425, 971, 2, 0, 0, NULL, NULL, NULL },
-    { 426, 973, 2, 0, 0, NULL, NULL, NULL },
-    { 427, 975, 2, 0, 0, NULL, NULL, NULL },
-    { 428, 977, 2, 0, 0, NULL, NULL, NULL },
-    { 429, 979, 2, 0, 0, NULL, NULL, NULL },
-    { 430, 981, 2, 0, 0, NULL, NULL, NULL },
-    { 431, 983, 2, 0, 0, NULL, NULL, NULL },
-    { 432, 985, 2, 0, 0, NULL, NULL, NULL },
-    { 433, 987, 2, 0, 0, NULL, NULL, NULL },
-    { 434, 989, 2, 0, 0, NULL, NULL, NULL },
-    { 435, 991, 2, 0, 0, NULL, NULL, NULL },
-    { 436, 993, 2, 0, 0, NULL, NULL, NULL },
-    { 437, 995, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 425, 906, 2, 0, 0, NULL, NULL, NULL },
+    { 426, 908, 2, 0, 0, NULL, NULL, NULL },
+    { 427, 910, 2, 0, 0, NULL, NULL, NULL },
+    { 428, 912, 2, 0, 0, NULL, NULL, NULL },
+    { 429, 914, 2, 0, 0, NULL, NULL, NULL },
+    { 430, 916, 2, 0, 0, NULL, NULL, NULL },
+    { 431, 918, 2, 0, 0, NULL, NULL, NULL },
+    { 432, 920, 2, 0, 0, NULL, NULL, NULL },
+    { 433, 922, 2, 0, 0, NULL, NULL, NULL },
+    { 434, 924, 2, 0, 0, NULL, NULL, NULL },
+    { 435, 926, 2, 0, 0, NULL, NULL, NULL },
+    { 436, 928, 2, 0, 0, NULL, NULL, NULL },
+    { 437, 930, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/Jones.cue\n" },
-    { 438, 997, 2, 0, 0, NULL, NULL, NULL },
-    { 439, 999, 1, 0, 0, NULL, NULL, NULL },
-    { 440, 1000, 2, 0, 0, NULL, NULL, NULL },
-    { 441, 1002, 2, 0, 0, NULL, NULL, NULL },
-    { 442, 1004, 2, 0, 0, NULL, NULL, NULL },
-    { 443, 1006, 2, 0, 0, NULL, NULL, NULL },
-    { 444, 1008, 1, 0, 0, NULL, NULL, NULL },
-    { 445, 1009, 1, 0, 0, NULL, NULL, NULL },
-    { 446, 1010, 2, 0, 0, NULL, NULL, NULL },
-    { 447, 1012, 2, 0, 0, NULL, NULL, NULL },
-    { 448, 1014, 2, 0, 0, NULL, NULL, NULL },
-    { 449, 1016, 2, 0, 0, NULL, NULL, NULL },
-    { 450, 1018, 2, 0, 0, NULL, NULL, NULL },
-    { 451, 1020, 2, 0, 0, NULL, NULL, NULL },
-    { 452, 1022, 2, 0, 0, NULL, NULL, NULL },
-    { 453, 1024, 2, 0, 0, NULL, NULL, NULL },
-    { 454, 1026, 1, 0, 0, NULL, NULL, NULL },
-    { 455, 1027, 2, 0, 0, NULL, NULL, NULL },
-    { 456, 1029, 2, 0, 0, NULL, NULL, NULL },
-    { 456, 1031, 2, 0, 0, NULL, NULL, NULL },
-    { 457, 1033, 2, 0, 0, NULL, NULL, NULL },
-    { 457, 1035, 2, 0, 0, "KQ2.COM>SIERRA.COM", NULL, NULL },
-    { 458, 1037, 2, 0, 0, NULL, NULL, NULL },
-    { 459, 1039, 2, 0, 0, NULL, NULL, NULL },
-    { 460, 1041, 2, 0, 0, NULL, NULL, NULL },
-    { 461, 1043, 2, 0, 0, NULL, NULL, NULL },
-    { 462, 1045, 2, 0, 0, NULL, NULL, NULL },
-    { 463, 1047, 2, 0, 0, NULL, NULL, NULL },
-    { 464, 1049, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 438, 932, 2, 0, 0, NULL, NULL, NULL },
+    { 439, 934, 1, 0, 0, NULL, NULL, NULL },
+    { 440, 935, 2, 0, 0, NULL, NULL, NULL },
+    { 441, 937, 2, 0, 0, NULL, NULL, NULL },
+    { 442, 939, 2, 0, 0, NULL, NULL, NULL },
+    { 443, 941, 2, 0, 0, NULL, NULL, NULL },
+    { 444, 943, 1, 0, 0, NULL, NULL, NULL },
+    { 445, 944, 1, 0, 0, NULL, NULL, NULL },
+    { 446, 945, 2, 0, 0, NULL, NULL, NULL },
+    { 447, 947, 2, 0, 0, NULL, NULL, NULL },
+    { 448, 949, 2, 0, 0, NULL, NULL, NULL },
+    { 449, 951, 2, 0, 0, NULL, NULL, NULL },
+    { 450, 953, 2, 0, 0, NULL, NULL, NULL },
+    { 451, 955, 2, 0, 0, NULL, NULL, "[sound]\n"
+        "irq = 7\n" },
+    { 452, 957, 2, 0, 0, NULL, NULL, NULL },
+    { 453, 959, 2, 0, 0, NULL, NULL, NULL },
+    { 454, 961, 1, 0, 0, NULL, NULL, NULL },
+    { 455, 962, 2, 0, 0, NULL, NULL, NULL },
+    { 456, 964, 2, 0, 0, NULL, NULL, NULL },
+    { 456, 966, 2, 0, 0, NULL, NULL, NULL },
+    { 457, 968, 2, 0, 0, NULL, NULL, NULL },
+    { 457, 970, 2, 0, 0, "KQ2.COM>SIERRA.COM", NULL, NULL },
+    { 458, 972, 2, 0, 0, NULL, NULL, NULL },
+    { 459, 974, 2, 0, 0, NULL, NULL, NULL },
+    { 460, 976, 2, 0, 0, NULL, NULL, NULL },
+    { 461, 978, 2, 0, 0, NULL, NULL, NULL },
+    { 462, 980, 2, 0, 0, NULL, NULL, NULL },
+    { 463, 982, 2, 0, 0, NULL, NULL, NULL },
+    { 464, 984, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/kknd.cue\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 465, 1052, 2, 0, 0, NULL, NULL, NULL },
-    { 466, 1054, 2, 0, 0, NULL, NULL, NULL },
-    { 467, 1056, 2, 0, 0, NULL, NULL, NULL },
-    { 468, 1058, 2, 0, 0, NULL, NULL, NULL },
-    { 469, 1060, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 465, 986, 2, 0, 0, NULL, NULL, NULL },
+    { 466, 988, 2, 0, 0, NULL, NULL, NULL },
+    { 467, 990, 2, 0, 0, NULL, NULL, NULL },
+    { 468, 992, 2, 0, 0, NULL, NULL, NULL },
+    { 469, 994, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = .\n"
         "leave_out = DAT/\n" },
-    { 470, 1062, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 470, 996, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = GAME.DAT\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 471, 1065, 2, 0, 0, NULL, NULL, NULL },
-    { 472, 1067, 2, 0, 0, NULL, NULL, NULL },
-    { 473, 1069, 2, 0, 0, NULL, NULL, NULL },
-    { 474, 1071, 2, 0, 0, NULL, NULL, NULL },
-    { 475, 1073, 2, 0, 0, NULL, NULL, NULL },
-    { 476, 1075, 2, 0, 0, NULL, NULL, NULL },
-    { 477, 1077, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 471, 998, 2, 0, 0, NULL, NULL, NULL },
+    { 472, 1000, 2, 0, 0, NULL, NULL, NULL },
+    { 473, 1002, 2, 0, 0, NULL, NULL, NULL },
+    { 474, 1004, 2, 0, 0, NULL, NULL, NULL },
+    { 475, 1006, 2, 0, 0, NULL, NULL, NULL },
+    { 476, 1008, 2, 0, 0, NULL, NULL, NULL },
+    { 477, 1010, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 478, 1080, 2, 0, 0, NULL, NULL, NULL },
-    { 479, 1082, 2, 0, 0, NULL, NULL, NULL },
-    { 480, 1084, 2, 0, 0, NULL, NULL, NULL },
-    { 481, 1086, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 478, 1012, 2, 0, 0, NULL, NULL, NULL },
+    { 479, 1014, 2, 0, 0, NULL, NULL, NULL },
+    { 480, 1016, 2, 0, 0, NULL, NULL, NULL },
+    { 481, 1018, 2, 1, 0, NULL, NULL, "[sound]\n"
         "card = sbpro\n" },
-    { 482, 1089, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 482, 1021, 2, 1, 0, NULL, NULL, "[sound]\n"
         "card = sbpro\n" },
-    { 483, 1092, 2, 0, 0, NULL, NULL, NULL },
-    { 484, 1094, 2, 0, 0, NULL, NULL, NULL },
-    { 485, 1096, 2, 0, 0, NULL, NULL, NULL },
-    { 486, 1098, 2, 0, 0, NULL, NULL, NULL },
-    { 487, 1100, 2, 0, 0, NULL, NULL, NULL },
-    { 488, 1102, 2, 0, 0, NULL, NULL, NULL },
-    { 489, 1104, 2, 0, 0, NULL, NULL, NULL },
-    { 490, 1106, 2, 0, 0, NULL, NULL, NULL },
-    { 491, 1108, 2, 0, 0, NULL, NULL, NULL },
-    { 492, 1110, 2, 0, 0, NULL, NULL, NULL },
-    { 493, 1112, 2, 0, 0, NULL, NULL, NULL },
-    { 494, 1114, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 483, 1024, 2, 0, 0, NULL, NULL, NULL },
+    { 484, 1026, 2, 0, 0, NULL, NULL, NULL },
+    { 485, 1028, 2, 0, 0, NULL, NULL, NULL },
+    { 486, 1030, 2, 0, 0, NULL, NULL, NULL },
+    { 487, 1032, 2, 0, 0, NULL, NULL, "[sound]\n"
+        "irq = 7\n" },
+    { 488, 1034, 2, 0, 0, NULL, NULL, NULL },
+    { 489, 1036, 2, 0, 0, NULL, NULL, NULL },
+    { 490, 1038, 2, 0, 0, NULL, NULL, NULL },
+    { 491, 1040, 2, 0, 0, NULL, NULL, NULL },
+    { 492, 1042, 2, 0, 0, NULL, NULL, NULL },
+    { 493, 1044, 2, 0, 0, NULL, NULL, NULL },
+    { 494, 1046, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/LINKSPRO.ccd\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 495, 1117, 2, 0, 0, NULL, NULL, NULL },
-    { 496, 1119, 2, 1, 0, "CLOUD_SAVES>.", NULL, "[sound]\n"
+    { 495, 1048, 2, 0, 0, NULL, NULL, NULL },
+    { 496, 1050, 2, 0, 0, "CLOUD_SAVES>.", NULL, "[sound]\n"
         "irq = 7\n" },
-    { 497, 1122, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 497, 1052, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = ../cd/Little Big Adventure.cue\n" },
-    { 498, 1124, 2, 0, 0, NULL, NULL, NULL },
-    { 499, 1126, 2, 0, 0, NULL, NULL, NULL },
-    { 500, 1128, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 498, 1054, 2, 0, 0, NULL, NULL, NULL },
+    { 499, 1056, 2, 0, 0, NULL, NULL, NULL },
+    { 500, 1058, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/Loom.cue\n" },
-    { 501, 1130, 2, 0, 0, NULL, NULL, NULL },
-    { 502, 1132, 2, 0, 0, NULL, NULL, NULL },
-    { 503, 1134, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 501, 1060, 2, 0, 0, NULL, NULL, NULL },
+    { 502, 1062, 2, 0, 0, NULL, NULL, NULL },
+    { 503, 1064, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/Lords of the Realm 2.iso\n" },
-    { 504, 1136, 2, 0, 0, NULL, NULL, NULL },
-    { 505, 1138, 2, 0, 0, NULL, NULL, NULL },
-    { 506, 1140, 2, 0, 0, NULL, NULL, NULL },
-    { 507, 1142, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 504, 1066, 2, 0, 0, NULL, NULL, NULL },
+    { 505, 1068, 2, 0, 0, NULL, NULL, NULL },
+    { 506, 1070, 2, 0, 0, NULL, NULL, NULL },
+    { 507, 1072, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 508, 1145, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 508, 1074, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/madtv.cue\n" },
-    { 509, 1147, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 509, 1076, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 510, 1150, 2, 0, 0, NULL, NULL, NULL },
-    { 511, 1152, 2, 0, 0, NULL, NULL, NULL },
-    { 512, 1154, 2, 0, 0, NULL, NULL, NULL },
-    { 513, 1156, 2, 0, 0, NULL, NULL, NULL },
-    { 514, 1158, 2, 0, 0, NULL, NULL, NULL },
-    { 515, 1160, 2, 0, 0, NULL, NULL, NULL },
-    { 516, 1162, 2, 0, 0, NULL, NULL, NULL },
-    { 517, 1164, 2, 0, 0, NULL, NULL, NULL },
-    { 518, 1166, 2, 0, 0, NULL, NULL, NULL },
-    { 518, 1168, 2, 0, 0, NULL, NULL, NULL },
-    { 519, 1170, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 510, 1078, 2, 0, 0, NULL, NULL, NULL },
+    { 511, 1080, 2, 0, 0, NULL, NULL, NULL },
+    { 512, 1082, 2, 0, 0, NULL, NULL, NULL },
+    { 513, 1084, 2, 0, 0, NULL, NULL, NULL },
+    { 514, 1086, 2, 0, 0, NULL, NULL, NULL },
+    { 515, 1088, 2, 0, 0, NULL, NULL, NULL },
+    { 516, 1090, 2, 0, 0, NULL, NULL, NULL },
+    { 517, 1092, 2, 0, 0, NULL, NULL, NULL },
+    { 518, 1094, 2, 0, 0, NULL, NULL, NULL },
+    { 518, 1096, 2, 0, 0, NULL, NULL, NULL },
+    { 519, 1098, 2, 0, 0, NULL, NULL, "[sound]\n"
+        "irq = 5\n" },
+    { 520, 1100, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 520, 1173, 2, 2, 0, NULL, NULL, "[sound]\n"
-        "irq = 7\n" },
-    { 521, 1177, 2, 0, 0, NULL, NULL, NULL },
-    { 522, 1179, 2, 0, 0, NULL, NULL, NULL },
-    { 523, 1181, 2, 0, 0, NULL, NULL, NULL },
-    { 524, 1183, 2, 0, 0, NULL, NULL, NULL },
-    { 525, 1185, 2, 0, 0, NULL, NULL, NULL },
-    { 526, 1187, 2, 0, 0, NULL, NULL, NULL },
-    { 527, 1189, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 521, 1102, 2, 0, 0, NULL, NULL, NULL },
+    { 522, 1104, 2, 0, 0, NULL, NULL, NULL },
+    { 523, 1106, 2, 0, 0, NULL, NULL, NULL },
+    { 524, 1108, 2, 0, 0, NULL, NULL, NULL },
+    { 525, 1110, 2, 0, 0, NULL, NULL, NULL },
+    { 526, 1112, 2, 0, 0, NULL, NULL, NULL },
+    { 527, 1114, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/MERCENARIES.CUE\n" },
-    { 528, 1191, 2, 0, 0, NULL, NULL, NULL },
-    { 529, 1193, 2, 0, 0, NULL, NULL, NULL },
-    { 530, 1195, 2, 0, 0, NULL, NULL, NULL },
-    { 531, 1197, 2, 0, 0, NULL, NULL, NULL },
-    { 532, 1199, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 528, 1116, 2, 0, 0, NULL, NULL, NULL },
+    { 529, 1118, 2, 0, 0, NULL, NULL, NULL },
+    { 530, 1120, 2, 0, 0, NULL, NULL, NULL },
+    { 531, 1122, 2, 0, 0, NULL, NULL, NULL },
+    { 532, 1124, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 533, 1202, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 533, 1126, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = GAME.GOG\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 534, 1205, 2, 0, 0, NULL, NULL, NULL },
-    { 535, 1207, 2, 0, 0, NULL, NULL, NULL },
-    { 536, 1209, 2, 0, 0, NULL, NULL, NULL },
-    { 537, 1211, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 534, 1128, 2, 0, 0, NULL, NULL, NULL },
+    { 535, 1130, 2, 0, 0, NULL, NULL, NULL },
+    { 536, 1132, 2, 0, 0, NULL, NULL, NULL },
+    { 537, 1134, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/msf5.cue\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 538, 1214, 2, 0, 0, NULL, NULL, NULL },
-    { 539, 1216, 2, 0, 0, NULL, NULL, NULL },
-    { 540, 1218, 2, 0, 0, NULL, NULL, NULL },
-    { 541, 1220, 2, 0, 0, NULL, NULL, NULL },
-    { 542, 1222, 2, 0, 0, NULL, NULL, NULL },
-    { 543, 1224, 2, 0, 0, NULL, NULL, NULL },
-    { 544, 1226, 2, 0, 0, NULL, NULL, NULL },
-    { 545, 1228, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 538, 1136, 2, 0, 0, NULL, NULL, NULL },
+    { 539, 1138, 2, 0, 0, NULL, NULL, NULL },
+    { 540, 1140, 2, 0, 0, NULL, NULL, NULL },
+    { 541, 1142, 2, 0, 0, NULL, NULL, NULL },
+    { 542, 1144, 2, 0, 0, NULL, NULL, NULL },
+    { 543, 1146, 2, 0, 0, NULL, NULL, NULL },
+    { 544, 1148, 2, 0, 0, NULL, NULL, NULL },
+    { 545, 1150, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 546, 1231, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 546, 1152, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 547, 1234, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 547, 1154, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 548, 1237, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 548, 1156, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = GAME1.INS, GAME2.INS\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 549, 1240, 1, 0, 0, NULL, NULL, NULL },
-    { 550, 1241, 2, 0, 0, NULL, NULL, NULL },
-    { 551, 1243, 2, 0, 0, NULL, NULL, NULL },
-    { 552, 1245, 2, 0, 0, NULL, NULL, NULL },
-    { 553, 1247, 2, 0, 0, NULL, NULL, NULL },
-    { 554, 1249, 2, 0, 0, NULL, NULL, NULL },
-    { 555, 1251, 2, 0, 0, NULL, NULL, NULL },
-    { 556, 1253, 2, 0, 0, NULL, NULL, NULL },
-    { 557, 1255, 2, 0, 0, NULL, NULL, NULL },
-    { 558, 1257, 2, 0, 0, NULL, NULL, NULL },
-    { 559, 1259, 2, 0, 0, NULL, NULL, NULL },
-    { 560, 1261, 2, 0, 0, NULL, NULL, NULL },
-    { 561, 1263, 2, 0, 0, NULL, NULL, NULL },
-    { 562, 1265, 1, 0, 0, NULL, NULL, NULL },
-    { 563, 1266, 2, 0, 0, NULL, NULL, NULL },
-    { 564, 1268, 2, 0, 0, NULL, NULL, NULL },
-    { 565, 1270, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 549, 1158, 1, 0, 0, NULL, NULL, NULL },
+    { 550, 1159, 2, 0, 0, NULL, NULL, NULL },
+    { 551, 1161, 2, 0, 0, NULL, NULL, NULL },
+    { 552, 1163, 2, 0, 0, NULL, NULL, NULL },
+    { 553, 1165, 2, 0, 0, NULL, NULL, NULL },
+    { 554, 1167, 2, 0, 0, NULL, NULL, NULL },
+    { 555, 1169, 2, 0, 0, NULL, NULL, NULL },
+    { 556, 1171, 2, 0, 0, NULL, NULL, NULL },
+    { 557, 1173, 2, 0, 0, NULL, NULL, NULL },
+    { 558, 1175, 2, 0, 0, NULL, NULL, NULL },
+    { 559, 1177, 2, 0, 0, NULL, NULL, NULL },
+    { 560, 1179, 2, 0, 0, NULL, NULL, NULL },
+    { 561, 1181, 2, 0, 0, NULL, NULL, NULL },
+    { 562, 1183, 1, 0, 0, NULL, NULL, NULL },
+    { 563, 1184, 2, 0, 0, NULL, NULL, NULL },
+    { 564, 1186, 2, 0, 0, NULL, NULL, NULL },
+    { 565, 1188, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/mk1&2.cue\n" },
-    { 566, 1272, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 566, 1190, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/mk3.cue\n" },
-    { 567, 1274, 2, 0, 0, NULL, NULL, NULL },
-    { 568, 1276, 2, 0, 0, NULL, NULL, NULL },
-    { 569, 1278, 1, 0, 0, NULL, NULL, NULL },
-    { 570, 1279, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 567, 1192, 2, 0, 0, NULL, NULL, NULL },
+    { 568, 1194, 2, 0, 0, NULL, NULL, NULL },
+    { 569, 1196, 1, 0, 0, NULL, NULL, NULL },
+    { 570, 1197, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 571, 1282, 2, 0, 0, NULL, NULL, NULL },
-    { 572, 1284, 2, 0, 0, NULL, NULL, NULL },
-    { 573, 1286, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 571, 1199, 2, 0, 0, NULL, NULL, NULL },
+    { 572, 1201, 2, 0, 0, NULL, NULL, NULL },
+    { 573, 1203, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 574, 1289, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 574, 1205, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 575, 1292, 2, 0, 0, NULL, NULL, NULL },
-    { 576, 1294, 2, 0, 0, NULL, NULL, NULL },
-    { 577, 1296, 2, 0, 0, NULL, NULL, NULL },
-    { 578, 1298, 2, 0, 0, NULL, NULL, NULL },
-    { 579, 1300, 2, 0, 0, NULL, NULL, NULL },
-    { 580, 1302, 2, 0, 0, NULL, NULL, NULL },
-    { 581, 1304, 2, 0, 0, NULL, NULL, NULL },
-    { 582, 1306, 2, 0, 0, NULL, NULL, NULL },
-    { 583, 1308, 2, 0, 0, NULL, NULL, NULL },
-    { 584, 1310, 1, 1, 0, NULL, NULL, "[sound]\n"
+    { 575, 1207, 2, 0, 0, NULL, NULL, NULL },
+    { 576, 1209, 2, 0, 0, NULL, NULL, NULL },
+    { 577, 1211, 2, 0, 0, NULL, NULL, NULL },
+    { 578, 1213, 2, 0, 0, NULL, NULL, NULL },
+    { 579, 1215, 2, 0, 0, NULL, NULL, NULL },
+    { 580, 1217, 2, 0, 0, NULL, NULL, NULL },
+    { 581, 1219, 2, 0, 0, NULL, NULL, NULL },
+    { 582, 1221, 2, 0, 0, NULL, NULL, NULL },
+    { 583, 1223, 2, 0, 0, NULL, NULL, NULL },
+    { 584, 1225, 1, 1, 0, NULL, NULL, "[sound]\n"
         "gus = on\n" },
-    { 585, 1312, 2, 0, 0, NULL, NULL, NULL },
-    { 586, 1314, 2, 0, 0, NULL, NULL, NULL },
-    { 587, 1316, 2, 0, 0, NULL, NULL, NULL },
-    { 588, 1318, 2, 0, 0, NULL, NULL, NULL },
-    { 589, 1320, 2, 0, 0, NULL, NULL, NULL },
-    { 590, 1322, 2, 0, 0, NULL, NULL, NULL },
-    { 591, 1324, 2, 0, 0, NULL, NULL, NULL },
-    { 592, 1326, 2, 0, 0, NULL, NULL, NULL },
-    { 593, 1328, 2, 0, 0, NULL, NULL, NULL },
-    { 594, 1330, 2, 0, 0, NULL, NULL, NULL },
-    { 595, 1332, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 585, 1227, 2, 0, 0, NULL, NULL, NULL },
+    { 586, 1229, 2, 0, 0, NULL, NULL, NULL },
+    { 587, 1231, 2, 0, 0, NULL, NULL, NULL },
+    { 588, 1233, 2, 0, 0, NULL, NULL, NULL },
+    { 589, 1235, 2, 0, 0, NULL, NULL, NULL },
+    { 590, 1237, 2, 0, 0, NULL, NULL, NULL },
+    { 591, 1239, 2, 0, 0, NULL, NULL, NULL },
+    { 592, 1241, 2, 0, 0, NULL, NULL, NULL },
+    { 593, 1243, 2, 0, 0, NULL, NULL, NULL },
+    { 594, 1245, 2, 0, 0, NULL, NULL, NULL },
+    { 595, 1247, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 596, 1335, 2, 0, 0, NULL, NULL, NULL },
-    { 597, 1337, 2, 0, 0, NULL, NULL, NULL },
-    { 598, 1339, 2, 0, 0, NULL, NULL, NULL },
-    { 599, 1341, 2, 0, 0, NULL, NULL, NULL },
-    { 600, 1343, 2, 0, 0, NULL, NULL, NULL },
-    { 601, 1345, 2, 0, 0, NULL, NULL, NULL },
-    { 602, 1347, 2, 0, 0, NULL, NULL, NULL },
-    { 603, 1349, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 596, 1249, 2, 0, 0, NULL, NULL, NULL },
+    { 597, 1251, 2, 0, 0, NULL, NULL, NULL },
+    { 598, 1253, 2, 0, 0, NULL, NULL, NULL },
+    { 599, 1255, 2, 0, 0, NULL, NULL, NULL },
+    { 600, 1257, 2, 0, 0, NULL, NULL, NULL },
+    { 601, 1259, 2, 0, 0, NULL, NULL, NULL },
+    { 602, 1261, 2, 0, 0, NULL, NULL, NULL },
+    { 603, 1263, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 604, 1352, 2, 0, 0, NULL, NULL, "[sound]\n"
+    { 604, 1265, 2, 0, 0, NULL, NULL, "[sound]\n"
         "mpu = off\n" },
-    { 605, 1354, 2, 0, 0, NULL, NULL, NULL },
-    { 606, 1356, 2, 0, 0, NULL, NULL, NULL },
-    { 607, 1358, 2, 0, 0, NULL, NULL, NULL },
-    { 608, 1360, 2, 0, 0, NULL, NULL, NULL },
-    { 609, 1362, 2, 0, 0, NULL, NULL, NULL },
-    { 610, 1364, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 605, 1267, 2, 0, 0, NULL, NULL, NULL },
+    { 606, 1269, 2, 0, 0, NULL, NULL, NULL },
+    { 607, 1271, 2, 0, 0, NULL, NULL, NULL },
+    { 608, 1273, 2, 0, 0, NULL, NULL, NULL },
+    { 609, 1275, 2, 0, 0, NULL, NULL, NULL },
+    { 610, 1277, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 611, 1367, 2, 0, 0, NULL, NULL, NULL },
-    { 612, 1369, 2, 0, 0, NULL, NULL, NULL },
-    { 613, 1371, 2, 0, 0, NULL, NULL, NULL },
-    { 614, 1373, 2, 0, 0, NULL, NULL, NULL },
-    { 615, 1375, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 611, 1279, 2, 0, 0, NULL, NULL, NULL },
+    { 612, 1281, 2, 0, 0, NULL, NULL, NULL },
+    { 613, 1283, 2, 0, 0, NULL, NULL, NULL },
+    { 614, 1285, 2, 0, 0, NULL, NULL, NULL },
+    { 615, 1287, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = DATA.DAT\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 616, 1378, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 616, 1289, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 617, 1381, 2, 0, 0, NULL, NULL, NULL },
-    { 618, 1383, 2, 0, 0, NULL, NULL, NULL },
-    { 619, 1385, 2, 0, 0, NULL, NULL, NULL },
-    { 620, 1387, 2, 0, 0, NULL, NULL, NULL },
-    { 621, 1389, 2, 0, 0, NULL, NULL, NULL },
-    { 622, 1391, 2, 0, 0, NULL, NULL, NULL },
-    { 623, 1393, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 617, 1291, 2, 0, 0, NULL, NULL, NULL },
+    { 618, 1293, 2, 0, 0, NULL, NULL, NULL },
+    { 619, 1295, 2, 0, 0, NULL, NULL, NULL },
+    { 620, 1297, 2, 0, 0, NULL, NULL, NULL },
+    { 621, 1299, 2, 0, 0, NULL, NULL, NULL },
+    { 622, 1301, 2, 0, 0, NULL, NULL, NULL },
+    { 623, 1303, 2, 1, 0, NULL, NULL, "[sound]\n"
         "card = sbpro\n" },
-    { 624, 1396, 2, 0, 0, NULL, NULL, NULL },
-    { 625, 1398, 2, 0, 0, NULL, NULL, NULL },
-    { 626, 1400, 2, 0, 0, NULL, NULL, NULL },
-    { 627, 1402, 2, 0, 0, NULL, NULL, NULL },
-    { 628, 1404, 2, 0, 0, NULL, NULL, NULL },
-    { 629, 1406, 2, 0, 0, NULL, NULL, NULL },
-    { 630, 1408, 2, 0, 0, NULL, NULL, NULL },
-    { 631, 1410, 2, 0, 0, NULL, NULL, NULL },
-    { 632, 1412, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 624, 1306, 2, 0, 0, NULL, NULL, NULL },
+    { 625, 1308, 2, 0, 0, NULL, NULL, NULL },
+    { 626, 1310, 2, 0, 0, NULL, NULL, NULL },
+    { 627, 1312, 2, 0, 0, NULL, NULL, NULL },
+    { 628, 1314, 2, 0, 0, NULL, NULL, NULL },
+    { 629, 1316, 2, 0, 0, NULL, NULL, NULL },
+    { 630, 1318, 2, 0, 0, NULL, NULL, NULL },
+    { 631, 1320, 2, 0, 0, NULL, NULL, NULL },
+    { 632, 1322, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = ../cd/Powerslave_DOS_(1996).cue\n" },
-    { 633, 1414, 2, 0, 0, NULL, NULL, NULL },
-    { 634, 1416, 2, 0, 0, NULL, NULL, NULL },
-    { 635, 1418, 2, 0, 0, NULL, NULL, NULL },
-    { 636, 1420, 2, 0, 0, NULL, NULL, NULL },
-    { 637, 1422, 2, 0, 0, NULL, NULL, NULL },
-    { 638, 1424, 2, 0, 0, NULL, NULL, NULL },
-    { 639, 1426, 2, 0, 0, NULL, NULL, NULL },
-    { 640, 1428, 2, 0, 0, NULL, NULL, NULL },
-    { 640, 1430, 2, 0, 0, NULL, NULL, NULL },
-    { 641, 1432, 2, 0, 0, NULL, NULL, NULL },
-    { 642, 1434, 2, 0, 0, NULL, NULL, NULL },
-    { 643, 1436, 1, 0, 0, NULL, NULL, NULL },
-    { 644, 1437, 2, 0, 0, NULL, NULL, NULL },
-    { 645, 1439, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 633, 1324, 2, 0, 0, NULL, NULL, NULL },
+    { 634, 1326, 2, 0, 0, NULL, NULL, NULL },
+    { 635, 1328, 2, 0, 0, NULL, NULL, NULL },
+    { 636, 1330, 2, 0, 0, NULL, NULL, NULL },
+    { 637, 1332, 2, 0, 0, NULL, NULL, NULL },
+    { 638, 1334, 2, 0, 0, NULL, NULL, NULL },
+    { 639, 1336, 2, 0, 0, NULL, NULL, NULL },
+    { 640, 1338, 2, 0, 0, NULL, NULL, NULL },
+    { 640, 1340, 2, 0, 0, NULL, NULL, NULL },
+    { 641, 1342, 2, 0, 0, NULL, NULL, NULL },
+    { 642, 1344, 2, 0, 0, NULL, NULL, NULL },
+    { 643, 1346, 1, 0, 0, NULL, NULL, NULL },
+    { 644, 1347, 2, 0, 0, NULL, NULL, NULL },
+    { 645, 1349, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = GAME.CUE\n" },
-    { 646, 1441, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 646, 1351, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = GAMED.CUE\n" },
-    { 647, 1443, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 647, 1353, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = GAMEA.CUE\n" },
-    { 648, 1445, 2, 0, 0, NULL, NULL, NULL },
-    { 649, 1447, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 648, 1355, 2, 0, 0, NULL, NULL, NULL },
+    { 649, 1357, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = CD/QUARANTINE.cue\n" },
-    { 650, 1449, 2, 0, 0, NULL, NULL, NULL },
-    { 651, 1451, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 650, 1359, 2, 0, 0, NULL, NULL, NULL },
+    { 651, 1361, 2, 1, 0, NULL, NULL, "[sound]\n"
         "midi = gm\n" },
-    { 652, 1454, 2, 0, 0, NULL, NULL, NULL },
-    { 653, 1456, 2, 0, 0, NULL, NULL, NULL },
-    { 654, 1458, 2, 0, 0, NULL, NULL, NULL },
-    { 654, 1460, 2, 0, 0, NULL, NULL, NULL },
-    { 655, 1462, 2, 0, 0, NULL, NULL, NULL },
-    { 656, 1464, 2, 0, 0, NULL, NULL, NULL },
-    { 657, 1466, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 652, 1364, 2, 0, 0, NULL, NULL, NULL },
+    { 653, 1366, 2, 0, 0, NULL, NULL, NULL },
+    { 654, 1368, 2, 0, 0, NULL, NULL, NULL },
+    { 654, 1370, 2, 0, 0, NULL, NULL, NULL },
+    { 655, 1372, 2, 0, 0, NULL, NULL, NULL },
+    { 656, 1374, 2, 0, 0, NULL, NULL, NULL },
+    { 657, 1376, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 658, 1469, 2, 0, 0, NULL, NULL, NULL },
-    { 659, 1471, 2, 0, 0, NULL, NULL, NULL },
-    { 660, 1473, 2, 0, 0, NULL, NULL, NULL },
-    { 661, 1475, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 658, 1378, 2, 0, 0, NULL, NULL, NULL },
+    { 659, 1380, 2, 0, 0, NULL, NULL, NULL },
+    { 660, 1382, 2, 0, 0, NULL, NULL, NULL },
+    { 661, 1384, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 662, 1478, 2, 0, 0, NULL, NULL, NULL },
-    { 663, 1480, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 662, 1386, 2, 0, 0, NULL, NULL, NULL },
+    { 663, 1388, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = GOG.GAME\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 664, 1483, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 664, 1390, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = GAME.GOG\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 665, 1486, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 665, 1392, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/RAYMAN.cue\n" },
-    { 666, 1488, 2, 0, 0, NULL, NULL, NULL },
-    { 667, 1490, 2, 0, 0, NULL, NULL, NULL },
-    { 668, 1492, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 666, 1394, 2, 0, 0, NULL, NULL, NULL },
+    { 667, 1396, 2, 0, 0, NULL, NULL, NULL },
+    { 668, 1398, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = game.ins\n" },
-    { 669, 1494, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 669, 1400, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 670, 1497, 2, 1, 0, NULL, NULL, "[sound]\n"
-        "irq = 7\n" },
-    { 671, 1500, 2, 0, 0, NULL, NULL, NULL },
-    { 672, 1502, 2, 0, 0, NULL, NULL, NULL },
-    { 673, 1504, 2, 0, 0, NULL, NULL, NULL },
-    { 674, 1506, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 670, 1402, 2, 0, 0, NULL, NULL, "[sound]\n"
+        "irq = 5\n" },
+    { 671, 1404, 2, 0, 0, NULL, NULL, NULL },
+    { 672, 1406, 2, 0, 0, NULL, NULL, NULL },
+    { 673, 1408, 2, 0, 0, NULL, NULL, NULL },
+    { 674, 1410, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/REDNECK.cue\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 675, 1509, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 675, 1412, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/RRRAGAIN.cue\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 676, 1512, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 676, 1414, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/REN_V1_0.cue\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 677, 1515, 2, 0, 0, NULL, NULL, NULL },
-    { 678, 1517, 2, 0, 0, NULL, NULL, NULL },
-    { 679, 1519, 2, 0, 0, NULL, NULL, NULL },
-    { 680, 1521, 1, 0, 0, NULL, NULL, NULL },
-    { 681, 1522, 2, 0, 0, NULL, NULL, NULL },
-    { 682, 1524, 2, 0, 0, NULL, NULL, NULL },
-    { 683, 1526, 2, 0, 0, NULL, NULL, NULL },
-    { 684, 1528, 2, 0, 0, NULL, NULL, NULL },
-    { 685, 1530, 2, 0, 0, NULL, NULL, NULL },
-    { 685, 1532, 2, 0, 0, NULL, NULL, NULL },
-    { 686, 1534, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 677, 1416, 2, 0, 0, NULL, NULL, NULL },
+    { 678, 1418, 2, 0, 0, NULL, NULL, NULL },
+    { 679, 1420, 2, 0, 0, NULL, NULL, NULL },
+    { 680, 1422, 1, 0, 0, NULL, NULL, NULL },
+    { 681, 1423, 2, 0, 0, NULL, NULL, NULL },
+    { 682, 1425, 2, 0, 0, NULL, NULL, NULL },
+    { 683, 1427, 2, 0, 0, NULL, NULL, NULL },
+    { 684, 1429, 2, 0, 0, NULL, NULL, NULL },
+    { 685, 1431, 2, 0, 0, NULL, NULL, NULL },
+    { 685, 1433, 2, 0, 0, NULL, NULL, NULL },
+    { 686, 1435, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 687, 1537, 2, 0, 0, NULL, NULL, NULL },
-    { 688, 1539, 2, 0, 0, NULL, NULL, NULL },
-    { 689, 1541, 2, 0, 0, NULL, NULL, NULL },
-    { 690, 1543, 2, 0, 0, NULL, NULL, NULL },
-    { 691, 1545, 2, 0, 0, NULL, NULL, NULL },
-    { 692, 1547, 2, 0, 0, NULL, NULL, NULL },
-    { 693, 1549, 2, 0, 0, NULL, NULL, NULL },
-    { 694, 1551, 2, 0, 0, NULL, NULL, NULL },
-    { 695, 1553, 2, 0, 0, NULL, NULL, NULL },
-    { 696, 1555, 2, 0, 0, NULL, NULL, NULL },
-    { 697, 1557, 2, 0, 0, NULL, NULL, NULL },
-    { 698, 1559, 2, 0, 0, NULL, NULL, NULL },
-    { 699, 1561, 2, 0, 0, NULL, NULL, NULL },
-    { 700, 1563, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 687, 1437, 2, 0, 0, NULL, NULL, NULL },
+    { 688, 1439, 2, 0, 0, NULL, NULL, NULL },
+    { 689, 1441, 2, 0, 0, NULL, NULL, NULL },
+    { 690, 1443, 2, 0, 0, NULL, NULL, NULL },
+    { 691, 1445, 2, 0, 0, NULL, NULL, NULL },
+    { 692, 1447, 2, 0, 0, NULL, NULL, NULL },
+    { 693, 1449, 2, 0, 0, NULL, NULL, NULL },
+    { 694, 1451, 2, 0, 0, NULL, NULL, NULL },
+    { 695, 1453, 2, 0, 0, NULL, NULL, NULL },
+    { 696, 1455, 2, 0, 0, NULL, NULL, NULL },
+    { 697, 1457, 2, 0, 0, NULL, NULL, NULL },
+    { 698, 1459, 2, 0, 0, NULL, NULL, NULL },
+    { 699, 1461, 2, 0, 0, NULL, NULL, NULL },
+    { 700, 1463, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/Scorched.Planet-GP.cue\n" },
-    { 701, 1565, 2, 0, 0, NULL, NULL, NULL },
-    { 702, 1567, 2, 0, 0, NULL, NULL, NULL },
-    { 703, 1569, 2, 0, 0, NULL, NULL, NULL },
-    { 704, 1571, 2, 0, 0, NULL, NULL, NULL },
-    { 705, 1573, 2, 0, 0, NULL, NULL, NULL },
-    { 706, 1575, 2, 0, 0, NULL, NULL, NULL },
-    { 707, 1577, 2, 0, 0, NULL, NULL, NULL },
-    { 708, 1579, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 701, 1465, 2, 0, 0, NULL, NULL, NULL },
+    { 702, 1467, 2, 0, 0, NULL, NULL, NULL },
+    { 703, 1469, 2, 0, 0, NULL, NULL, NULL },
+    { 704, 1471, 2, 0, 0, NULL, NULL, NULL },
+    { 705, 1473, 2, 0, 0, NULL, NULL, NULL },
+    { 706, 1475, 2, 0, 0, NULL, NULL, NULL },
+    { 707, 1477, 2, 0, 0, NULL, NULL, NULL },
+    { 708, 1479, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/swos.cue\n" },
-    { 709, 1581, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 709, 1481, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 710, 1584, 2, 0, 0, NULL, NULL, NULL },
-    { 711, 1586, 2, 0, 0, NULL, NULL, NULL },
-    { 712, 1588, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 710, 1483, 2, 0, 0, NULL, NULL, NULL },
+    { 711, 1485, 2, 0, 0, NULL, NULL, NULL },
+    { 712, 1487, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 713, 1591, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 713, 1489, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 714, 1594, 2, 0, 0, NULL, NULL, NULL },
-    { 715, 1596, 2, 1, 0, "WANTON.DAT>SW.EXE", NULL, "[sound]\n"
+    { 714, 1491, 2, 0, 0, NULL, NULL, NULL },
+    { 715, 1493, 2, 0, 0, "WANTON.DAT>SW.EXE", NULL, "[sound]\n"
         "irq = 7\n" },
-    { 716, 1599, 2, 0, 0, NULL, NULL, NULL },
-    { 717, 1601, 1, 0, 0, NULL, NULL, "[drives]\n"
+    { 716, 1495, 2, 0, 0, NULL, NULL, NULL },
+    { 717, 1497, 1, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = SHADOW.img\n" },
-    { 718, 1602, 2, 0, 0, NULL, NULL, NULL },
-    { 719, 1604, 2, 0, 0, NULL, NULL, NULL },
-    { 720, 1606, 2, 0, 0, NULL, NULL, NULL },
-    { 721, 1608, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 718, 1498, 2, 0, 0, NULL, NULL, NULL },
+    { 719, 1500, 2, 0, 0, NULL, NULL, NULL },
+    { 720, 1502, 2, 0, 0, NULL, NULL, NULL },
+    { 721, 1504, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/SERRATED.cue\n" },
-    { 722, 1610, 2, 0, 0, NULL, NULL, NULL },
-    { 723, 1612, 2, 0, 0, NULL, NULL, NULL },
-    { 724, 1614, 2, 0, 0, NULL, NULL, NULL },
-    { 725, 1616, 2, 0, 0, NULL, NULL, NULL },
-    { 726, 1618, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 722, 1506, 2, 0, 0, NULL, NULL, NULL },
+    { 723, 1508, 2, 0, 0, NULL, NULL, NULL },
+    { 724, 1510, 2, 0, 0, NULL, NULL, NULL },
+    { 725, 1512, 2, 0, 0, NULL, NULL, NULL },
+    { 726, 1514, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = COLONIZE/COLONIZE.DAT\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 727, 1621, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 727, 1516, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/SHCE_V1_31.iso\n" },
-    { 728, 1623, 1, 0, 0, NULL, NULL, NULL },
-    { 729, 1624, 2, 0, 0, NULL, NULL, NULL },
-    { 730, 1626, 2, 0, 0, NULL, NULL, NULL },
-    { 731, 1628, 2, 0, 0, NULL, NULL, NULL },
-    { 732, 1630, 2, 0, 0, NULL, NULL, NULL },
-    { 733, 1632, 2, 0, 0, NULL, NULL, NULL },
-    { 734, 1634, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 728, 1518, 1, 0, 0, NULL, NULL, NULL },
+    { 729, 1519, 2, 0, 0, NULL, NULL, NULL },
+    { 730, 1521, 2, 0, 0, NULL, NULL, NULL },
+    { 731, 1523, 2, 0, 0, NULL, NULL, NULL },
+    { 732, 1525, 2, 0, 0, NULL, NULL, NULL },
+    { 733, 1527, 2, 0, 0, NULL, NULL, NULL },
+    { 734, 1529, 2, 1, 0, NULL, NULL, "[drives]\n"
         "cdrom = SC2000SE.DAT\n"
         "[sound]\n"
         "midi = mt32\n" },
-    { 735, 1637, 2, 0, 0, NULL, NULL, NULL },
-    { 736, 1639, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 735, 1532, 2, 0, 0, NULL, NULL, NULL },
+    { 736, 1534, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 737, 1642, 3, 1, 0, NULL, NULL, "[drives]\n"
+    { 737, 1536, 3, 1, 0, NULL, NULL, "[drives]\n"
         "cdrom = SC2000SE.DAT\n"
         "[sound]\n"
         "midi = mt32\n" },
-    { 738, 1646, 2, 0, 0, NULL, NULL, NULL },
-    { 739, 1648, 2, 0, 0, NULL, NULL, NULL },
-    { 740, 1650, 2, 0, 0, NULL, NULL, NULL },
-    { 741, 1652, 2, 0, 0, NULL, NULL, NULL },
-    { 742, 1654, 2, 0, 0, NULL, NULL, NULL },
-    { 743, 1656, 2, 0, 0, NULL, NULL, NULL },
-    { 744, 1658, 2, 0, 0, NULL, NULL, NULL },
-    { 745, 1660, 2, 0, 0, NULL, NULL, NULL },
-    { 746, 1662, 2, 0, 0, NULL, NULL, NULL },
-    { 747, 1664, 2, 0, 0, NULL, NULL, NULL },
-    { 748, 1666, 2, 0, 0, NULL, NULL, NULL },
-    { 749, 1668, 2, 0, 0, NULL, NULL, NULL },
-    { 750, 1670, 2, 0, 0, NULL, NULL, NULL },
-    { 751, 1672, 2, 0, 0, NULL, NULL, NULL },
-    { 752, 1674, 2, 0, 0, NULL, NULL, NULL },
-    { 753, 1676, 2, 0, 0, NULL, NULL, NULL },
-    { 754, 1678, 2, 0, 0, NULL, NULL, NULL },
-    { 755, 1680, 2, 0, 0, NULL, NULL, NULL },
-    { 756, 1682, 1, 0, 0, NULL, NULL, NULL },
-    { 757, 1683, 2, 0, 0, NULL, NULL, NULL },
-    { 758, 1685, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 738, 1540, 2, 0, 0, NULL, NULL, NULL },
+    { 739, 1542, 2, 0, 0, NULL, NULL, NULL },
+    { 740, 1544, 2, 0, 0, NULL, NULL, NULL },
+    { 741, 1546, 2, 0, 0, NULL, NULL, NULL },
+    { 742, 1548, 2, 0, 0, NULL, NULL, NULL },
+    { 743, 1550, 2, 0, 0, NULL, NULL, NULL },
+    { 744, 1552, 2, 0, 0, NULL, NULL, NULL },
+    { 745, 1554, 2, 0, 0, NULL, NULL, NULL },
+    { 746, 1556, 2, 0, 0, NULL, NULL, NULL },
+    { 747, 1558, 2, 0, 0, NULL, NULL, NULL },
+    { 748, 1560, 2, 0, 0, NULL, NULL, NULL },
+    { 749, 1562, 2, 0, 0, NULL, NULL, NULL },
+    { 750, 1564, 2, 0, 0, NULL, NULL, NULL },
+    { 751, 1566, 2, 0, 0, NULL, NULL, NULL },
+    { 752, 1568, 2, 0, 0, NULL, NULL, NULL },
+    { 753, 1570, 2, 0, 0, NULL, NULL, NULL },
+    { 754, 1572, 2, 0, 0, NULL, NULL, NULL },
+    { 755, 1574, 2, 0, 0, NULL, NULL, NULL },
+    { 756, 1576, 1, 0, 0, NULL, NULL, NULL },
+    { 757, 1577, 2, 0, 0, NULL, NULL, NULL },
+    { 758, 1579, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/Space Hulk.cue\n" },
-    { 759, 1687, 2, 0, 0, NULL, NULL, NULL },
-    { 760, 1689, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 759, 1581, 2, 0, 0, NULL, NULL, NULL },
+    { 760, 1583, 2, 1, 0, NULL, NULL, "[sound]\n"
         "midi = mt32\n" },
-    { 761, 1692, 2, 0, 0, NULL, NULL, NULL },
-    { 762, 1694, 2, 0, 0, NULL, NULL, NULL },
-    { 762, 1696, 2, 0, 0, "SQ2.COM>SIERRA.COM", NULL, NULL },
-    { 763, 1698, 2, 0, 0, NULL, NULL, NULL },
-    { 764, 1700, 2, 0, 0, NULL, NULL, NULL },
-    { 765, 1702, 2, 0, 0, NULL, NULL, NULL },
-    { 766, 1704, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 761, 1586, 2, 0, 0, NULL, NULL, NULL },
+    { 762, 1588, 2, 0, 0, NULL, NULL, NULL },
+    { 762, 1590, 2, 0, 0, "SQ2.COM>SIERRA.COM", NULL, NULL },
+    { 763, 1592, 2, 0, 0, NULL, NULL, NULL },
+    { 764, 1594, 2, 0, 0, NULL, NULL, NULL },
+    { 765, 1596, 2, 0, 0, NULL, NULL, NULL },
+    { 766, 1598, 2, 1, 0, NULL, NULL, "[sound]\n"
         "card = sbpro\n" },
-    { 767, 1707, 2, 0, 0, NULL, NULL, NULL },
-    { 768, 1709, 2, 0, 0, NULL, NULL, NULL },
-    { 769, 1711, 2, 0, 0, NULL, NULL, NULL },
-    { 770, 1713, 2, 0, 0, NULL, NULL, NULL },
-    { 771, 1715, 2, 0, 0, NULL, NULL, NULL },
-    { 772, 1717, 2, 0, 0, NULL, NULL, NULL },
-    { 773, 1719, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 767, 1601, 2, 0, 0, NULL, NULL, NULL },
+    { 768, 1603, 2, 0, 0, NULL, NULL, NULL },
+    { 769, 1605, 2, 0, 0, NULL, NULL, NULL },
+    { 770, 1607, 2, 0, 0, NULL, NULL, NULL },
+    { 771, 1609, 2, 0, 0, NULL, NULL, NULL },
+    { 772, 1611, 2, 0, 0, NULL, NULL, NULL },
+    { 773, 1613, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = ../cd/Spcross.cue\n" },
-    { 774, 1721, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 774, 1615, 2, 1, 0, NULL, NULL, "[sound]\n"
         "card = sbpro2\n"
         "irq = 7\n" },
-    { 775, 1724, 1, 0, 0, NULL, NULL, "[drives]\n"
+    { 775, 1618, 1, 0, 0, NULL, NULL, "[drives]\n"
         "floppy_a = spitfire.img\n" },
-    { 776, 1725, 2, 0, 0, NULL, NULL, NULL },
-    { 777, 1727, 2, 0, 0, NULL, NULL, NULL },
-    { 778, 1729, 2, 0, 0, NULL, NULL, NULL },
-    { 779, 1731, 2, 0, 0, NULL, NULL, NULL },
-    { 779, 1733, 2, 0, 0, NULL, NULL, NULL },
-    { 780, 1735, 2, 0, 0, NULL, NULL, NULL },
-    { 780, 1737, 2, 0, 0, NULL, NULL, NULL },
-    { 781, 1739, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 776, 1619, 2, 0, 0, NULL, NULL, NULL },
+    { 777, 1621, 2, 0, 0, NULL, NULL, NULL },
+    { 778, 1623, 2, 0, 0, NULL, NULL, NULL },
+    { 779, 1625, 2, 0, 0, NULL, NULL, NULL },
+    { 779, 1627, 2, 0, 0, NULL, NULL, NULL },
+    { 780, 1629, 2, 0, 0, NULL, NULL, NULL },
+    { 780, 1631, 2, 0, 0, NULL, NULL, NULL },
+    { 781, 1633, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = GAME.INS\n" },
-    { 782, 1741, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 782, 1635, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = ../../CD/STARGENE.CUE\n" },
-    { 783, 1743, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 783, 1637, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = ../CD/st25.cue\n" },
-    { 784, 1745, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 784, 1639, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = CD/\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 785, 1748, 1, 0, 0, NULL, NULL, NULL },
-    { 786, 1749, 2, 0, 0, NULL, NULL, NULL },
-    { 787, 1751, 2, 0, 0, NULL, NULL, NULL },
-    { 788, 1753, 2, 0, 0, NULL, NULL, NULL },
-    { 789, 1755, 2, 0, 0, NULL, NULL, NULL },
-    { 790, 1757, 2, 0, 0, NULL, NULL, NULL },
-    { 791, 1759, 2, 0, 0, NULL, NULL, NULL },
-    { 792, 1761, 2, 0, 0, NULL, NULL, NULL },
-    { 793, 1763, 2, 0, 0, NULL, NULL, NULL },
-    { 794, 1765, 2, 0, 0, NULL, NULL, NULL },
-    { 795, 1767, 2, 0, 0, NULL, NULL, NULL },
-    { 796, 1769, 1, 0, 0, NULL, NULL, NULL },
-    { 797, 1770, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 785, 1641, 1, 0, 0, NULL, NULL, NULL },
+    { 786, 1642, 2, 0, 0, NULL, NULL, NULL },
+    { 787, 1644, 2, 0, 0, NULL, NULL, NULL },
+    { 788, 1646, 2, 0, 0, NULL, NULL, NULL },
+    { 789, 1648, 2, 0, 0, NULL, NULL, NULL },
+    { 790, 1650, 2, 0, 0, NULL, NULL, NULL },
+    { 791, 1652, 2, 0, 0, NULL, NULL, NULL },
+    { 792, 1654, 2, 0, 0, NULL, NULL, NULL },
+    { 793, 1656, 2, 0, 0, NULL, NULL, NULL },
+    { 794, 1658, 2, 0, 0, NULL, NULL, NULL },
+    { 795, 1660, 2, 0, 0, NULL, NULL, NULL },
+    { 796, 1662, 1, 0, 0, NULL, NULL, NULL },
+    { 797, 1663, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 798, 1773, 2, 0, 0, NULL, NULL, NULL },
-    { 799, 1775, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 798, 1665, 2, 0, 0, NULL, NULL, NULL },
+    { 799, 1667, 2, 1, 0, NULL, NULL, "[sound]\n"
         "midi = gm\n" },
-    { 800, 1778, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 800, 1670, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = game.ins\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 801, 1781, 2, 0, 0, "STARFLT>.", NULL, NULL },
-    { 801, 1783, 2, 0, 0, NULL, NULL, NULL },
-    { 802, 1785, 2, 0, 0, NULL, NULL, NULL },
-    { 803, 1787, 2, 0, 0, NULL, NULL, NULL },
-    { 804, 1789, 2, 0, 0, NULL, NULL, NULL },
-    { 805, 1791, 2, 0, 0, NULL, NULL, NULL },
-    { 806, 1793, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 801, 1672, 2, 0, 0, "STARFLT>.", NULL, NULL },
+    { 801, 1674, 2, 0, 0, NULL, NULL, NULL },
+    { 802, 1676, 2, 0, 0, NULL, NULL, NULL },
+    { 803, 1678, 2, 0, 0, NULL, NULL, NULL },
+    { 804, 1680, 2, 0, 0, NULL, NULL, NULL },
+    { 805, 1682, 2, 0, 0, NULL, NULL, NULL },
+    { 806, 1684, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/Starlord.img\n" },
-    { 807, 1795, 2, 0, 0, NULL, NULL, NULL },
-    { 808, 1797, 2, 0, 0, NULL, NULL, NULL },
-    { 809, 1799, 2, 0, 0, NULL, NULL, NULL },
-    { 810, 1801, 2, 0, 0, NULL, NULL, NULL },
-    { 811, 1803, 2, 0, 0, NULL, NULL, NULL },
-    { 812, 1805, 2, 0, 0, NULL, NULL, NULL },
-    { 813, 1807, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 807, 1686, 2, 0, 0, NULL, NULL, NULL },
+    { 808, 1688, 2, 0, 0, NULL, NULL, NULL },
+    { 809, 1690, 2, 0, 0, NULL, NULL, NULL },
+    { 810, 1692, 2, 0, 0, NULL, NULL, NULL },
+    { 811, 1694, 2, 0, 0, NULL, NULL, NULL },
+    { 812, 1696, 2, 0, 0, NULL, NULL, NULL },
+    { 813, 1698, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/StrikeCommanderEAClassics.cue\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 814, 1810, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 814, 1700, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 815, 1813, 2, 0, 0, NULL, NULL, NULL },
-    { 816, 1815, 2, 0, 0, NULL, NULL, NULL },
-    { 817, 1817, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 815, 1702, 2, 0, 0, NULL, NULL, NULL },
+    { 816, 1704, 2, 0, 0, NULL, NULL, NULL },
+    { 817, 1706, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 818, 1820, 2, 0, 0, NULL, NULL, NULL },
-    { 819, 1822, 2, 0, 0, NULL, NULL, NULL },
-    { 820, 1824, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 818, 1708, 2, 0, 0, NULL, NULL, NULL },
+    { 819, 1710, 2, 0, 0, NULL, NULL, NULL },
+    { 820, 1712, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = ../cd/SU-27 Flanker - Squadron Commanders Edition.iso\n" },
-    { 821, 1826, 2, 0, 0, NULL, NULL, NULL },
-    { 822, 1828, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 821, 1714, 2, 0, 0, NULL, NULL, NULL },
+    { 822, 1716, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 823, 1831, 2, 0, 0, NULL, NULL, NULL },
-    { 824, 1833, 2, 0, 0, NULL, NULL, NULL },
-    { 825, 1835, 2, 0, 0, NULL, NULL, NULL },
-    { 826, 1837, 2, 0, 0, NULL, NULL, NULL },
-    { 827, 1839, 2, 0, 0, NULL, NULL, NULL },
-    { 828, 1841, 2, 0, 0, NULL, NULL, NULL },
-    { 829, 1843, 2, 0, 0, NULL, NULL, NULL },
-    { 830, 1845, 2, 0, 0, NULL, NULL, NULL },
-    { 831, 1847, 2, 0, 0, NULL, NULL, NULL },
-    { 832, 1849, 2, 0, 0, NULL, NULL, NULL },
-    { 833, 1851, 2, 0, 0, NULL, NULL, NULL },
-    { 834, 1853, 2, 0, 0, NULL, NULL, NULL },
-    { 835, 1855, 2, 0, 0, NULL, NULL, NULL },
-    { 836, 1857, 2, 0, 0, NULL, NULL, NULL },
-    { 837, 1859, 2, 0, 0, NULL, NULL, NULL },
-    { 838, 1861, 2, 0, 0, NULL, NULL, NULL },
-    { 839, 1863, 2, 0, 0, NULL, NULL, NULL },
-    { 840, 1865, 2, 0, 0, NULL, NULL, NULL },
-    { 841, 1867, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 823, 1718, 2, 0, 0, NULL, NULL, NULL },
+    { 824, 1720, 2, 0, 0, NULL, NULL, NULL },
+    { 825, 1722, 2, 0, 0, NULL, NULL, NULL },
+    { 826, 1724, 2, 0, 0, NULL, NULL, NULL },
+    { 827, 1726, 2, 0, 0, NULL, NULL, NULL },
+    { 828, 1728, 2, 0, 0, NULL, NULL, NULL },
+    { 829, 1730, 2, 0, 0, NULL, NULL, NULL },
+    { 830, 1732, 2, 0, 0, NULL, NULL, NULL },
+    { 831, 1734, 2, 0, 0, NULL, NULL, NULL },
+    { 832, 1736, 2, 0, 0, NULL, NULL, NULL },
+    { 833, 1738, 2, 0, 0, NULL, NULL, NULL },
+    { 834, 1740, 2, 0, 0, NULL, NULL, NULL },
+    { 835, 1742, 2, 0, 0, NULL, NULL, NULL },
+    { 836, 1744, 2, 0, 0, NULL, NULL, NULL },
+    { 837, 1746, 2, 0, 0, NULL, NULL, NULL },
+    { 838, 1748, 2, 0, 0, NULL, NULL, NULL },
+    { 839, 1750, 2, 0, 0, NULL, NULL, NULL },
+    { 840, 1752, 2, 0, 0, NULL, NULL, NULL },
+    { 841, 1754, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 842, 1870, 2, 0, 0, NULL, NULL, NULL },
-    { 843, 1872, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 842, 1756, 2, 0, 0, NULL, NULL, NULL },
+    { 843, 1758, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 844, 1875, 2, 0, 0, NULL, NULL, NULL },
-    { 845, 1877, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 844, 1760, 2, 0, 0, NULL, NULL, NULL },
+    { 845, 1762, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = SWARS/GAME.INS\n" },
-    { 846, 1879, 2, 0, 0, NULL, NULL, NULL },
-    { 847, 1881, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 846, 1764, 2, 0, 0, NULL, NULL, NULL },
+    { 847, 1766, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = CD/SystemShock.bin\n" },
-    { 848, 1883, 2, 0, 0, NULL, NULL, NULL },
-    { 849, 1885, 2, 0, 0, NULL, NULL, NULL },
-    { 850, 1887, 2, 0, 0, NULL, NULL, NULL },
-    { 851, 1889, 2, 0, 0, NULL, NULL, NULL },
-    { 852, 1891, 2, 0, 0, NULL, NULL, NULL },
-    { 853, 1893, 2, 0, 0, NULL, NULL, NULL },
-    { 854, 1895, 2, 0, 0, NULL, NULL, NULL },
-    { 855, 1897, 1, 0, 0, NULL, NULL, NULL },
-    { 856, 1898, 2, 0, 0, NULL, NULL, NULL },
-    { 856, 1900, 2, 0, 0, NULL, NULL, NULL },
-    { 857, 1902, 2, 0, 0, NULL, NULL, NULL },
-    { 858, 1904, 2, 0, 0, NULL, NULL, NULL },
-    { 859, 1906, 2, 0, 0, NULL, NULL, NULL },
-    { 860, 1908, 2, 0, 0, NULL, NULL, NULL },
-    { 861, 1910, 2, 0, 0, NULL, NULL, NULL },
-    { 862, 1912, 2, 0, 0, NULL, NULL, NULL },
-    { 863, 1914, 2, 0, 0, NULL, NULL, NULL },
-    { 864, 1916, 2, 0, 0, NULL, NULL, NULL },
-    { 865, 1918, 2, 0, 0, NULL, NULL, NULL },
-    { 866, 1920, 2, 0, 0, NULL, NULL, NULL },
-    { 867, 1922, 2, 0, 0, NULL, NULL, NULL },
-    { 868, 1924, 2, 0, 0, NULL, NULL, NULL },
-    { 869, 1926, 2, 0, 0, NULL, NULL, NULL },
-    { 870, 1928, 2, 0, 0, NULL, NULL, NULL },
-    { 871, 1930, 2, 0, 0, NULL, NULL, NULL },
-    { 872, 1932, 2, 0, 0, NULL, NULL, NULL },
-    { 873, 1934, 2, 0, 0, NULL, NULL, NULL },
-    { 874, 1936, 2, 2, 0, NULL, NULL, "[drives]\n"
+    { 848, 1768, 2, 0, 0, NULL, NULL, NULL },
+    { 849, 1770, 2, 0, 0, NULL, NULL, NULL },
+    { 850, 1772, 2, 0, 0, NULL, NULL, NULL },
+    { 851, 1774, 2, 0, 0, NULL, NULL, NULL },
+    { 852, 1776, 2, 0, 0, NULL, NULL, NULL },
+    { 853, 1778, 2, 0, 0, NULL, NULL, NULL },
+    { 854, 1780, 2, 0, 0, NULL, NULL, NULL },
+    { 855, 1782, 1, 0, 0, NULL, NULL, NULL },
+    { 856, 1783, 2, 0, 0, NULL, NULL, NULL },
+    { 856, 1785, 2, 0, 0, NULL, NULL, NULL },
+    { 857, 1787, 2, 0, 0, NULL, NULL, NULL },
+    { 858, 1789, 2, 0, 0, NULL, NULL, NULL },
+    { 859, 1791, 2, 0, 0, NULL, NULL, NULL },
+    { 860, 1793, 2, 0, 0, NULL, NULL, NULL },
+    { 861, 1795, 2, 0, 0, NULL, NULL, NULL },
+    { 862, 1797, 2, 0, 0, NULL, NULL, NULL },
+    { 863, 1799, 2, 0, 0, NULL, NULL, NULL },
+    { 864, 1801, 2, 0, 0, NULL, NULL, NULL },
+    { 865, 1803, 2, 0, 0, NULL, NULL, NULL },
+    { 866, 1805, 2, 0, 0, NULL, NULL, NULL },
+    { 867, 1807, 2, 0, 0, NULL, NULL, NULL },
+    { 868, 1809, 2, 0, 0, NULL, NULL, NULL },
+    { 869, 1811, 2, 0, 0, NULL, NULL, NULL },
+    { 870, 1813, 2, 0, 0, NULL, NULL, NULL },
+    { 871, 1815, 2, 0, 0, NULL, NULL, NULL },
+    { 872, 1817, 2, 0, 0, NULL, NULL, NULL },
+    { 873, 1819, 2, 0, 0, NULL, NULL, "[sound]\n"
+        "irq = 7\n" },
+    { 874, 1821, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = GAME.INS\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 875, 1940, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 875, 1823, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = ./\n" },
-    { 876, 1942, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 876, 1825, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 877, 1945, 1, 0, 0, NULL, NULL, NULL },
-    { 878, 1946, 2, 0, 0, NULL, NULL, NULL },
-    { 879, 1948, 2, 0, 0, NULL, NULL, NULL },
-    { 880, 1950, 2, 0, 0, NULL, NULL, NULL },
-    { 881, 1952, 2, 0, 0, NULL, NULL, NULL },
-    { 882, 1954, 2, 0, 0, NULL, NULL, NULL },
-    { 883, 1956, 2, 0, 0, NULL, NULL, NULL },
-    { 884, 1958, 2, 0, 0, NULL, NULL, NULL },
-    { 885, 1960, 2, 0, 0, NULL, NULL, NULL },
-    { 886, 1962, 2, 0, 0, NULL, NULL, NULL },
-    { 887, 1964, 2, 0, 0, NULL, NULL, NULL },
-    { 888, 1966, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 877, 1827, 1, 0, 0, NULL, NULL, NULL },
+    { 878, 1828, 2, 0, 0, NULL, NULL, NULL },
+    { 879, 1830, 2, 0, 0, NULL, NULL, NULL },
+    { 880, 1832, 2, 0, 0, NULL, NULL, NULL },
+    { 881, 1834, 2, 0, 0, NULL, NULL, NULL },
+    { 882, 1836, 2, 0, 0, NULL, NULL, NULL },
+    { 883, 1838, 2, 0, 0, NULL, NULL, NULL },
+    { 884, 1840, 2, 0, 0, NULL, NULL, NULL },
+    { 885, 1842, 2, 0, 0, NULL, NULL, NULL },
+    { 886, 1844, 2, 0, 0, NULL, NULL, NULL },
+    { 887, 1846, 2, 0, 0, NULL, NULL, NULL },
+    { 888, 1848, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/tim2.cue\n" },
-    { 889, 1968, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 889, 1850, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 890, 1971, 1, 0, 0, NULL, NULL, NULL },
-    { 891, 1972, 2, 0, 0, NULL, NULL, NULL },
-    { 892, 1974, 2, 0, 0, NULL, NULL, NULL },
-    { 893, 1976, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 890, 1852, 1, 0, 0, NULL, NULL, NULL },
+    { 891, 1853, 2, 0, 0, NULL, NULL, NULL },
+    { 892, 1855, 2, 0, 0, NULL, NULL, NULL },
+    { 893, 1857, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/NFS.iso\n" },
-    { 894, 1978, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 894, 1859, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/NFSSE.iso\n" },
-    { 895, 1980, 2, 0, 0, NULL, NULL, NULL },
-    { 896, 1982, 2, 0, 0, NULL, NULL, NULL },
-    { 897, 1984, 2, 0, 0, NULL, NULL, NULL },
-    { 898, 1986, 2, 0, 0, NULL, NULL, NULL },
-    { 899, 1988, 2, 0, 0, NULL, NULL, NULL },
-    { 900, 1990, 2, 0, 0, NULL, NULL, NULL },
-    { 901, 1992, 2, 0, 0, NULL, NULL, NULL },
-    { 902, 1994, 2, 0, 0, NULL, NULL, NULL },
-    { 903, 1996, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 895, 1861, 2, 0, 0, NULL, NULL, NULL },
+    { 896, 1863, 2, 0, 0, NULL, NULL, NULL },
+    { 897, 1865, 2, 0, 0, NULL, NULL, NULL },
+    { 898, 1867, 2, 0, 0, NULL, NULL, NULL },
+    { 899, 1869, 2, 0, 0, NULL, NULL, NULL },
+    { 900, 1871, 2, 0, 0, NULL, NULL, NULL },
+    { 901, 1873, 2, 0, 0, NULL, NULL, NULL },
+    { 902, 1875, 2, 0, 0, NULL, NULL, NULL },
+    { 903, 1877, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = SETTLERS2.ins\n" },
-    { 904, 1998, 2, 0, 0, NULL, NULL, NULL },
-    { 905, 2000, 2, 0, 0, NULL, NULL, NULL },
-    { 906, 2002, 2, 0, 0, NULL, NULL, NULL },
-    { 907, 2004, 2, 0, 0, NULL, NULL, NULL },
-    { 908, 2006, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 904, 1879, 2, 0, 0, NULL, NULL, NULL },
+    { 905, 1881, 2, 0, 0, NULL, NULL, NULL },
+    { 906, 1883, 2, 0, 0, NULL, NULL, NULL },
+    { 907, 1885, 2, 0, 0, NULL, NULL, NULL },
+    { 908, 1887, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = ../../cd/terminator.future_shock.img\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 909, 2009, 2, 0, 0, NULL, NULL, NULL },
-    { 910, 2011, 2, 1, 0, NULL, "GAME/MAIN.EXE 99E19 2E 3E", "[sound]\n"
+    { 909, 1889, 2, 0, 0, NULL, NULL, NULL },
+    { 910, 1891, 2, 0, 0, NULL, "GAME/MAIN.EXE 99E19 2E 3E", "[sound]\n"
         "irq = 7\n" },
-    { 911, 2014, 2, 0, 0, NULL, NULL, NULL },
-    { 912, 2016, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 911, 1893, 2, 0, 0, NULL, NULL, NULL },
+    { 912, 1895, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = game.gog\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 913, 2019, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 913, 1897, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = GAME.DAT\n" },
-    { 914, 2021, 2, 0, 0, NULL, NULL, NULL },
-    { 915, 2023, 2, 1, 1, NULL, NULL, "[drives]\n"
+    { 914, 1899, 2, 0, 0, NULL, NULL, NULL },
+    { 915, 1901, 2, 0, 1, NULL, NULL, "[drives]\n"
         "cdrom = GAME.DAT\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 915, 2027, 2, 1, 1, NULL, NULL, "[drives]\n"
+    { 915, 1904, 2, 0, 1, NULL, NULL, "[drives]\n"
         "cdrom = TOMBENG/\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 916, 2031, 2, 0, 0, NULL, NULL, NULL },
-    { 917, 2033, 2, 0, 0, NULL, NULL, NULL },
-    { 918, 2035, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 916, 1907, 2, 0, 0, NULL, NULL, NULL },
+    { 917, 1909, 2, 0, 0, NULL, NULL, NULL },
+    { 918, 1911, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 919, 2038, 2, 0, 0, NULL, NULL, NULL },
-    { 920, 2040, 2, 0, 0, NULL, NULL, NULL },
-    { 921, 2042, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 919, 1913, 2, 0, 0, NULL, NULL, NULL },
+    { 920, 1915, 2, 0, 0, NULL, NULL, NULL },
+    { 921, 1917, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/cd1.iso, cd/cd2.iso\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 922, 2045, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 922, 1919, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/TORNADO.cue\n" },
-    { 923, 2047, 2, 0, 0, NULL, NULL, NULL },
-    { 924, 2049, 1, 0, 0, NULL, NULL, NULL },
-    { 925, 2050, 2, 0, 0, NULL, NULL, NULL },
-    { 926, 2052, 2, 0, 0, NULL, NULL, NULL },
-    { 927, 2054, 2, 0, 0, NULL, NULL, NULL },
-    { 928, 2056, 2, 0, 0, NULL, NULL, NULL },
-    { 929, 2058, 2, 0, 0, NULL, NULL, NULL },
-    { 930, 2060, 2, 0, 0, NULL, NULL, NULL },
-    { 931, 2062, 2, 0, 0, NULL, NULL, NULL },
-    { 932, 2064, 2, 0, 0, NULL, NULL, NULL },
-    { 933, 2066, 2, 0, 0, NULL, NULL, NULL },
-    { 934, 2068, 2, 0, 0, NULL, NULL, NULL },
-    { 935, 2070, 2, 0, 0, NULL, NULL, NULL },
-    { 936, 2072, 2, 0, 0, NULL, NULL, NULL },
-    { 937, 2074, 2, 0, 0, NULL, NULL, NULL },
-    { 938, 2076, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 923, 1921, 2, 0, 0, NULL, NULL, NULL },
+    { 924, 1923, 1, 0, 0, NULL, NULL, NULL },
+    { 925, 1924, 2, 0, 0, NULL, NULL, NULL },
+    { 926, 1926, 2, 0, 0, NULL, NULL, NULL },
+    { 927, 1928, 2, 0, 0, NULL, NULL, NULL },
+    { 928, 1930, 2, 0, 0, NULL, NULL, NULL },
+    { 929, 1932, 2, 0, 0, NULL, NULL, NULL },
+    { 930, 1934, 2, 0, 0, NULL, NULL, NULL },
+    { 931, 1936, 2, 0, 0, NULL, NULL, NULL },
+    { 932, 1938, 2, 0, 0, NULL, NULL, NULL },
+    { 933, 1940, 2, 0, 0, NULL, NULL, NULL },
+    { 934, 1942, 2, 0, 0, NULL, NULL, NULL },
+    { 935, 1944, 2, 0, 0, NULL, NULL, NULL },
+    { 936, 1946, 2, 0, 0, NULL, NULL, NULL },
+    { 937, 1948, 2, 0, 0, NULL, NULL, NULL },
+    { 938, 1950, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/TB1.cue\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 939, 2079, 2, 0, 0, NULL, NULL, NULL },
-    { 940, 2081, 2, 0, 0, NULL, NULL, NULL },
-    { 941, 2083, 2, 0, 0, NULL, NULL, NULL },
-    { 942, 2085, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 939, 1952, 2, 0, 0, NULL, NULL, NULL },
+    { 940, 1954, 2, 0, 0, NULL, NULL, NULL },
+    { 941, 1956, 2, 0, 0, NULL, NULL, NULL },
+    { 942, 1958, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = CD/UEFA Champs - 97.cue\n" },
-    { 943, 2087, 1, 0, 0, NULL, NULL, NULL },
-    { 944, 2088, 2, 0, 0, NULL, NULL, NULL },
-    { 945, 2090, 2, 1, 0, "__SUPPORT/APP/SERPENT.CFG>SERPENT.CFG", NULL, "[sound]\n"
+    { 943, 1960, 1, 0, 0, NULL, NULL, NULL },
+    { 944, 1961, 2, 0, 0, NULL, NULL, NULL },
+    { 945, 1963, 2, 0, 0, "__SUPPORT/APP/SERPENT.CFG>SERPENT.CFG", NULL, "[sound]\n"
         "irq = 7\n" },
-    { 946, 2093, 2, 1, 0, "__SUPPORT/APP/U7.CFG>U7.CFG", NULL, "[sound]\n"
+    { 946, 1965, 2, 0, 0, "__SUPPORT/APP/U7.CFG>U7.CFG", NULL, "[sound]\n"
         "irq = 7\n" },
-    { 947, 2096, 2, 0, 0, NULL, NULL, NULL },
-    { 948, 2098, 2, 0, 0, NULL, NULL, NULL },
-    { 948, 2100, 2, 0, 0, NULL, NULL, NULL },
-    { 949, 2102, 2, 0, 0, NULL, NULL, NULL },
-    { 950, 2104, 2, 0, 0, NULL, NULL, NULL },
-    { 951, 2106, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 947, 1967, 2, 0, 0, NULL, NULL, NULL },
+    { 948, 1969, 2, 0, 0, NULL, NULL, NULL },
+    { 948, 1971, 2, 0, 0, NULL, NULL, NULL },
+    { 949, 1973, 2, 0, 0, NULL, NULL, NULL },
+    { 950, 1975, 2, 0, 0, NULL, NULL, NULL },
+    { 951, 1977, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 952, 2109, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 952, 1979, 2, 1, 0, NULL, NULL, "[drives]\n"
         "cdrom = GAME.GOG\n"
         "[sound]\n"
         "card = sbpro\n"
         "irq = 7\n" },
-    { 953, 2112, 2, 0, 0, NULL, NULL, NULL },
-    { 954, 2114, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 953, 1982, 2, 0, 0, NULL, NULL, NULL },
+    { 954, 1984, 2, 1, 0, NULL, NULL, "[drives]\n"
         "cdrom = GAME.GOG\n"
         "[sound]\n"
         "card = sbpro\n"
         "irq = 7\n" },
-    { 955, 2117, 2, 0, 0, NULL, NULL, NULL },
-    { 956, 2119, 2, 0, 0, NULL, NULL, NULL },
-    { 957, 2121, 2, 0, 0, NULL, NULL, NULL },
-    { 958, 2123, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 955, 1987, 2, 0, 0, NULL, NULL, NULL },
+    { 956, 1989, 2, 0, 0, NULL, NULL, NULL },
+    { 957, 1991, 2, 0, 0, NULL, NULL, NULL },
+    { 958, 1993, 2, 1, 0, NULL, NULL, "[sound]\n"
         "card = sbpro\n" },
-    { 958, 2126, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 958, 1996, 2, 1, 0, NULL, NULL, "[sound]\n"
         "card = sbpro\n" },
-    { 958, 2129, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 958, 1999, 2, 1, 0, NULL, NULL, "[sound]\n"
         "card = sbpro\n" },
-    { 959, 2132, 2, 0, 0, NULL, NULL, NULL },
-    { 960, 2134, 2, 0, 0, NULL, NULL, NULL },
-    { 961, 2136, 2, 0, 0, NULL, NULL, NULL },
-    { 962, 2138, 2, 0, 0, NULL, NULL, NULL },
-    { 963, 2140, 2, 0, 0, NULL, NULL, NULL },
-    { 964, 2142, 2, 0, 0, NULL, NULL, NULL },
-    { 965, 2144, 2, 0, 0, NULL, NULL, NULL },
-    { 966, 2146, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 959, 2002, 2, 0, 0, NULL, NULL, NULL },
+    { 960, 2004, 2, 0, 0, NULL, NULL, NULL },
+    { 961, 2006, 2, 0, 0, NULL, NULL, NULL },
+    { 962, 2008, 2, 0, 0, NULL, NULL, NULL },
+    { 963, 2010, 2, 0, 0, NULL, NULL, NULL },
+    { 964, 2012, 2, 0, 0, NULL, NULL, NULL },
+    { 965, 2014, 2, 0, 0, NULL, NULL, NULL },
+    { 966, 2016, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 966, 2149, 2, 0, 0, NULL, NULL, NULL },
-    { 967, 2151, 2, 0, 0, NULL, NULL, NULL },
-    { 968, 2153, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 966, 2018, 2, 0, 0, NULL, NULL, NULL },
+    { 967, 2020, 2, 0, 0, NULL, NULL, NULL },
+    { 968, 2022, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = DISC/WAR2.cue\n" },
-    { 969, 2155, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 969, 2024, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = WAR1.CUE\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 970, 2158, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 970, 2026, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 971, 2161, 2, 0, 0, NULL, NULL, NULL },
-    { 972, 2163, 2, 0, 0, NULL, NULL, NULL },
-    { 973, 2165, 2, 0, 0, NULL, NULL, NULL },
-    { 974, 2167, 2, 0, 0, NULL, NULL, NULL },
-    { 975, 2169, 2, 0, 0, NULL, NULL, NULL },
-    { 976, 2171, 2, 0, 0, NULL, NULL, NULL },
-    { 977, 2173, 2, 0, 0, NULL, NULL, NULL },
-    { 978, 2175, 2, 0, 0, NULL, NULL, NULL },
-    { 979, 2177, 2, 0, 0, NULL, NULL, NULL },
-    { 980, 2179, 2, 0, 0, NULL, NULL, NULL },
-    { 981, 2181, 2, 0, 0, NULL, NULL, NULL },
-    { 982, 2183, 2, 0, 0, NULL, NULL, NULL },
-    { 983, 2185, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 971, 2028, 2, 0, 0, NULL, NULL, NULL },
+    { 972, 2030, 2, 0, 0, NULL, NULL, NULL },
+    { 973, 2032, 2, 0, 0, NULL, NULL, NULL },
+    { 974, 2034, 2, 0, 0, NULL, NULL, NULL },
+    { 975, 2036, 2, 0, 0, NULL, NULL, NULL },
+    { 976, 2038, 2, 0, 0, NULL, NULL, NULL },
+    { 977, 2040, 2, 0, 0, NULL, NULL, NULL },
+    { 978, 2042, 2, 0, 0, NULL, NULL, NULL },
+    { 979, 2044, 2, 0, 0, NULL, NULL, NULL },
+    { 980, 2046, 2, 0, 0, NULL, NULL, NULL },
+    { 981, 2048, 2, 0, 0, NULL, NULL, NULL },
+    { 982, 2050, 2, 0, 0, NULL, NULL, NULL },
+    { 983, 2052, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/CARMEN.CUE\n" },
-    { 984, 2187, 2, 0, 0, NULL, NULL, NULL },
-    { 985, 2189, 2, 0, 0, NULL, NULL, NULL },
-    { 986, 2191, 2, 0, 0, NULL, NULL, NULL },
-    { 987, 2193, 2, 0, 0, NULL, NULL, NULL },
-    { 988, 2195, 2, 0, 0, NULL, NULL, NULL },
-    { 989, 2197, 2, 0, 0, NULL, NULL, NULL },
-    { 990, 2199, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 984, 2054, 2, 0, 0, NULL, NULL, NULL },
+    { 985, 2056, 2, 0, 0, NULL, NULL, NULL },
+    { 986, 2058, 2, 0, 0, NULL, NULL, NULL },
+    { 987, 2060, 2, 0, 0, NULL, NULL, NULL },
+    { 988, 2062, 2, 0, 0, NULL, NULL, NULL },
+    { 989, 2064, 2, 0, 0, NULL, NULL, NULL },
+    { 990, 2066, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/original.iso\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 991, 2202, 2, 0, 0, NULL, NULL, NULL },
-    { 991, 2204, 2, 0, 0, NULL, NULL, NULL },
-    { 992, 2206, 2, 0, 0, NULL, NULL, NULL },
-    { 993, 2208, 2, 0, 0, NULL, NULL, NULL },
-    { 994, 2210, 2, 0, 0, NULL, NULL, NULL },
-    { 995, 2212, 2, 0, 0, NULL, NULL, NULL },
-    { 996, 2214, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 991, 2068, 2, 0, 0, NULL, NULL, NULL },
+    { 991, 2070, 2, 0, 0, NULL, NULL, NULL },
+    { 992, 2072, 2, 0, 0, NULL, NULL, NULL },
+    { 993, 2074, 2, 0, 0, NULL, NULL, NULL },
+    { 994, 2076, 2, 0, 0, NULL, NULL, NULL },
+    { 995, 2078, 2, 0, 0, NULL, NULL, NULL },
+    { 996, 2080, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = DATA.DAT\n" },
-    { 997, 2216, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 997, 2082, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = GAME.GOG\n" },
-    { 998, 2218, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 998, 2084, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = GAME.GOG\n" },
-    { 999, 2220, 2, 0, 0, NULL, NULL, NULL },
-    { 1000, 2222, 2, 0, 0, NULL, NULL, NULL },
-    { 1001, 2224, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 999, 2086, 2, 0, 0, NULL, NULL, NULL },
+    { 1000, 2088, 2, 0, 0, NULL, NULL, NULL },
+    { 1001, 2090, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/Wings of Glory.iso\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 1002, 2227, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 1002, 2092, 2, 1, 0, NULL, NULL, "[drives]\n"
         "cdrom = cd/WingStar.cue\n"
         "[sound]\n"
         "card = sbpro2\n"
         "irq = 7\n" },
-    { 1003, 2230, 2, 0, 0, NULL, NULL, NULL },
-    { 1004, 2232, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 1003, 2095, 2, 0, 0, NULL, NULL, NULL },
+    { 1004, 2097, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 1005, 2235, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 1005, 2099, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 1006, 2238, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 1006, 2101, 2, 1, 0, NULL, NULL, "[drives]\n"
         "cdrom = ../../witch2.iso\n"
         "[sound]\n"
         "card = sbpro\n"
         "irq = 7\n" },
-    { 1007, 2241, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 1007, 2104, 2, 1, 0, NULL, NULL, "[drives]\n"
         "cdrom = ../../witch2.iso\n"
         "[sound]\n"
         "card = sbpro\n"
         "irq = 7\n" },
-    { 1008, 2244, 2, 0, 0, NULL, NULL, NULL },
-    { 1009, 2246, 2, 0, 0, NULL, NULL, NULL },
-    { 1010, 2248, 2, 0, 0, NULL, NULL, NULL },
-    { 1011, 2250, 2, 0, 0, NULL, NULL, NULL },
-    { 1012, 2252, 2, 0, 0, NULL, NULL, NULL },
-    { 1013, 2254, 2, 0, 0, NULL, NULL, NULL },
-    { 1014, 2256, 2, 0, 0, NULL, NULL, NULL },
-    { 1015, 2258, 2, 0, 0, NULL, NULL, NULL },
-    { 1016, 2260, 2, 0, 0, NULL, NULL, NULL },
-    { 1017, 2262, 2, 0, 0, NULL, NULL, NULL },
-    { 1018, 2264, 2, 0, 0, NULL, NULL, NULL },
-    { 1019, 2266, 2, 0, 0, NULL, NULL, NULL },
-    { 1020, 2268, 2, 0, 0, NULL, NULL, NULL },
-    { 1021, 2270, 2, 0, 0, NULL, NULL, NULL },
-    { 1022, 2272, 2, 0, 0, NULL, NULL, NULL },
-    { 1023, 2274, 2, 0, 0, NULL, NULL, NULL },
-    { 1024, 2276, 2, 0, 0, NULL, NULL, NULL },
-    { 1025, 2278, 2, 0, 0, NULL, NULL, NULL },
-    { 1026, 2280, 2, 0, 0, NULL, NULL, NULL },
-    { 1027, 2282, 2, 0, 0, NULL, NULL, NULL },
-    { 1028, 2284, 2, 0, 0, NULL, NULL, "[drives]\n"
-        "cdrom = WRF.DAT\n" },
-    { 1029, 2286, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 1008, 2107, 2, 0, 0, NULL, NULL, NULL },
+    { 1009, 2109, 2, 0, 0, NULL, NULL, NULL },
+    { 1010, 2111, 2, 0, 0, NULL, NULL, NULL },
+    { 1011, 2113, 2, 0, 0, NULL, NULL, NULL },
+    { 1012, 2115, 2, 0, 0, NULL, NULL, NULL },
+    { 1013, 2117, 2, 0, 0, NULL, NULL, NULL },
+    { 1014, 2119, 2, 0, 0, NULL, NULL, NULL },
+    { 1015, 2121, 2, 0, 0, NULL, NULL, NULL },
+    { 1016, 2123, 2, 0, 0, NULL, NULL, NULL },
+    { 1017, 2125, 2, 0, 0, NULL, NULL, NULL },
+    { 1018, 2127, 2, 0, 0, NULL, NULL, NULL },
+    { 1019, 2129, 2, 0, 0, NULL, NULL, NULL },
+    { 1020, 2131, 2, 0, 0, NULL, NULL, NULL },
+    { 1021, 2133, 2, 0, 0, NULL, NULL, NULL },
+    { 1022, 2135, 2, 0, 0, NULL, NULL, NULL },
+    { 1023, 2137, 2, 0, 0, NULL, NULL, NULL },
+    { 1024, 2139, 2, 0, 0, NULL, NULL, NULL },
+    { 1025, 2141, 2, 0, 0, NULL, NULL, NULL },
+    { 1026, 2143, 2, 0, 0, NULL, NULL, NULL },
+    { 1027, 2145, 2, 0, 0, NULL, NULL, NULL },
+    { 1028, 2147, 2, 0, 0, NULL, NULL, "[drives]\n"
+        "cdrom = WRF.DAT\n"
+        "[sound]\n"
+        "irq = 7\n" },
+    { 1029, 2149, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = WORMS.DAT\n" },
-    { 1030, 2288, 2, 0, 0, NULL, NULL, "[drives]\n"
+    { 1030, 2151, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = CD/WWF.ISO\n" },
-    { 1031, 2290, 2, 1, 0, NULL, NULL, "[drives]\n"
+    { 1031, 2153, 2, 0, 0, NULL, NULL, "[drives]\n"
         "cdrom = CD/XCOM.cue\n"
         "[sound]\n"
         "irq = 7\n" },
-    { 1032, 2293, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 1032, 2155, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 1033, 2296, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 1033, 2157, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 1034, 2299, 2, 0, 0, NULL, NULL, NULL },
-    { 1035, 2301, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 1034, 2159, 2, 0, 0, NULL, NULL, NULL },
+    { 1035, 2161, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 1036, 2304, 2, 0, 0, NULL, NULL, NULL },
-    { 1037, 2306, 2, 0, 0, NULL, NULL, NULL },
-    { 1038, 2308, 2, 1, 0, NULL, NULL, "[sound]\n"
+    { 1036, 2163, 2, 0, 0, NULL, NULL, NULL },
+    { 1037, 2165, 2, 0, 0, NULL, NULL, NULL },
+    { 1038, 2167, 2, 0, 0, NULL, NULL, "[sound]\n"
         "irq = 7\n" },
-    { 1039, 2311, 2, 0, 0, NULL, NULL, NULL },
-    { 1040, 2313, 2, 0, 0, NULL, NULL, NULL },
-    { 1041, 2315, 2, 0, 0, NULL, NULL, NULL },
-    { 1042, 2317, 2, 0, 0, NULL, NULL, NULL },
-    { 1043, 2319, 2, 0, 0, NULL, NULL, NULL },
-    { 1044, 2321, 2, 0, 0, NULL, NULL, NULL },
-    { 1045, 2323, 2, 0, 0, NULL, NULL, NULL },
-    { 1046, 2325, 2, 0, 0, NULL, NULL, NULL },
-    { 1047, 2327, 2, 0, 0, NULL, NULL, NULL },
-    { 1048, 2329, 2, 0, 0, NULL, NULL, NULL },
-    { 1049, 2331, 2, 0, 0, NULL, NULL, NULL },
-    { 1050, 2333, 2, 0, 0, NULL, NULL, NULL },
-    { 1051, 2335, 2, 0, 0, NULL, NULL, NULL },
-    { 1052, 2337, 2, 0, 0, NULL, NULL, NULL },
-    { 1053, 2339, 2, 0, 0, NULL, NULL, NULL },
-    { 1054, 2341, 2, 0, 0, NULL, NULL, NULL },
-    { 1055, 2343, 2, 0, 0, NULL, NULL, NULL },
-    { 1056, 2345, 2, 0, 0, NULL, NULL, NULL },
+    { 1039, 2169, 2, 0, 0, NULL, NULL, NULL },
+    { 1040, 2171, 2, 0, 0, NULL, NULL, NULL },
+    { 1041, 2173, 2, 0, 0, NULL, NULL, NULL },
+    { 1042, 2175, 2, 0, 0, NULL, NULL, NULL },
+    { 1043, 2177, 2, 0, 0, NULL, NULL, NULL },
+    { 1044, 2179, 2, 0, 0, NULL, NULL, NULL },
+    { 1045, 2181, 2, 0, 0, NULL, NULL, NULL },
+    { 1046, 2183, 2, 0, 0, NULL, NULL, NULL },
+    { 1047, 2185, 2, 0, 0, NULL, NULL, NULL },
+    { 1048, 2187, 2, 0, 0, NULL, NULL, NULL },
+    { 1049, 2189, 2, 0, 0, NULL, NULL, NULL },
+    { 1050, 2191, 2, 0, 0, NULL, NULL, NULL },
+    { 1051, 2193, 2, 0, 0, NULL, NULL, NULL },
+    { 1052, 2195, 2, 0, 0, NULL, NULL, NULL },
+    { 1053, 2197, 2, 0, 0, NULL, NULL, NULL },
+    { 1054, 2199, 2, 0, 0, NULL, NULL, NULL },
+    { 1055, 2201, 2, 0, 0, NULL, NULL, NULL },
+    { 1056, 2203, 2, 0, 0, NULL, NULL, NULL },
 };
 
 const int k_game_database_release_count = 1101;
@@ -14981,7 +14991,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 320904, 0x93E3FF53, "ART/HELP.SPE" },
     { 20183, 0xA6048377, "DYNAMIX/AODCD/AODCD.EXE" },
     { 1474560, 0x5D9C40AA, "EXP/AOTD-EXP.IMA" },
-    { 638, 0x8586F5A9, "DYNAMIX/AODCD/RESOURCE.CFG" },
     { 965, 0x2FEE59C6, "GCD.COM" },
     { 2379256, 0xACE56708, "SHELL1.DYN" },
     { 1245889, 0x7CADF7C6, "AC_MAIN.EXE" },
@@ -14994,19 +15003,16 @@ const GDOX_DB_File k_game_database_files[] =
     { 154723, 0x5EF58360, "B5.DAT" },
     { 1097715, 0x88766EE4, "ALIFEDOS.EXE" },
     { 1720594, 0xC53D91EC, "IMUSE.EXE" },
-    { 354, 0x81C9FA06, "IMUSE.INI" },
     { 127588, 0x3F202537, "DOG.EXE" },
     { 1227764, 0x5DF4D7CC, "_DOG_B" },
     { 73029, 0x2DEA1BD2, "AR.EXE" },
     { 26140, 0x801A72D7, "TTLCHR.DTX" },
     { 534093, 0xC6BBF84D, "GENIER.EXE" },
     { 24273, 0x8A5F778F, "GM2.BNK" },
-    { 59, 0x3A3A60E9, "SOUND.CFG" },
     { 19342, 0x81DADB5E, "ALBION.EXE" },
     { 1109655, 0x05F36E83, "MAIN.EXE" },
     { 183351, 0x66A87964, "ALIEN.EXE" },
     { 64768, 0xF03A5A0E, "LBMS/TAA.256" },
-    { 103, 0x5F5DBB63, "SETUP.DAT" },
     { 302251, 0x68E2A70D, "TA.EXE" },
     { 2267004, 0x01E2DDC7, "TA.EPF" },
     { 302259, 0x57698016, "TA.EXE" },
@@ -15015,7 +15021,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 905741, 0xF587661F, "TA.EPF" },
     { 289565, 0x101D943E, "ACABAL.EXE" },
     { 307840, 0x5047BA8C, "DEMO.ACG" },
-    { 454, 0xB3EE919E, "ACABAL.CFG" },
     { 1048773, 0x99DF5F0D, "RAMPAGE.EXE" },
     { 3238826, 0xB95853AF, "MAPS.CMP" },
     { 131271, 0x1F354202, "ALIEN.EXE" },
@@ -15027,10 +15032,8 @@ const GDOX_DB_File k_game_database_files[] =
     { 961234, 0x5A1BD139, "INDARK/LISTSAMP.PAK" },
     { 75063, 0x05EFC6C9, "INDARK2/AITD2.EXE" },
     { 3646931, 0x20C4744A, "INDARK2/LISTSAMP.PAK" },
-    { 88, 0xA0021529, "INDARK2/INDARK2.CFG" },
     { 212448, 0xF4D6A5AF, "INDARK3/AITD3.EXE" },
     { 3016766, 0xC5D95C20, "INDARK3/AN51.PAK" },
-    { 88, 0xF38E180D, "INDARK3/INDARK3.CFG" },
     { 366912, 0x89017192, "AMAZON.EXE" },
     { 181185, 0xF02BF5F5, "AMAZON2.RES" },
     { 3488, 0x329A3594, "AMBERSTA.EXE" },
@@ -15044,7 +15047,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 56854, 0xAAA8FBFB, "ANTADV.EXE" },
     { 609117, 0x330147DD, "ANVIL.EXE" },
     { 2429047, 0xAF3D4FED, "DATA/RES.005" },
-    { 255, 0xFEBC2841, "HMISET.CFG" },
     { 1073041, 0x70299134, "APACHE.EXE" },
     { 4143949, 0x86072783, "SOUND/MAXIMAL.BLK" },
     { 7153, 0x183A5EAB, "APACHE.EXE" },
@@ -15098,15 +15100,12 @@ const GDOX_DB_File k_game_database_files[] =
     { 82008, 0x7A4A7631, "OBJECTS.DTA" },
     { 1205706, 0xB460F8A3, "TSD/TSD.EXE" },
     { 560888, 0xA0F5F7C5, "TSD/FATMAN.SBK" },
-    { 227, 0x50A861B1, "TSD/HMISET.CFG" },
     { 136219, 0x2A81C603, "CDCHESS.EXE" },
     { 5651, 0xD152DFBF, "ALGDIG.ADV" },
-    { 16, 0x07AEFC99, "INTRPLAY.CFG" },
     { 10064, 0x64F841A9, "BI.EXE" },
     { 24034, 0xBD0B942F, "MENU.IFF" },
     { 503008, 0x755B51EC, "BATTLE2.EXE" },
     { 63508, 0x5740F950, "LIB/UNIT000.LIB" },
-    { 88, 0x5DDED2A4, "SNDSTUP.DAT" },
     { 148055, 0x82B1804E, "BH.EXE" },
     { 71906, 0x4C68BA8A, "SCREENS/ALL.PAC" },
     { 1228254, 0xF688E31D, "GAME.EXE" },
@@ -15141,7 +15140,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 412364, 0xA3303AA3, "EGAGRAPH.BM3" },
     { 1123344, 0x0A581B6A, "BIOFORGE.EXE" },
     { 1109725, 0x7E69AC5E, "ROOMS/BTL3.CAM" },
-    { 657, 0x675C01B7, "INSTALL.OPT" },
     { 91536, 0xFD4D6528, "BTHORNE.EXE" },
     { 4325376, 0xDE532DAA, "DATA.DAT" },
     { 139809, 0x23DA7B5A, "BS_AOG.EXE" },
@@ -15154,10 +15152,8 @@ const GDOX_DB_File k_game_database_files[] =
     { 76110, 0xB9385573, "BL2.OVL" },
     { 1280559, 0x1E97A686, "BLOOD.EXE" },
     { 616716, 0xCA0E940D, "SETMAIN.EXE" },
-    { 5900, 0x24298924, "BLOOD.CFG" },
     { 1442103, 0x03D22085, "BLOOD.EXE" },
     { 8197521, 0x18F8CDF2, "BLOOD.RFF" },
-    { 5900, 0x24298924, "BLOOD.CFG" },
     { 1557463, 0x01E3CC1A, "3DFX.EXE" },
     { 1442615, 0x76B5C5C3, "BLOOD.EXE" },
     { 920919, 0x8A8ACF85, "MAPEDIT.EXE" },
@@ -15184,7 +15180,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 106240, 0x9B1F40D3, "BRUCELEE.EXE" },
     { 737203, 0xAA766B39, "BRUTAL.EXE" },
     { 261092, 0x009A57F6, "HMIDRV.386" },
-    { 12, 0xD4F43715, "RESOURCE.CFG" },
     { 18944, 0x80DC9886, "BUBBLE.EXE" },
     { 102957, 0xC8386161, "SPRITES.ECF" },
     { 309569, 0x9B1B78D8, "BUBBA.EXE" },
@@ -15336,7 +15331,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 59859, 0x1A30D28A, "IOPSSG01.BUF" },
     { 1012, 0x087639A3, "SPOT.EXE" },
     { 68976, 0x7BCF9F3E, "ZX.BUM" },
-    { 12, 0xE0797B7E, "SET.DAT" },
     { 156604, 0xA05A31C4, "MOAG.EXE" },
     { 36316, 0x18996FAB, "BNK835.BNK" },
     { 140164, 0x2A2FFCD3, "MOAG.EXE" },
@@ -15410,13 +15404,12 @@ const GDOX_DB_File k_game_database_files[] =
     { 326088, 0x345527CA, "BDATA.GLB" },
     { 1172219, 0x6DCF1C66, "DARK.EXE" },
     { 585827, 0x541CB4C9, "IMUSE.EXE" },
-    { 722, 0x031263FD, "IMUSE.INI" },
+    { 611408, 0x29E8592C, "DSUN.EXE" },
+    { 3088376, 0x5C523776, "CINE.GFF" },
+    { 486, 0x5CA4DCCF, "CD/DARKSUN.MDS" },
     { 611408, 0x29E8592C, "DSUN.EXE" },
     { 3088376, 0x5C523776, "CINE.GFF" },
     { 59, 0xA949480C, "SOUND.CFG" },
-    { 611408, 0x29E8592C, "DSUN.EXE" },
-    { 3088376, 0x5C523776, "CINE.GFF" },
-    { 59, 0x56C3C2CA, "SOUND.CFG" },
     { 634416, 0x192FFE45, "DSUN.EXE" },
     { 204593, 0x05F385EA, "SOUND_DS.EXE" },
     { 59, 0x5F202105, "SOUND.CFG" },
@@ -15448,14 +15441,12 @@ const GDOX_DB_File k_game_database_files[] =
     { 696056, 0x2F0494F2, "GRAPHICS.DAT" },
     { 270, 0x2003EF88, "DELTAV_C/PATCH.COM" },
     { 75, 0xA041AF4E, "CD/DELTAV.CUE" },
-    { 116, 0x11EA7C4B, "DELTAV_C/DELTAV.BAT" },
     { 6036, 0xAB347B46, "DEMON.EXE" },
     { 173380, 0xBBFFC2FD, "DEMON.INT" },
     { 1132633, 0xAB5B070F, "DESCENTR.EXE" },
     { 12314, 0x4B3121EB, "PCXVIEW.EXE" },
     { 1507821, 0x183F70F3, "DESCENT2.EXE" },
     { 20028, 0x388AAA5D, "PCXVIEW.EXE" },
-    { 390, 0xD298FB65, "DESCENT.CFG" },
     { 1374737, 0x62D4975C, "D2_3DFX.EXE" },
     { 1101785, 0xEA12C8B9, "DESCENTR.EXE" },
     { 12314, 0x4B3121EB, "PCXVIEW.EXE" },
@@ -15469,7 +15460,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 57856, 0xFFA106AD, "DIGGER.COM" },
     { 268480, 0x262BE580, "DINOPARK.EXE" },
     { 679558, 0x06D1ADF3, "PENS.PIC" },
-    { 20, 0x2D1D9C8E, "DINO.CFG" },
     { 413723, 0x32D6FF5F, "DWB.EXE" },
     { 781656, 0xF8DF863D, "DW.GRA" },
     { 156024, 0xF05135F0, "ALADDIN.EXE" },
@@ -15482,22 +15472,17 @@ const GDOX_DB_File k_game_database_files[] =
     { 2051884, 0x0E14DAD8, "FPG/STAGE.FPG" },
     { 715493, 0xB5CEB8AC, "DOOM.EXE" },
     { 12408292, 0xBF0EAAC0, "DOOM.WAD" },
-    { 819, 0x975B1C1F, "DEFAULT.CFG" },
     { 709905, 0xBE91C727, "DOOM2/DOOM2.EXE" },
     { 14604584, 0xEC8725DB, "DOOM2/DOOM2.WAD" },
     { 715493, 0xB5CEB8AC, "DOOM.EXE" },
-    { 819, 0x975B1C1F, "DEFAULT.CFG" },
     { 146590, 0xB6A6F22D, "MASTER/DMLOAD.EXE" },
     { 351712, 0xC385F0BC, "MASTER/WADS/MINOS.WAD" },
-    { 853, 0x952691D4, "DOOM2/DEFAULT.CFG" },
     { 709905, 0xBE91C727, "DOOM2.EXE" },
     { 20257, 0x64EA3378, "SERSETUP.EXE" },
     { 34815, 0x08F3CBC5, "DM.EXE" },
-    { 853, 0x952691D4, "DOOM2/DEFAULT.CFG" },
     { 709905, 0xBE91C727, "DOOM2.EXE" },
     { 20257, 0x64EA3378, "SERSETUP.EXE" },
     { 33640, 0x8472E258, "DM.EXE" },
-    { 770, 0x2C93856D, "DEFAULT.CFG" },
     { 709905, 0xBE91C727, "DOOM2.EXE" },
     { 20257, 0x64EA3378, "SERSETUP.EXE" },
     { 45745, 0x0025FE95, "SETUP.EXE" },
@@ -15505,7 +15490,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 14604584, 0xEC8725DB, "DOOM2.WAD" },
     { 709905, 0xC8A600AF, "DOOM.EXE" },
     { 65021, 0xFFA4A9AF, "DWANGO.EXE" },
-    { 770, 0x143248B2, "DEFAULT.CFG" },
     { 709905, 0xBE91C727, "DOOM.EXE" },
     { 11159840, 0x723E60F9, "DOOM.WAD" },
     { 709905, 0xBE91C727, "DOOM.EXE" },
@@ -15516,7 +15500,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 30184, 0x946FC53E, "PLAYER.CPV" },
     { 1887321, 0x0AC5BD49, "TALES.EXE" },
     { 610662512, 0x21FFAFB4, "DRAGON1" },
-    { 254, 0x9893C511, "HMI.CFG" },
     { 55217, 0x1319F23E, "DRAGON.COM" },
     { 352430, 0x985CFBAB, "DATA2" },
     { 151686, 0xE80CF0E6, "DRAGON.EXE" },
@@ -15525,7 +15508,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 38784, 0xD5FF6013, "WTILES.DAT" },
     { 145743, 0xF9DD7737, "DRAGON/MAINMENU.EXE" },
     { 553068, 0x482BFF93, "DRAGON/SPHERE.EXE" },
-    { 52, 0x979DFCE3, "DRAGON/CONFIG.DRA" },
     { 9407, 0x075BA9D1, "DS/DSTRIKE.EXE" },
     { 43125, 0x6AC375F5, "DS/BRIEFD.CMP" },
     { 54688, 0xC81FDF89, "DN1.EXE" },
@@ -15536,7 +15518,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 32000, 0x2F078DF9, "END.DN3" },
     { 1179131, 0x1B50472D, "DUKE3D.EXE" },
     { 576639, 0x5288F18F, "SETMAIN.EXE" },
-    { 5308, 0x51B309A1, "DUKE3D.CFG" },
     { 1178963, 0xB1757729, "DUKE3D.EXE" },
     { 95177, 0xC927E301, "SETMAIN.EXE" },
     { 793989, 0xC348D9DD, "SETMAIN.EXE" },
@@ -15565,12 +15546,10 @@ const GDOX_DB_File k_game_database_files[] =
     { 44720, 0xC3371160, "EO0.G" },
     { 747537, 0x0CF166F5, "EWJ1.EXE" },
     { 202928, 0x3EEB4F80, "SETUP.EXE" },
-    { 24, 0x41692E4D, "SOUND.CFG" },
     { 66577, 0x12317247, "ECHELON.EXE" },
     { 48282, 0x21D46C6B, "DISK1/MUSIC1.RSH" },
     { 280741, 0xFDF7DA5C, "ECST8MEG.EXE" },
     { 49152, 0x53A8AB1E, "SHADEMAP.DAT" },
-    { 32, 0xF86C859C, "E_CONFIG" },
     { 117248, 0x6FE78770, "EISMANN.EXE" },
     { 2605069, 0x7783E900, "EISMANN.DAT" },
     { 17898, 0x40A28052, "EF2000V2/EF2000.EXE" },
@@ -15588,10 +15567,8 @@ const GDOX_DB_File k_game_database_files[] =
     { 117266, 0x521CF0D8, "LEVEL1/MAP.PC" },
     { 37461, 0xC77C963A, "PINBALL.EXE" },
     { 178082, 0xB5E2027F, "SONG3.PSM" },
-    { 38, 0x1694DA40, "SOUNDCRD.INF" },
     { 308224, 0x97363F2C, "ROMWARE/KATALOG.EXE" },
     { 9789, 0xF89BA3C7, "EPIC/MDRV004R.MUS" },
-    { 38, 0x1694DA40, "EPIC/SOUNDCRD.INF" },
     { 11441, 0x827E8E67, "ERIC.EXE" },
     { 1457648, 0xDF103F9D, "ERIC_I23.LEG" },
     { 76352, 0xE45205B6, "FOOTBALL.EXE" },
@@ -15602,15 +15579,12 @@ const GDOX_DB_File k_game_database_files[] =
     { 1753104, 0xAAC43B8A, "EYE.PAK" },
     { 333296, 0xF0D50E98, "START.EXE" },
     { 41549, 0x7F1B159F, "DUNG.VCN" },
-    { 6, 0x96F18529, "EOSPREFS.DAT" },
     { 333328, 0x8F6B81BD, "START.EXE" },
     { 41549, 0x7F1B159F, "DUNG.VCN" },
     { 333328, 0xD3A4D75F, "START.EXE" },
     { 41549, 0x7F1B159F, "DUNG.VCN" },
-    { 6, 0x96F18529, "EOSPREFS.DAT" },
     { 52857, 0x0385B6AF, "AESOP.EXE" },
     { 160629, 0xBA184E61, "INTERP.EXE" },
-    { 59, 0x9C5E4EDE, "SOUND.CFG" },
     { 1722, 0xC780AD2F, "F117.COM" },
     { 114160, 0xC0F3B7F1, "TITLE-3A.PAN" },
     { 1576, 0x50A3140C, "F19.COM" },
@@ -15623,10 +15597,8 @@ const GDOX_DB_File k_game_database_files[] =
     { 737280, 0xA22616ED, "FLOPPY/EGA.IMG" },
     { 2704, 0x1E2D6FC8, "F15CD/F15.EXE" },
     { 2792652, 0x0ECB4551, "F15CD/RAP.SPR" },
-    { 100, 0x54C98B6B, "F15CD/CONFIG.F15" },
     { 661089, 0xBD82AF78, "F22/F22.EXE" },
     { 468, 0x15789F0C, "F22/JOYPORT.DRV" },
-    { 271, 0xF4C76D19, "F22/SETUP.CFG" },
     { 1498058, 0xBAD93C1B, "FALLOUT.EXE" },
     { 261425, 0xF6D116A3, "HMIDRV.386" },
     { 1498090, 0x40DA952D, "FALLOUT.EXE" },
@@ -15646,25 +15618,20 @@ const GDOX_DB_File k_game_database_files[] =
     { 883929, 0xDA2EE9AC, "GRAPHICS/PTRAIT.SPR" },
     { 816980, 0x2D5602DB, "FIFA/FIFA.EXE" },
     { 890703, 0xA28C1B99, "FIFA/GFX/FIELD.PCX" },
-    { 48, 0x17B0C2B5, "FIFA/SB16/FIFA.CFG" },
     { 1526315, 0x3B8C3BE9, "FIFA96/FIFA96.EXE" },
     { 132502, 0x343D34BF, "FIFA96/FEDATA/PCCD.POG" },
     { 10086, 0x004618AF, "ASSAULT.COM" },
     { 77336, 0x2B51E662, "BIV.EXE" },
     { 722629, 0x12EE2811, "PLUTONIA/FINAL.EXE" },
     { 17420824, 0x48D1453C, "PLUTONIA/PLUTONIA.WAD" },
-    { 819, 0x975B1C1F, "DEFAULT.CFG" },
     { 722629, 0x503D9154, "DOOM2.EXE" },
     { 18240172, 0x15CD1448, "PLUTONIA.WAD" },
-    { 770, 0x206F2753, "PLUTONIA/DEFAULT.CFG" },
     { 722629, 0x12EE2811, "DOOM2.EXE" },
     { 17420824, 0x48D1453C, "PLUTONIA.WAD" },
     { 722629, 0x12EE2811, "TNT/FINAL.EXE" },
     { 18195736, 0x903DCC27, "TNT/TNT.WAD" },
-    { 819, 0x975B1C1F, "DEFAULT.CFG" },
     { 722629, 0x503D9154, "DOOM2.EXE" },
     { 18654796, 0xD4BB05C0, "TNT.WAD" },
-    { 817, 0x204C2F2C, "TNT/DEFAULT.CFG" },
     { 722629, 0x12EE2811, "DOOM2.EXE" },
     { 18195736, 0x903DCC27, "TNT.WAD" },
     { 1021763, 0x3888EBC8, "FIRE.EXE" },
@@ -15674,7 +15641,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 881832, 0x07BA1051, "DATA/LEVEL1.MAP" },
     { 22795, 0x34D5700F, "FB/READ.ME" },
     { 57256, 0x6C039689, "FB/INSTALL.EXE" },
-    { 137, 0x37C84A6E, "FB/SB16/FB.CFG" },
     { 3114, 0x506DF186, "F14.COM" },
     { 2916622, 0x04F47348, "OPEN.FLC" },
     { 14, 0xBB0D729F, "CONFIG.SND" },
@@ -15690,10 +15656,8 @@ const GDOX_DB_File k_game_database_files[] =
     { 290656, 0x09E48BF7, "DISK2/PICC.TLB" },
     { 64419, 0xC63FD433, "F1.EXE" },
     { 612488, 0x34279DC0, "SPRIT.IMG" },
-    { 74, 0x8568167F, "F1.CFG" },
     { 1612039, 0xA5C40D57, "FRAGILE.EXE" },
     { 261425, 0xF6D116A3, "HMIDRV.386" },
-    { 546, 0xCFD7A75E, "CONFIG.INI" },
     { 5816, 0x356FED16, "RESOURCE.MAP" },
     { 4123462, 0xCD21FEAD, "RESOURCE.AUD" },
     { 15527, 0x1471196C, "GATE.EXE" },
@@ -15706,18 +15670,14 @@ const GDOX_DB_File k_game_database_files[] =
     { 1351205, 0x217E1FA8, "INTRO.DAT" },
     { 584450, 0xB3E3F689, "SIERRAW.EXE" },
     { 692384, 0x30EE0B69, "SIERRA.EXE" },
-    { 345, 0xB021F78C, "RESOURCE.CFG" },
     { 31824, 0x9DC517D5, "GAME.EXE" },
     { 123368, 0xA32990B5, "GALACTA1.DAT" },
     { 85398, 0x8CF4C99C, "GX1.EXE" },
     { 1229697, 0xC108EB60, "FILE0001.GLB" },
-    { 10, 0x0EEA1B5E, "SETUP" },
     { 429856, 0xFE2893BA, "PAC.EXE" },
     { 112000, 0x5A52DB1B, "CARRIER.BIN" },
-    { 50, 0x542B3DA2, "SOUND.CFG" },
     { 401401, 0x75C5497F, "WIR2.EXE" },
     { 83373, 0xD78210F3, "COVER.PCX" },
-    { 59, 0xAE85B94A, "SOUND.CFG" },
     { 36603, 0xC59F7A55, "GAME.EXE" },
     { 347622, 0xF4B8AA0D, "GAME.OVR" },
     { 83975, 0xCF169FEE, "GATO1.EXE" },
@@ -15735,7 +15695,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 111063, 0xE985EE3E, "EGAFONTS.BQN" },
     { 58360, 0xDFEBB006, "GIANA.EXE" },
     { 64474, 0xEEF4080C, "GIANA02.VOL" },
-    { 14, 0x30211B14, "GIANA.CFG" },
     { 11681, 0x628D35A3, "CONQUEST.EXE" },
     { 92042, 0x9ADA6021, "RANDEVNT.CAT" },
     { 627360, 0x20F1CBDE, "GLOBAL.EXE" },
@@ -15748,7 +15707,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 29434, 0x902FE6BB, "GORILLA.BAS" },
     { 1852787, 0x12E3817A, "GP2/SOUND/SAMPLE.CAT" },
     { 42366, 0xE4F5F3A8, "GP2/SETUP.EXE" },
-    { 14, 0xC0A8D3F0, "GP2/SOUND/SOUND.CFG" },
     { 1106, 0xEC6C4C9D, "GP.EXE" },
     { 30910, 0xDEC2A17B, "CARSEL.PES" },
     { 174899, 0x8815B80F, "GPU.EXE" },
@@ -15758,10 +15716,8 @@ const GDOX_DB_File k_game_database_files[] =
     { 1994131, 0x19AE55F0, "GTADOS/GTAFX.EXE" },
     { 596832, 0x68EE7D14, "GNBNA386.EXE" },
     { 1747625, 0xC5D8988E, "PCX.LIB" },
-    { 50, 0xFB6FAFE5, "SOUND.CFG" },
     { 977383, 0x9DAA6EE8, "GNBG.EXE" },
     { 513624, 0x3ABB9215, "DATA/3DSHIPS.SHP" },
-    { 59, 0x081C1404, "SOUND.CFG" },
     { 141333, 0xAB88A3F4, "GB.EXE" },
     { 357395, 0x00C6CF3B, "DATAB.DAT" },
     { 3316, 0x5B051922, "GUNSHIP/GS/RUNGS.COM" },
@@ -15771,14 +15727,12 @@ const GDOX_DB_File k_game_database_files[] =
     { 38, 0x78DE724E, "MPS/GS2000CD/SETUP.DAT" },
     { 11744, 0x40265473, "HARRY.EXE" },
     { 3987844, 0xA2B110EF, "HARRY.-0" },
-    { 50, 0x524F4AB7, "HARRY.CFG" },
     { 51788, 0x74AD1871, "HARD.EXE" },
     { 21789, 0xD5FC0AFF, "FILES/LOADING.VPX" },
     { 1444432, 0xB45DD2A7, "HARDBALL.EXE" },
     { 1443028, 0xB052E828, "HARDBALL.EX_" },
     { 1895058, 0xED4F82EB, "HARPOON2.EXE" },
     { 3919312, 0x08AD6B9A, "EXPERT/AR32E30.EXE" },
-    { 10345, 0xC9293651, "HARPOON2.BAK" },
     { 288832, 0x8EA3ED42, "HOC.EXE" },
     { 1212325, 0x7A52BB56, "VOLUME.006" },
     { 954, 0x9210807C, "HEIMDALL.EXE" },
@@ -15789,7 +15743,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 279577, 0xD19D950D, "HELIUS.RAR" },
     { 2149, 0x292DDF91, "HELL/HELL.COM" },
     { 345839, 0x0A02C3A9, "HELL/HELL.DAT" },
-    { 24, 0x1CF9569B, "HELL/HELL.CFG" },
     { 327680, 0x4CAB2A01, "FLOPPY/HELLCAT.IMG" },
     { 728031, 0xE8A84E57, "HERETIC.EXE" },
     { 20937, 0xBAAAB071, "DM.EXE" },
@@ -15797,7 +15750,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 21017, 0xCE547DCB, "DM.EXE" },
     { 728031, 0x3B15558C, "HERETIC.EXE" },
     { 34815, 0x08F3CBC5, "DM.EXE" },
-    { 944, 0x18F7D282, "HERETIC.CFG" },
     { 1075, 0x83C53DC9, "HERO.EXE" },
     { 27104, 0x39BB6A7A, "PIC1.VGA" },
     { 1222987, 0x80EEF853, "HEROES.EXE" },
@@ -15808,10 +15760,8 @@ const GDOX_DB_File k_game_database_files[] =
     { 64256, 0xC85FF368, "OS1234.DAT" },
     { 923019, 0xBBC55DF2, "HEXEN.EXE" },
     { 20273, 0x91F13FA1, "SERSETUP.EXE" },
-    { 1028, 0xF9C91FCC, "HEXEN.CFG" },
     { 12299, 0xFE876C72, "HEXENDK.EXE" },
     { 34815, 0x08F3CBC5, "DM.EXE" },
-    { 1028, 0xF9C91FCC, "HEXEN.CFG" },
     { 952832, 0xD049FB63, "H2DOS.EXE" },
     { 886592, 0xC8777AE6, "DATA1/PROGS.DAT" },
     { 952832, 0xD049FB63, "H2DOS.EXE" },
@@ -15847,7 +15797,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 96361, 0x4F3E2E2C, "SCIDHUV.EXE" },
     { 72, 0x10AD023B, "HUGOFIX.COM" },
     { 69, 0xC898D4A2, "CD/HUGO1.CUE" },
-    { 1806, 0xEE7E67C2, "4HUGO/4HUGO.CFG" },
     { 114419, 0x253A1F85, "HHH.EXE" },
     { 45936, 0x3518F506, "TMSRB.FON" },
     { 82485, 0x3494233A, "HYPERSPD.EXE" },
@@ -15876,7 +15825,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 584067, 0xFDB924B4, "MAIN.DAT" },
     { 1142371, 0x5B8B39A3, "INDYCAR.EXE" },
     { 963714, 0x29EAB76C, "MAIN.DAT" },
-    { 10, 0xC60A37CB, "SOUND.CFG" },
     { 6238, 0xCB9A2ED1, "SOCCER/SOC_K.EXE" },
     { 17492, 0x1C8F2B1C, "SOCCER/TEAM1.GFX" },
     { 36000, 0x55066CD7, "MAIN.EXE" },
@@ -15900,14 +15848,12 @@ const GDOX_DB_File k_game_database_files[] =
     { 362496, 0x017E08E3, "SPRITES2.CMP" },
     { 140847, 0x573E70F0, "LORD-CD/GAME/LORD.EXE" },
     { 104981, 0x1861F374, "LORD-CD/GAME/PARA.DAT" },
-    { 27, 0xBB5C3399, "LORD-CD/GAME/LORD.CFG" },
     { 66552, 0x9F17F7D8, "JACK/INDARK2.EXE" },
     { 296437, 0x52F18C89, "JACK/PERE.PAK" },
     { 74672, 0xC88C62D6, "GOLFE.EXE" },
     { 25406, 0x0F826879, "SCREENS2.PMT" },
     { 932827, 0xA8CD6E0F, "JA.EXE" },
     { 1498254, 0x7B1FACD7, "DAT/MAIN.DAT" },
-    { 82, 0x70CC9F20, "SOUND.CFG" },
     { 82840, 0x2FE69840, "ROBOCOD.EXE" },
     { 425582, 0xFEE36A5D, "ROBOCOD.RNC" },
     { 227328, 0x9CA953E4, "JAZZ.EXE" },
@@ -15919,7 +15865,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 96581, 0xECC86EBF, "BLOCKS.050" },
     { 239616, 0xAC6EA9B5, "JAZZ.EXE" },
     { 213471, 0x5C0D2344, "SPRITES.051" },
-    { 38, 0x90DBF610, "SOUNDCRD.INF" },
     { 523871, 0x0496112A, "JSW.EXE" },
     { 195144, 0xFBC571AE, "JSW-DAT2.DAT" },
     { 4973, 0x4E7135FD, "JF2.EXE" },
@@ -16000,7 +15945,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 130909, 0x7173B43C, "ALTRES.000" },
     { 1062709, 0xEEDE7AB4, "KKND/KKND.EXE" },
     { 2022656, 0x84F22C15, "KKND/LEVELS/SURV.SLV" },
-    { 16, 0x2266F75C, "THEVOICE.CFG" },
     { 31427, 0x26C2347E, "KLAX.EXE" },
     { 27442, 0x52458FFD, "LOADPIC.IFF" },
     { 1804, 0xC9D1FE75, "KNIGHTS.COM" },
@@ -16013,7 +15957,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 147970, 0x4B095623, "DAT/AUTOPLAY.WAV" },
     { 19356, 0x455809A6, "LOLCD.EXE" },
     { 2276340, 0xA8CA4626, "VOC.PAK" },
-    { 10, 0x9D298F75, "LANDS.CFG" },
     { 27376, 0x316769D6, "LASER.EXE" },
     { 102436, 0x9B0244B8, "INGAME.SFX" },
     { 63911, 0xA0C51A5A, "NINJA.COM" },
@@ -16028,7 +15971,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 14235, 0xA542C265, "OUTDATA.BSV" },
     { 487712, 0xE52C8136, "LEGSHIP.EXE" },
     { 103018, 0x352E8B52, "BSAMPLES.CAT" },
-    { 34, 0x9847D807, "LEGACY.CFG" },
     { 1111226, 0x30C0D655, "RESOURCE.001" },
     { 109167, 0x61315487, "SCIDHUV.EXE" },
     { 456722, 0x7FA5E23E, "RESOURCE.001" },
@@ -16065,12 +16007,10 @@ const GDOX_DB_File k_game_database_files[] =
     { 166836, 0x67FF20F5, "LIGHTSPD.OVL" },
     { 597879, 0x506B9FC4, "LINKSPRO/LCD.EXE" },
     { 3968816, 0x535C19FB, "LINKSPRO/TROON_NO.CRH" },
-    { 1409, 0xE810B6ED, "LINKSPRO/LINKSCD.INI" },
     { 441377, 0x10828195, "LINKS386.EXE" },
     { 2433616, 0xEA930ACA, "BANFF_SP.CRH" },
     { 61206, 0x73EB65E4, "GOLF.EXE" },
     { 1489682, 0x765482DB, "TROON_NO.CRS" },
-    { 14, 0x3772E27E, "LINKS.CFG" },
     { 258513, 0xD2B2AC39, "LBA.EXE" },
     { 3977143, 0xD2D99C9A, "LBA_BRK.HQR" },
     { 60661, 0x55CE641C, "LODERUN.COM" },
@@ -16093,12 +16033,10 @@ const GDOX_DB_File k_game_database_files[] =
     { 173755, 0x1B23124C, "GAME.TNK" },
     { 931229, 0x9B4F2C31, "PRINCE.EXE" },
     { 467798, 0xCAC05CED, "NIK-117.FLC" },
-    { 76, 0x8F12E18D, "JVSOUND.CFG" },
     { 706783, 0x607EFFCE, "SOURCE1.RSC" },
     { 74, 0xF69676F6, "CD/MADTV.CUE" },
     { 11650, 0xDCB66B90, "CARPET.EXE" },
     { 1444428, 0x2140C8C9, "CARPET/DATA/SNDS0-1.DAT" },
-    { 49, 0x89540705, "CARPET.CD/SNDSETUP.INF" },
     { 49434, 0xD283C6EA, "GAME.EXE" },
     { 6743, 0x79EEF5BA, "DATA/PLAYER.PIN" },
     { 56076, 0x88F54ABA, "DUCK.EXE" },
@@ -16121,11 +16059,8 @@ const GDOX_DB_File k_game_database_files[] =
     { 2598921, 0x3BA26903, "INTRO.LBX" },
     { 211008, 0x6237FE7B, "ORION.EXE" },
     { 1859531, 0xC98EFCC6, "INTRO.LBX" },
-    { 154, 0xE6948D89, "CONFIG.MOO" },
     { 2644842, 0x69A173DC, "ORION2.EXE" },
     { 1564160, 0x6EFED6B7, "ORION95.EXE" },
-    { 204, 0x24180090, "DIG.INI" },
-    { 213, 0xFC146DC4, "MDI.INI" },
     { 303350, 0x037F9632, "MATH.EXE" },
     { 17898, 0xF32DA525, "EGA/ACT2.PAK" },
     { 174438, 0x4826D59E, "MR1.EXE" },
@@ -16150,10 +16085,8 @@ const GDOX_DB_File k_game_database_files[] =
     { 160759, 0x94B00509, "T.DAT" },
     { 2345, 0x92C9D80D, "MT2.COM" },
     { 297805, 0x730E2B62, "INTRO.PL" },
-    { 8, 0x51F65891, "MT2.CFG" },
     { 12448, 0xB5C26C52, "M.EXE" },
     { 481869, 0xA50D7DA8, "SOUND_PM.EXE" },
-    { 59, 0xA3724CBF, "SOUND.CFG" },
     { 2353, 0xA7648E03, "PLAY.EXE" },
     { 99398, 0x98995FB5, "MTLGR.OVR" },
     { 472, 0xB3839449, "MICRO.COM" },
@@ -16162,7 +16095,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 55203, 0xA60ADF18, "OPITCH.BIN" },
     { 1268, 0x5EF6C1E0, "FLTSIM5/FS5.COM" },
     { 121846, 0x160AC6A3, "FLTSIM5/FSO001.FSO" },
-    { 2079, 0xFD526263, "FLTSIM5/FS5.INI" },
     { 157625, 0xD44C5920, "SPACESIM.EXE" },
     { 219628, 0xFABA5982, "TITLE320.VDA" },
     { 138961, 0x50051EA3, "MIDWINTR.EXE" },
@@ -16179,16 +16111,12 @@ const GDOX_DB_File k_game_database_files[] =
     { 168257, 0x5D5906E8, "MONSTERS.16" },
     { 776, 0x6403F92A, "MM3.COM" },
     { 3430389, 0x3F81A95F, "MM3.CC" },
-    { 4, 0x5B0CF0A5, "MM3.CFG" },
     { 38225, 0x093B6E77, "XEEN.EXE" },
     { 155414, 0xBB976578, "XEEN.DAT" },
-    { 22, 0x822C88A3, "XEEN.CFG" },
     { 53647, 0x12DF8FD6, "XEEN.EXE" },
     { 154658, 0xFA10C2A5, "XEEN.DAT" },
-    { 28, 0x61D55DE1, "XEEN.CFG" },
     { 137737, 0xAF60A284, "WORLD/XEEN.EXE" },
     { 53647, 0x12DF8FD6, "XEEN.EXE" },
-    { 29, 0xC807E993, "WORLD/XEEN.CFG" },
     { 53280, 0xBEB5B05B, "MINER.EXE" },
     { 1238417, 0x5296E523, "MISSION.EXE" },
     { 4128774, 0xA99E9424, "MISSION/Q/MC834.Q" },
@@ -16230,17 +16158,14 @@ const GDOX_DB_File k_game_database_files[] =
     { 55296, 0x7D135A63, "MSPACMAN.COM" },
     { 686, 0xCF8F59AA, "MUSEUM.COM" },
     { 368544, 0xA932DE88, "MUSEUMA.OVL" },
-    { 23, 0x0CFA5426, "MUSEUM.CFG" },
     { 102800, 0x4896B73E, "TOWERS.EXE" },
     { 3415552, 0x9ABC20F0, "RGMYSTUS.DAT" },
     { 113744, 0xEAC43E51, "NAM.EXE" },
     { 73631, 0x56AED8C6, "REPORT.EGA" },
     { 1004023, 0xAF809A55, "NASCAR.EXE" },
     { 1083437, 0xE6390B12, "MAIN.DAT" },
-    { 10, 0xB57BA220, "SOUND.CFG" },
     { 1397067, 0x1F788B9B, "NASCAR50.EXE" },
     { 281934, 0x0BC13EA5, "HMIDRV.386" },
-    { 10, 0xBD807245, "SOUND.CFG" },
     { 1798020, 0xE747FA68, "NETHACK.EXE" },
     { 598992, 0xF593697A, "NHDAT" },
     { 1208, 0x8861705E, "RALLY.EXE" },
@@ -16283,7 +16208,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 75232, 0x1C09156B, "SPR/SPR00B.LBM" },
     { 1001792, 0x72BE5073, "PACIFIC.EXE" },
     { 1029024, 0xDF8963C0, "TERRAIN.PAK" },
-    { 40, 0x8FBEE037, "PS.CFG" },
     { 11398, 0xBBC4788A, "PAGA1.EXE" },
     { 80032, 0x57BA2A0F, "PAGA1.002" },
     { 11398, 0x90D1BC1A, "PAGA2.EXE" },
@@ -16300,7 +16224,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 319814, 0x99D4CC26, "PBDISK2.BIN" },
     { 21564, 0x024D01BE, "BASKET45.EXE" },
     { 3266517, 0xC98D8C1B, "BASKET96.DGF" },
-    { 49, 0x7572A2BE, "SETUP.INF" },
     { 110592, 0x8E07FE39, "GOLF.EXE" },
     { 61144, 0xA09433CA, "GR1.EGA" },
     { 21101, 0x6963B76E, "PHANTASI.EXE" },
@@ -16315,7 +16238,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 5722, 0x81B8C9AA, "PTOMB4.MNU" },
     { 139556, 0xA56DAF6D, "PD.EXE" },
     { 222304, 0x1A66C8AF, "INTRO.MOD" },
-    { 10, 0xBD1FC457, "PDCONFIG" },
     { 96784, 0xAABB0E5B, "PD.EXE" },
     { 222304, 0x69CE4FE3, "INTRO.MOD" },
     { 1742, 0x6AE33FB1, "PF.EXE" },
@@ -16326,10 +16248,8 @@ const GDOX_DB_File k_game_database_files[] =
     { 368640, 0x7E8F46AA, "DISK1" },
     { 26656768, 0x3B6306D9, "DATA.DAT" },
     { 1426038, 0xD9915A7A, "MANUAL.PDF" },
-    { 34, 0xAE892567, "PIRATESG.CD/CONFIG.PIR" },
     { 470411, 0xDC2737EB, "PT.EXE" },
     { 139282, 0x53E7B6F7, "DRIVERS.CAT" },
-    { 18, 0x0926EDCE, "SOUND.CFG" },
     { 65024, 0xB2FCCAAC, "DRIVE.COM" },
     { 26952, 0x18282989, "CARS.GRF" },
     { 3115, 0x9D4EB9A4, "PQ.COM" },
@@ -16417,7 +16337,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 37961, 0x5617EFE7, "SAMPLES.CB1" },
     { 468573, 0xC6223576, "RADIX.EXE" },
     { 15372, 0x9D34534A, "HELPME.EXE" },
-    { 640, 0x333E3CAC, "RADIX.CFG" },
     { 196834, 0xFDF465DC, "GAME.EXE" },
     { 41824, 0x44205211, "ENGFLDM.PAN" },
     { 268850, 0x24F5B099, "RRT.EXE" },
@@ -16426,15 +16345,12 @@ const GDOX_DB_File k_game_database_files[] =
     { 18248, 0xB0ADE296, "BLOCKS.P16" },
     { 49982, 0xEF5DB5AC, "RAMPART.EXE" },
     { 505277, 0x39CFA200, "SOUND.RSC" },
-    { 102, 0xE814F6DD, "RAMPART.CFG" },
     { 411445, 0x57C984A2, "RAP.EXE" },
     { 3945602, 0x11DD9519, "FILE0001.GLB" },
     { 12736, 0x42C3A125, "PROPHET/SP.EXE" },
     { 481869, 0xA50D7DA8, "PROPHET/SOUND_PM.EXE" },
-    { 59, 0xD25E25F0, "PROPHET/SOUND.CFG" },
     { 12368, 0x83EE0B03, "RLOFT/R.EXE" },
     { 381660, 0x40F76324, "RLOFT/SINSTALL.EXE" },
-    { 59, 0x115963D9, "RLOFT/SOUND.CFG" },
     { 425468, 0xC8A9C0DD, "RAYMAN/RAYMAN.EXE" },
     { 2946944, 0xF65074F4, "RAYMAN/VIGNET.DAT" },
     { 153055, 0xD73F6F2A, "RFTS.EXE" },
@@ -16445,10 +16361,8 @@ const GDOX_DB_File k_game_database_files[] =
     { 426851, 0x36FBF301, "DATA/RIVAHELP.EXE" },
     { 553696, 0x4B789F54, "BLADEM.EXE" },
     { 141312, 0x1E3128CD, "INSTLL.EXE" },
-    { 20, 0x322F4DB4, "SOUND.CFG" },
     { 1370208, 0x7D6C5AB3, "STAR.EXE" },
     { 4147732, 0x9D86DE4D, "DATA/SPEECHCD.DAT" },
-    { 20, 0xE465A264, "DATA/SOUND.CFG" },
     { 543420, 0xE3B4FE15, "ROC.EXE" },
     { 2791989, 0x2CD9C50F, "ROC.DAT" },
     { 308080, 0x1AB383E5, "RB.EXE" },
@@ -16457,13 +16371,10 @@ const GDOX_DB_File k_game_database_files[] =
     { 347341, 0x79C41FA4, "ANIMS" },
     { 1172333, 0x455DE2CD, "REDNECK/RR.EXE" },
     { 1038870, 0x1C4A37DD, "REDNECK/REDNECK.RTS" },
-    { 5386, 0x6643AF25, "REDNECK/REDNECK.CFG" },
     { 1403731, 0x307521C0, "RIDES/RA.EXE" },
     { 1038870, 0x1C4A37DD, "RIDES/REDNECK.RTS" },
-    { 5385, 0x7B2F214B, "RIDES/REDNECK.CFG" },
     { 186158, 0x6D5467D2, "RENEGADE/R.EXE" },
     { 2226535, 0xC776C6AE, "RENEGADE/MAIN.DAT" },
-    { 59, 0x70FF5696, "RENEGADE/SOUND.CFG" },
     { 35207, 0x8647BC80, "ROVER.EXE" },
     { 41955, 0xAEDE50E6, "S_PLAY.ROV" },
     { 66555, 0x622F13F6, "ROVER2.EXE" },
@@ -16485,7 +16396,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 234860, 0xDD9FBD9B, "RANDROTT.EXE" },
     { 1076865, 0xAEB90925, "ROTT.EXE" },
     { 120428, 0x23884AB1, "HUNTBGIN.RTL" },
-    { 1348, 0xB62B2F54, "SOUND.ROT" },
     { 42825, 0x2AEC3594, "ROAD.EXE" },
     { 39886, 0xBA81BB8F, "BACKSP02.XPL" },
     { 8787, 0x9798573E, "ROBOCOP.EXE" },
@@ -16532,22 +16442,18 @@ const GDOX_DB_File k_game_database_files[] =
     { 64768, 0xB908255E, "SWOS/PITCH11.256" },
     { 668059, 0xE0CB23EA, "SETT.EXE" },
     { 1282805, 0xBA8E8BE9, "SPAE.PA" },
-    { 88, 0x7897282D, "SNDSTUP.DAT" },
     { 252948, 0xAF499161, "7CITIES.EXE" },
     { 28199, 0x462A3E79, "SEA.SMP" },
     { 8044, 0xF41B7309, "SHADOW.COM" },
     { 32609, 0x20967787, "TEXT.DAT" },
     { 2323389, 0x01CAD068, "SW.EXE" },
     { 762618, 0xBFA220F0, "SETMAIN.EXE" },
-    { 5792, 0x01D480D2, "SW.CFG" },
     { 2323389, 0x9F8CF135, "DRAGON/SW.EXE" },
     { 762618, 0xBFA220F0, "DRAGON/SETMAIN.EXE" },
-    { 5792, 0x01D480D2, "DRAGON/SW.CFG" },
     { 2323389, 0x9F8CF135, "SW.EXE" },
     { 762618, 0xBFA220F0, "SETMAIN.EXE" },
     { 2324000, 0xFF722CD4, "SW.EXE" },
     { 762618, 0xBFA220F0, "SETMAIN.EXE" },
-    { 5792, 0x01D480D2, "SW.CFG" },
     { 91353, 0xEA6DB0EC, "SGATE.EXE" },
     { 340736, 0xA617DB89, "GRAPHICS.S" },
     { 7841568, 0xE33BA00E, "SHADOW.IMG" },
@@ -16569,7 +16475,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 2829557, 0xEA24A12B, "RESOURCE.001" },
     { 89178, 0xD20F7DA9, "COLONIZE/OPENING.EXE" },
     { 494910, 0x1E4368BB, "COLONIZE/VICEROY.EXE" },
-    { 20, 0x2ED284C1, "COLONIZE/CONFIG.COL" },
     { 1646723, 0xF833E410, "SILENT/SH.EXE" },
     { 19028, 0x4CC3D6DA, "SILENT/VESA480.DLL" },
     { 241696, 0xB8A30D65, "SSERVICE.EXE" },
@@ -16590,7 +16495,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 2629981, 0x7E75875D, "SC2000.DAT" },
     { 1111536, 0x33E75AB3, "SC2K.EXE" },
     { 2629981, 0xDB03F42E, "SC2000.DAT" },
-    { 386, 0xC073C1A6, "SC2000.CFG" },
     { 1063, 0x9E5F0732, "SCURK.COM" },
     { 466303, 0x4C1BC904, "RESOURCE.URK" },
     { 1111536, 0x5C67F7B0, "SC2K.EXE" },
@@ -16696,7 +16600,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 28238, 0x29D259FC, "DATA.DIR" },
     { 24876, 0xEA2F3CDA, "STTNG/STTNG.EXE" },
     { 4169728, 0x33C32D91, "CD/BASARRIV.FVF" },
-    { 200, 0xDD28B219, "STTNG/STTNG.INI" },
     { 62704, 0x2695D003, "NGT1.EXE" },
     { 33112, 0xA0F6F2AE, "TREK1.EXE" },
     { 28182, 0x49A22EDE, "TREK2.EXE" },
@@ -16721,7 +16624,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 169948, 0xB53557DC, "STARWARS.EXE" },
     { 323584, 0x68011F20, "SWC.EXE" },
     { 469883, 0x1B10B0E8, "CWTEST.VGH" },
-    { 83, 0xDEB8BBE7, "SWCHESS.CFG" },
     { 369365, 0xEABE9FC5, "TIE.EXE" },
     { 2202936, 0x31E86D7E, "RESOURCE/TIESPCH.LFD" },
     { 275053, 0x639AB115, "BWING.EXE" },
@@ -16729,7 +16631,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 26, 0xCF58EFA6, "LANDRU.CFG" },
     { 291871, 0x1FD26125, "BWING.EXE" },
     { 594916, 0x14A85307, "BFRONT.OVL" },
-    { 420, 0x58825585, "SETMUSE.INI" },
     { 54183, 0x79D1E558, "PLAY/STARFLT.COM" },
     { 362496, 0xFB658C0D, "START/STARB.COM" },
     { 54183, 0x79D1E558, "PLAY/STARFLT.COM" },
@@ -16758,17 +16659,14 @@ const GDOX_DB_File k_game_database_files[] =
     { 33986, 0x0B3DD180, "SERSETUP.EXE" },
     { 9232, 0x478DF9AF, "SC/SCCD.EXE" },
     { 485314, 0xCDEE767E, "SC/ARENA.PAK" },
-    { 52, 0xE10440C9, "SC/SC.CFG" },
     { 134394, 0xBA4379B4, "STRIKER.EXE" },
     { 8490, 0x26C6942B, "POLKA.STR" },
-    { 5, 0x982B7BCF, "MUSIC.SET" },
     { 511280, 0xC21800DA, "STRONG.EXE" },
     { 5259205, 0x7220334E, "STRONG.DAT" },
     { 141225, 0x3B6F794B, "STUNT.EXE" },
     { 56832, 0xB7FAB129, "VGATOKYO.BIN" },
     { 137240, 0x0E121CEE, "STUNT.EXE" },
     { 968055, 0x28FB1EEE, "RES/SPRITES.RES" },
-    { 7, 0x9EC0F665, "GAME.CFG" },
     { 6062, 0x1F1D8210, "STUNTEGA.COM" },
     { 265386, 0x6FA61C70, "STUNT.EGA" },
     { 758, 0x42CA8467, "STUNTS.COM" },
@@ -16779,7 +16677,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 1202048, 0x4599DF31, "DATA.DAT" },
     { 256561, 0x706E237A, "SUBWAR/SW.EXE" },
     { 1751363, 0x3323F39F, "SUBWAR/SWPIX/LEAVPRT4.FLI" },
-    { 56, 0x8334F669, "SUBWAR/SW.CFG" },
     { 45948, 0xF6A005D5, "SUPAPLEX.EXE" },
     { 170496, 0x2CE73CC4, "LEVELS.DAT" },
     { 17085, 0x21CFFE15, "LOAD.EXE" },
@@ -16818,12 +16715,10 @@ const GDOX_DB_File k_game_database_files[] =
     { 26034, 0xE7C7EF6E, "TERRAIN/TERRAIN.ARC" },
     { 231852, 0x977240A1, "SWORDS.EXE" },
     { 619778, 0x3B1F0195, "XEEN.DAT" },
-    { 28, 0xDFD26317, "XEEN.CFG" },
     { 553529, 0x9E0B4E8E, "MAIN.EXE" },
     { 3611522, 0x36518235, "DATA/INTRO.DAT" },
     { 105981, 0x019C0580, "SYND.EXE" },
     { 3611522, 0x36518235, "SYNDICAT/DATA/INTRO.DAT" },
-    { 30, 0x6DBDA9F5, "SYND/SYND.INF" },
     { 518713, 0xD426C33D, "MAIN.EXE" },
     { 3611522, 0x36518235, "DATA/INTRO.DAT" },
     { 1741642, 0x0DA70A7F, "SWARS/MAIN.EXE" },
@@ -16887,13 +16782,10 @@ const GDOX_DB_File k_game_database_files[] =
     { 456526, 0x7DD418F1, "DISK3/ECL.GLB" },
     { 1899256, 0x347B9B9E, "REDGUARD/RGFX.EXE" },
     { 18610, 0x7D9EA4ED, "REDGUARD/REDGUARD.SWG" },
-    { 192, 0x3112B293, "REDGUARD/SOUND/DIG.INI" },
-    { 197, 0xFE35D267, "REDGUARD/SOUND/MDI.INI" },
     { 174429, 0xB2857498, "ACD.EXE" },
     { 31812, 0xE1FE9605, "ULTRAMID.EXE" },
     { 1864183, 0xC08225D9, "FALL.EXE" },
     { 125302, 0xD9E25143, "ARENA2/REPORT.EXE" },
-    { 227, 0x289D75F0, "HMISET.CFG" },
     { 44962, 0xFB804F0D, "CRUSADE.EXE" },
     { 189663, 0x41495C02, "F.EXE" },
     { 265276, 0x00C4302B, "PICTURES.RES" },
@@ -16919,7 +16811,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 3692848, 0xBBBFDA41, "RESOURCE.001" },
     { 673437, 0x11815D89, "LIONKING.EXE" },
     { 3057215, 0x4A9EFDC7, "LIONKING.EPF" },
-    { 122, 0xD627A53D, "LIONKING.CFG" },
     { 72433, 0xF2F2ABCD, "LOST.EXE" },
     { 142144, 0xF310C8BB, "VIKINGS.EXE" },
     { 1570444, 0xAB452DA7, "DATA.DAT" },
@@ -16957,28 +16848,23 @@ const GDOX_DB_File k_game_database_files[] =
     { 185078, 0x2EE53596, "NET.DFF" },
     { 1579672, 0xC8223D0F, "SHOCK.EXE" },
     { 317317, 0x21C398B8, "HMIDRV.386" },
-    { 227, 0x1ECD8DBC, "HMISET.CFG" },
     { 1655539, 0x72D443F6, "HOSPITAL.EXE" },
     { 941398, 0xF6409404, "DATA/VSPR-0.DAT" },
     { 841223, 0x3881E7D8, "GAME/MAIN.EXE" },
     { 2771272, 0xBE073DB6, "GAME/DATA/RIDEANI.013" },
-    { 49, 0xA4250E07, "THEME.CD/SNDSETUP.INF" },
     { 2892, 0x874F1740, "THEXDER.COM" },
     { 32768, 0x9C6B22FA, "TITLE.BIN" },
     { 31568, 0x1A95A4A0, "TIE.EXE" },
     { 3626745, 0x7966242F, "RESOURCE/TIESPCH2.LFD" },
-    { 722, 0x840B6D63, "IMUSE.INI" },
     { 28672, 0xF4F88BF2, "TIMECO.EXE" },
     { 3050273, 0x0B430EFB, "RESSOURC.HQR" },
     { 340, 0x050F9D56, "FOX.COM" },
     { 115339, 0xE18C7DAA, "SPREXP.SQZ" },
     { 873739, 0x5A17B7F3, "TOMBRAID/TOMB.EXE" },
     { 768611, 0x12DA0292, "TOMBRAID/TOMBS.EXE" },
-    { 220, 0xDF1A8E2D, "TOMBRAID/HMISET.CFG" },
     { 1140735, 0x0288F887, "TOMBRAID/TOMB3DFX.EXE" },
     { 768611, 0x12DA0292, "TOMBRAID/TOMB.EXE" },
     { 214281, 0x9C94D559, "TOMBENG/INSTALL.EXE" },
-    { 220, 0xDF1A8E2D, "TOMBRAID/HMISET.CFG" },
     { 1140735, 0x0288F887, "TOMBRAID/TOMB3DFX.EXE" },
     { 86848, 0x2E4E594A, "FATMAN.EXE" },
     { 59066, 0x43D42BCA, "FATMAN.SMP" },
@@ -16986,14 +16872,12 @@ const GDOX_DB_File k_game_database_files[] =
     { 28672, 0x430884C4, "JUN.OVL" },
     { 724251, 0x55FBF4D9, "MAIN.EXE" },
     { 92618, 0x12E9E2CF, "README.EXE" },
-    { 338, 0x343F6C6E, "TOONSTRK.CFG" },
     { 50533, 0x5E67D6FD, "TOPGUN.EXE" },
     { 53280, 0xF10D0E8B, "TOPGUN_.EXE" },
     { 215777, 0x054BF320, "TGIIPVGA.EXE" },
     { 90452, 0x8B5B62E7, "MFLIGHT.OVL" },
     { 24870, 0x490F34D3, "TOPGUN/TOPGUN.EXE" },
     { 2328561, 0x375109B7, "TOPGUN/SOUND/FX" },
-    { 674, 0x4F079D6D, "TOPGUN/TOPGUN.INI" },
     { 71, 0xFC57B570, "CD/TORNADO.CUE" },
     { 1382496, 0x1D4DD5D9, "CD/TORNADO.SUB" },
     { 212448, 0xA22E6CA6, "CARNAGE.EXE" },
@@ -17027,7 +16911,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 132180, 0x1375E371, "SPRINT.SEQ" },
     { 913, 0x8B5E68D1, "CD/TB1.CUE" },
     { 3665, 0x4D7FF87E, "CD/TB1.CCD" },
-    { 227, 0x4B1F9EED, "TUNNELB1/HMISET.CFG" },
     { 536, 0x45DC4C10, "OUTRUN.COM" },
     { 360783, 0x68BB3B48, "TURBO3D3.RSC" },
     { 2240, 0x1F194504, "2000.COM" },
@@ -17041,10 +16924,8 @@ const GDOX_DB_File k_game_database_files[] =
     { 17241, 0x232013F5, "AK.DAT" },
     { 694, 0xC6469170, "SERPENT.COM" },
     { 5379, 0x57F5F78A, "STATIC/MAINMENU.DRV" },
-    { 18, 0x0F9043B7, "SERPENT.CFG" },
     { 689248, 0xA1122B73, "U7.EXE" },
     { 5379, 0x57F5F78A, "STATIC/U7STRAX.DRV" },
-    { 16, 0x7D8F7F55, "U7.CFG" },
     { 36880, 0x4FD5ACAA, "ULTIMA.EXE" },
     { 32000, 0xB6A8D7D7, "CASTLE.16" },
     { 37344, 0xE1AA48FB, "ULTIMAII.EXE" },
@@ -17057,7 +16938,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 65536, 0x80A2344C, "WORLD.MAP" },
     { 118480, 0x893D974E, "MARTIAN.EXE" },
     { 266560, 0x1FB8D86F, "OBJTILES.VGA" },
-    { 11, 0x00C0EEC1, "CONFIG.MD" },
     { 33867776, 0x04C1E113, "GAME.GOG" },
     { 31, 0x3C6B1E7A, "UNDEROM1/MARKER.FIL" },
     { 48, 0x1E3A8916, "UNDEROM1/DATA/UW.CFG" },
@@ -17097,7 +16977,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 81556, 0x6D55D0E4, "MUSIC.DAT" },
     { 650437, 0xBF9D9BAE, "WW.EXE" },
     { 32273, 0x37137D27, "WWHELP.EXE" },
-    { 2778, 0x2F242E2D, "WACKY.CFG" },
     { 650437, 0x09676204, "WW.EXE" },
     { 68891, 0xAF5FD2FC, "CATALOG.EXE" },
     { 317720, 0x6A6C0B88, "WL/START.EXE" },
@@ -17106,10 +16985,8 @@ const GDOX_DB_File k_game_database_files[] =
     { 1888714, 0x2602DA43, "DATA/REZDAT.WAR" },
     { 319291, 0xA3EE9116, "WAR.EXE" },
     { 4067446, 0x0308D0D1, "DATA/HINTRO1.WAR" },
-    { 32, 0x43399AA8, "CONFIG.WAR" },
     { 763696, 0xFE6FE08E, "W2.EXE" },
     { 934930, 0xC8E10C4F, "DATA/W2.FGI" },
-    { 116, 0x0C7FCCBB, "SOUND.DAT" },
     { 62549, 0xAB280870, "WL.EXE" },
     { 133433, 0xF51C6063, "DATA/ALLPICS2" },
     { 102809, 0xC10A4E91, "RUNVGA.EXE" },
@@ -17150,7 +17027,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 516592, 0x5E145F91, "GAMEDAT/BRIEFING.VGA" },
     { 742112, 0x07AFE900, "ARMADA/ARMADA.EXE" },
     { 30967, 0xAD21AF6A, "ARMADA/CNFDEF1.TNT" },
-    { 28, 0xB8B8DD0E, "ARMADA/ARMADA.CFG" },
     { 363696, 0xA0331E4E, "WC2.EXE" },
     { 717089, 0xC4C98345, "GAMEDAT/SPEECH.S04" },
     { 363696, 0xA0331E4E, "WC2.EXE" },
@@ -17175,7 +17051,6 @@ const GDOX_DB_File k_game_database_files[] =
     { 19329, 0xB2C4894B, "POSTER.PES" },
     { 30105, 0x7B28AB17, "WINGS/WG.EXE" },
     { 4143279, 0x1B6F7FDE, "WINGS/WOGDATA3.TRE" },
-    { 829, 0x9CAFF10D, "WINGS/WG.CFG" },
     { 275645, 0x967864CD, "WINGSTAR/WINGSTAR.EXE" },
     { 26622, 0xB54B5659, "WINGSTAR/JOYSTICK.EXE" },
     { 24, 0x07C9501B, "WINGSTAR/SETUP.CFG" },
@@ -17183,10 +17058,8 @@ const GDOX_DB_File k_game_database_files[] =
     { 368640, 0x23041A6E, "WINTER.DAT" },
     { 621249, 0xC0D73B83, "WH.EXE" },
     { 188279, 0x4619D072, "AUDIO.EXE" },
-    { 233, 0x6676F612, "HMISET.CFG" },
     { 710310, 0x8262F686, "EGWH1.EXE" },
     { 675280, 0xADD43DCC, "WH.EXE" },
-    { 233, 0x6676F612, "HMISET.CFG" },
     { 1027593, 0xC6EF9266, "WH2.EXE" },
     { 99280, 0xFD01417B, "WHMDM.EXE" },
     { 223, 0xD44444BB, "HMISET.CFG" },
@@ -17241,25 +17114,20 @@ const GDOX_DB_File k_game_database_files[] =
     { 73128, 0x9A1AE302, "ACCLAIM/WMANIA/ARENA.BIN" },
     { 18171, 0x991A9ADF, "XCOMAPOC.EXE" },
     { 366900, 0x08137698, "UFODATA/PHOTO.PCK" },
-    { 14, 0xC0A8D3F0, "SOUND/SOUND.CFG" },
     { 382957, 0x5E304972, "UFOEXE/GEOSCAPE.EXE" },
     { 2474590, 0x92A47A2D, "UFOINTRO/UFOINT.FLI" },
-    { 10, 0x28DA4CD4, "SOUND.CFG" },
     { 414419, 0x5F59EBA3, "UFOEXE/GEOSCAPE.EXE" },
     { 2474590, 0x92A47A2D, "UFOINTRO/UFOINT.FLI" },
-    { 10, 0x28DA4CD4, "SOUND.CFG" },
     { 166250, 0xD78900FE, "XRFILE01.EXE" },
     { 697943, 0xC8F708C3, "GRAPHICS.XR3" },
     { 1220, 0x5E4608B4, "TERROR.COM" },
     { 1111000, 0x805F4E18, "ANIMS/LOGO.VID" },
-    { 18, 0x0926EDCE, "SOUND/SOUND.CFG" },
     { 123496, 0xBACA2E78, "XENON2.EXE" },
     { 17837, 0xADC28C05, "GR.DAT" },
     { 919267, 0x48CA4215, "XPRX.EXE" },
     { 77999, 0x277E9CAD, "CATALOG.EXE" },
     { 1758, 0x3582790C, "MANTIS.COM" },
     { 2796707, 0x7E8F0C67, "ZGWORTZ.CAN" },
-    { 10, 0x3D7074BA, "MANTIS.CFG" },
     { 30470, 0x62FCBABA, "LEMMINGS.EXE" },
     { 59992, 0xC5ECFD1A, "MAIN.DAT" },
     { 123520, 0x7EAAB34D, "YS2.EXE" },
@@ -17298,7 +17166,7 @@ const GDOX_DB_File k_game_database_files[] =
     { 333654, 0xDC4DEC33, "ZORK0.EG1" },
 };
 
-const int k_game_database_file_count = 2347;
+const int k_game_database_file_count = 2205;
 
 const GDOX_DB_Key k_game_database_keys[] =
 {
@@ -17327,6 +17195,7 @@ const GDOX_DB_Key k_game_database_keys[] =
     { 472, 0xB3839449, 565 },
     { 473, 0x9F7AD98A, 87 },
     { 480, 0xC168E424, 990 },
+    { 486, 0x5CA4DCCF, 224 },
     { 536, 0x45DC4C10, 978 },
     { 557, 0x1A68DF25, 468 },
     { 584, 0x821B9ACB, 922 },
@@ -19474,6 +19343,6 @@ const GDOX_DB_Key k_game_database_keys[] =
     { 1862948864, 0x1D642B10, 1040 },
 };
 
-const int k_game_database_key_count = 2170;
+const int k_game_database_key_count = 2171;
 
 #endif /* GAME_DB_H */

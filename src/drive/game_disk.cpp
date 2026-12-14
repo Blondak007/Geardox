@@ -104,28 +104,6 @@ static std::string backslashes(const std::string& path)
     return result;
 }
 
-static std::string release_fragment(const char* settings, bool sound)
-{
-    std::string fragment = "[geardox]\nversion = 1\n";
-    bool skip = false;
-
-    while (*settings != 0)
-    {
-        const char* end = strchr(settings, '\n');
-        size_t length = IsValidPointer(end) ? (size_t)(end - settings) + 1 : strlen(settings);
-
-        if (settings[0] == '[')
-            skip = !sound && strncmp(settings, "[sound]", 7) == 0;
-
-        if (!skip)
-            fragment.append(settings, length);
-
-        settings += length;
-    }
-
-    return fragment;
-}
-
 static bool program_path(const std::string& folder, const std::string& command, std::string* path)
 {
     std::string program = path_forward_slashes(command);
@@ -599,10 +577,19 @@ bool GameDisk::OpenFromDatabase(const GameDisk_Found& found)
     if (IsValidPointer(settings))
     {
         GameDescriptor release;
-        std::string fragment = release_fragment(settings, match.preset);
+        std::string fragment = std::string("[geardox]\nversion = 1\n") + settings;
 
         if (!release.Parse(name.c_str(), fragment.data(), fragment.size()))
             return Fail("%s: %s", name.c_str(), release.GetError());
+
+        if (!match.preset)
+        {
+            std::string irq = release.Get("sound", "irq");
+            release.RemoveSection("sound");
+
+            if (!irq.empty())
+                release.Set("sound", "irq", irq.c_str());
+        }
 
         m_base.Merge(release);
     }
@@ -1857,6 +1844,8 @@ void GameDisk::GetMessages(std::vector<GameDisk_Message>* messages) const
 
         if (HasReleaseSettings())
             message.detail += ", with this copy's sound settings";
+        else if (HasWithheldSettings() && m_base.Has("sound", "irq"))
+            message.detail += ", with this release's sound card IRQ";
         else if (HasWithheldSettings())
             message.detail += ", with the default sound settings";
 

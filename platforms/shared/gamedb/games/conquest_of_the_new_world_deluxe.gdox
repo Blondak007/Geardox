@@ -6,7 +6,7 @@ name = Conquest of the New World Deluxe Edition
 folder = C:\CONQSTND
 
 [machine]
-ram_mb = 16
+ram_mb = 32
 
 [run]
 exe = CNWMAIN.EXE
