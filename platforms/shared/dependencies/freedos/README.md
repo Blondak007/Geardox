@@ -65,3 +65,5 @@ Each package holds its binaries, its source and its license notices.
 - HIMEMX is under the GPL and/or the Artistic License.
 - JEMM is partly under the Artistic License, kept with it in `DOC/JEMM/Artistic.txt` and copied to the disk as `\FREEDOS\ARTISTIC.TXT`, and otherwise in the public domain.
 - Crynwr's NE2000 driver is under the GPL version 1, with its sources in the package's `SOURCE/CRYNWR/SOURCES.ZIP`.
+- SHSUCDX by John H. McCoy and Jason Hood is freeware. See `SOURCE/SHSUCDX/shsucdx.nsm` in `shsucdx.zip`.
+- UDVD2 by Jack R. Ellis is listed as “Free w/sources” in `APPINFO/UDVD2.LSM` in `udvd2.zip`.
