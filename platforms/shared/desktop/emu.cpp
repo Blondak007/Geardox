@@ -150,7 +150,7 @@ static std::string state_pending_path;
 static int state_pending_index = -1;
 static bool state_pending = false;
 
-bool emu_init(void)
+bool emu_init(bool host_audio)
 {
     size_t frame_buffer_size = (size_t)GDOX_MAX_FRAME_BUFFER_WIDTH * GDOX_MAX_FRAME_BUFFER_HEIGHT * 4;
     emu_frame_buffer = new (std::nothrow) u8[frame_buffer_size];
@@ -190,9 +190,15 @@ bool emu_init(void)
     geardox->SetHardDiskMarkFolder(emu_get_save_folder(Save_Folder_Disks, NULL).c_str());
     emu_floppy_init();
 
-    sound_queue_init();
+    emu_host_audio_enabled = host_audio;
+    if (emu_host_audio_enabled)
+        sound_queue_init();
+
     emu_net_init();
-    emu_midi_init();
+
+    if (emu_host_audio_enabled)
+        emu_midi_init();
+
     emu_synth_init();
     emu_midi_update_port();
 
@@ -1115,6 +1121,9 @@ void emu_audio_reset(void)
 
 void emu_audio_restart(void)
 {
+    if (!emu_host_audio_enabled)
+        return;
+
     sound_queue_stop();
 
     if (audio_enabled)
